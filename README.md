@@ -7,7 +7,7 @@ Shiwei Chen, Nanjing Tech University, Nanjing 211816, China
 [0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X) |
 [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | December 22, 2026
 
-[Read the paper](main.pdf) | [LaTeX source](main.tex) | [Exact certificates](verify_certificates.py) | [Citation](CITATION.cff)
+[Read the paper](main.pdf) | [LaTeX source](main.tex) | [Exact certificates](verify_certificates.py) | [Citation](CITATION.cff) | [Zenodo DOI 10.5281/zenodo.25515415](https://doi.org/10.5281/zenodo.25515415)
 
 Set $L_\kappa=(\kappa/3)^{1/3}$. In the transition region
 $(s_\kappa-2\kappa)/L_\kappa\to t$, the two optimal sifting functions
