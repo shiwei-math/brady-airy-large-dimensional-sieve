@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or certificates."
+title: "Universal Airy Critical Law for Large-Dimensional Sieves, Extremal Finite Tables, and Exponential-Sum Cutoffs"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+date-released: "2026-12-22"
+license: MIT
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Universal Airy Critical Law for Large-Dimensional Sieves, Extremal Finite Tables, and Exponential-Sum Cutoffs: Resolving Brady's Conjecture 1"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  date-published: "2026-12-22"

@@ -1,0 +1,3450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{accent}{HTML}{135B61}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+  bookmarksnumbered=true,
+  pdftitle={Universal Airy Critical Law for Large-Dimensional Sieves, Extremal Finite Tables, and Exponential-Sum Cutoffs},
+  pdfsubject={Resolving Brady's Conjecture 1},
+  pdfauthor={Shiwei Chen}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Shiwei Chen}
+\fancyhead[R]{\small\itshape Universal Airy critical law}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Universal Airy Critical Law for\\[3pt]
+Large-Dimensional Sieves, Extremal Finite\\[3pt]
+Tables, and Exponential-Sum Cutoffs\par}
+\vspace{6pt}
+{\large Resolving Brady's Conjecture 1\par}
+\vspace{12pt}
+{\large Shiwei Chen\par}
+\smallskip
+{\small Nanjing Tech University, Nanjing 211816, China\\
+\href{mailto:zabc@njtech.edu.cn}{\texttt{zabc@njtech.edu.cn}}\quad
+\href{https://orcid.org/0009-0001-2523-700X}{ORCID: 0009-0001-2523-700X}\\[4pt]
+December 22, 2026}
+\end{center}
+
+\begin{abstract}
+We determine both optimal sifting functions in the transition region
+\(s=2\kappa+t(\kappa/3)^{1/3}\). Under Brady's individual remainder
+bounds they tend to \(1-A(t)\) and \(1+A(t)\), where \(A\) is a one-sided
+Fourier extremum. Its last plateau point \(t_*<0\) gives the second term
+in the sifting limit and proves Brady's Conjecture~1. Under Ford's
+unit-coefficient remainder convention we obtain the same expansion for
+the \emph{asymptotic positivity threshold}, with \(z\ge z(\kappa,B,t)\).
+The two curves concern Brady's convention; the Ford assertion requires
+large \(z\).
+The same extremum describes a specified cell of a finite table with
+prescribed marginals and the cutoff of a space of exponential sums.
+Beyond the transition we determine both sieve errors to relative precision
+when \(q=s-2\kappa\), \(q/\kappa^{1/3}\to\infty\) and \(q^2/\kappa\to0\).
+\end{abstract}
+
+\section*{The three extremal problems}
+Write \(\widehat g(\xi)=\int_{\R}g(u)e^{-iu\xi}\,du\).
+The common profile and its plateau are
+\[
+ A(t)=\max\left\{h(0)\ \middle|\
+ \begin{array}{l}
+ h\text{ real entire},\quad |h(z)|\le1\ (z\ge0),\\
+ \supp\mathcal F_u(e^{2iu^3/3}h(u^2))\subset[t,\infty)
+ \end{array}\right\},\quad
+ t_*=\max\{t:A(t)=1\}.
+\]
+Consider a product table with failure probabilities \(0<p_i<1\) and
+observation costs \(c_i>0\). With \(\bar p_i=\min(p_i,1/2)\) put
+\[
+ D=2\sum_i c_i\bar p_i,\qquad
+ U^3=\sum_i c_i^3\bar p_i(1-\bar p_i)(1-2\bar p_i).
+\]
+A competing law agrees with the reference on every marginal of total
+cost at most \(B\). When \(\max_i c_i=o(U)\) and \(B=D+tU+o(U)\), the
+least and greatest probabilities of all successes, divided by the
+reference probability, tend to \(1-A(t)\) and \(1+A(t)\). For \(t<t_*\)
+one can actually delete this cell. For \(t>t_*\) its mass is forced.
+\[
+ \boxed{B_*=D+t_*U+o(U),\qquad
+ \beta_\kappa=2\kappa+t_*(\kappa/3)^{1/3}+o(\kappa^{1/3}).}
+\]
+The link between these thresholds is the cost \(\log p/\log z\) of
+testing divisibility by a prime \(p\).
+\clearpage
+
+\tableofcontents
+\paragraph{From polynomials to weights.}
+Duality on finite tables supplies minorants and majorants whose
+coefficients stay bounded as the number of primes grows. For sharpness
+we put each cell's mass on an integer. A pointwise density bound on the
+constructed law enforces even the divisors above the level.
+
+\paragraph{From rates to Fourier support.}
+For positive rates \(\lambda_j\) put \(D_e=2\sum_j\lambda_j^{-1}\)
+and \(L_e^3=2\sum_j\lambda_j^{-3}\). If \(\max_j\lambda_j^{-1}=o(L_e)\),
+the endpoint norm on \([0,D_e+tL_e]\) tends to \(A(t)\).
+A rational multiplier encodes the rates and their multiplicities.
+This proof uses the continuous theorem alone.
+
+\paragraph{Beyond the transition.}
+Either optimal sieve error is asymptotic to
+\[
+ \frac12\exp\left(-\frac{2q^{3/2}}{\sqrt{3\kappa}}\right)
+ \quad\text{if}\quad q/\kappa^{1/3}\to\infty,\quad q/\sqrt\kappa\to0 .
+\]
+The factor \(1/2\) comes from real oscillations with no surviving higher
+harmonics. To recover a point from weak convergence we use a step at
+the critical scale and a damped residue at the exponentially small scale.
+\clearpage
+
+\part{The Airy profile and finite tables}
+
+\section{The continuous extremal problem}\label{sec:airy}
+A spectral condition on a bounded function of a real variable will give
+an entire function of its square. The main issue in the converse is to
+smooth without losing the bound on an unbounded interval.
+
+We use \(\widehat f(\xi)=\int_{\mathbb R} f(x)e^{-ix\xi}\,dx\). Fourier supports of
+bounded functions are distributional. Write \(P(u)=2u^3/3\). For real \(t\), let
+\(\mathcal H_t\) be the class of real entire functions \(h\) (real on the real axis) such
+that
+\begin{equation}\label{airy:1}
+|h(z)|\le1\quad(z\ge0),\qquad
+       F(u)=e^{iP(u)}h(u^2),\qquad \operatorname{supp}\widehat F\subseteq[t,\infty).
+\end{equation}
+Define
+\[
+A(t)=\sup_{h\in\mathcal H_t} h(0).
+\]
+No sign constraint is imposed on \(h\) except when selecting a maximizer at zero.
+\begin{theorem}[Airy extremum]\label{thm:airy}
+
+\par\smallskip\noindent\textup{1.}\quad The maximum is attained. In \eqref{airy:1} it
+suffices to assume a measurable bounded even real function of \(u\) in place of
+\(h(u^2)\). It then has a unique entire representative of the stated form. The classes are
+compact in locally uniform convergence for \(t\) in a fixed lower-bounded range, in the
+sense made precise below.
+\par\smallskip\noindent\textup{2.}\quad \(A(t)\) is continuous and nonincreasing. It is
+positive for every finite \(t\). There exists \(t_*\in(-\infty,0)\) such that \(A(t)=1\)
+exactly for \(t\le t_*\).
+\par\smallskip\noindent\textup{3.}\quad The same \(A(t)\) is obtained as a supremum over
+the normalized smooth Airy superpositions
+\begin{equation}\label{airy:2}
+h(z)=\int_{\mathbb R} g(r)\operatorname{Ai}(r-z)\,dr,\qquad
+      g\in\mathcal S(\mathbb R)\text{ real},\quad
+      \operatorname{supp}g\subseteq[t+\delta,\infty)
+\end{equation}
+for some \(\delta>0\) depending on the superposition, with \(\sup_{z\ge0}|h(z)|\le1\).
+\par\smallskip\noindent\textup{4.}\quad For each \(t<t_*\) one can take \eqref{airy:2} with
+\begin{equation}\label{airy:3}
+h(0)=1,\qquad |h(z)|\le1-c\min(z,1)\quad(z\ge0)
+\end{equation}
+for some \(c>0\). In particular strictness holds uniformly away from zero and with a
+one-sided linear margin at zero.
+
+\end{theorem}
+
+\subsection{Analytic representatives and compactness}\label{sub:airy1}
+
+We use the elementary boundary characterization of bounded analytic functions on the upper
+half-plane. If a bounded function \(B\) has Fourier support in \([0,\infty)\), its Poisson
+integral is analytic with the same bound. One way to see this is to translate the spectrum
+by a positive amount by multiplying by \(e^{i\epsilon x}\). On the shifted support the
+Poisson multiplier is \(e^{-y\xi}\), so the Cauchy--Riemann equations hold. The multiplier
+assertion can first be tested away from zero. The gap removes the low-frequency piece by
+associativity of convolution of an \(L^\infty\) function with two \(L^1\) kernels using a
+smooth low-frequency cutoff. Then let \(\epsilon\downarrow0\) by dominated convergence.
+The converse for continuous boundary values of a bounded analytic function follows by
+shifting the contour against transforms of smooth tests supported in the negative
+half-line.
+
+Apply this to \(e^{-itu}F(u)\). The extension of \(e^{-iP(u)}F(u)\) to the upper
+half-plane is locally bounded up to the boundary and has real boundary values almost
+everywhere. Reflection therefore gives an entire function. For example, glue to the
+conjugate reflection below. The distributional Cauchy--Riemann equation across the axis
+follows by integrating off \(|\operatorname{Im} u|\le\epsilon\) and letting
+\(\epsilon\downarrow0\), since the nontangential boundary values agree in local \(L^1\).
+The resulting analytic function is even by the assumed symmetry, so its series gives
+\(h(u^2)\) for a real entire \(h\). For \(x\in\mathbb R,\ y\ge0\),
+\begin{equation}\label{airy:4}
+|h((x+iy)^2)|
+    \le \exp\!\left(2x^2y-\tfrac23 y^3-ty\right).
+\end{equation}
+Conversely this bound and reality imply \eqref{airy:1}, by the same contour shift. In
+particular all real derivatives of \(F\) are polynomially bounded, by applying the Cauchy
+estimates on circles of radius \((1+|x|)^{-2}\) and using reflection.
+
+Bound \eqref{airy:4} and reflection give uniform bounds on compact subsets for \(t\)
+bounded below. Thus if \(t_j\to t\) and \(h_j\in\mathcal H_{t_j}\), a subsequence
+converges locally uniformly to a member of \(\mathcal H_t\). This proves attainment and
+upper semicontinuity. The classes are nested, so \(A\) is nonincreasing.
+
+\subsection{The Airy transform}\label{sub:airy2}
+
+We use the conventional normalization
+\[
+\operatorname{Ai}(x)=\frac1{2\pi}
+    \int_{\mathbb R}\exp(i(y^3/3+xy))\,dy
+\]
+in the oscillatory sense. A function of the form \eqref{airy:2} is entire and for \(z\) real equals
+\begin{equation}\label{airy:5}
+h(z)=\frac1{2\pi}\int_{\mathbb R} f(y)e^{i y^3/3-izy}\,dy,\qquad
+    f(y)=\int g(r)e^{iry}\,dr.
+\end{equation}
+This is Schwartz on the real axis by Fourier inversion. Entirety also follows by
+integrating the Airy function in \eqref{airy:2} on compact subsets of the \(z\)-plane,
+using its exponential decay at positive infinity in a sector. The Fourier support
+statement has a useful direct explanation. In \(e^{iP(u)}h(u^2)\) put \(y=u+v\). Then
+\[
+y^3/3-u^2y+2u^3/3=v^3/3+u v^2.
+\]
+Testing the Fourier transform against a compactly supported smooth function \(\gamma\) gives
+\begin{equation}\label{airy:6}
+\int_{\mathbb R}g(r)\int_{\mathbb R}e^{i(v^3/3+rv)}\gamma(r+v^2)\,dv\,dr.
+\end{equation}
+Indeed first truncate \(v\), use \eqref{airy:5}, insert \(f\), and integrate \(u\) by
+Fourier inversion. The original untruncated integral against \(\widehat\gamma\) is
+absolutely convergent since \(f\) is Schwartz. On the right only bounded \(v\) and bounded
+\(r\) occur because \(r\) is bounded below. This proves the assertion. In particular any
+such superposition with \(g\ge0\) supported sufficiently far to the right and
+\(g\not\equiv0\) gives \(h(0)>0\) and may be normalized, establishing \(A(t)>0\).
+
+The inverse Airy transform has the same support constraint. For \(h\in\mathcal H_t\),
+define the tempered distribution
+\begin{equation}\label{airy:7}
+f(y)= e^{-iy^3/3}\int_{\mathbb R}h(z)e^{iyz}\,dz.
+\end{equation}
+Indeed \(h\) is bounded on the whole real axis by \eqref{airy:4} at \(x=0\) and \eqref{airy:1}. Then
+\begin{equation}\label{airy:8}
+\operatorname{supp}\widehat f\subseteq[t,\infty).
+\end{equation}
+
+Here is a contour proof, including the growth needed for a distributional boundary. For
+\(y=a+ib,\ b>0\), \eqref{airy:7} is absolutely convergent, defines an analytic function,
+and extends the formula in the distributional sense described below. Move the
+\(z\)-contour to the horizontal line \(\operatorname{Im}z=2ab\). This is valid by
+\eqref{airy:4}, since for any fixed bounded range of imaginary parts the right tail of
+\(h\) grows at most like \(\exp(O(\sqrt{\operatorname{Re}z}))\) and the left tail decays
+like \(\exp(-\Omega(|\operatorname{Re}z|^{3/2}))\). On that line write \(z=(r+i\ell)^2\)
+with \(\ell\ge0,\ r\ell=ab\). The bound for the modulus of the entire integrand simplifies
+to
+\begin{equation}\label{airy:9}
+\boxed{\quad
+    \exp\!\left(-b(r-a)^2-\frac{(\ell-b)^2(2\ell+b)}3-t\ell\right).
+       \quad}
+\end{equation}
+This follows by adding the exponent in \eqref{airy:4}, \(-b(r^2-\ell^2)-2ar\ell\), and
+\(a^2 b-b^3/3\), then using \(r\ell=ab\). The length element on this horizontal line is
+bounded by \(2|r|\,|dr|+2\ell\,|d\ell|\), with \(r,\ell\) monotone on the two
+corresponding ranges. At \(a=0\) use the two real half-lines separately.
+
+For \(b\ge1\), complete a square in \(\ell-b\) in \eqref{airy:9}. The cost of the linear
+term beyond \(-tb\) is at most \(C t^2/b\). The two Gaussian integrals give
+\[
+|f(a+ib)|\le C_t(1+|a|+b)^C e^{-tb}\quad(b\ge1).
+\]
+For \(0<b\le1\), use the cubic decay for large \(\ell\) and the Gaussian in \(r-a\), to
+get \(C_t(1+|a|+1/b)^C\). These bounds imply convergence to a tempered boundary value.
+Explicitly, pair with any Schwartz function of \(a\) and expand the pairing in \(b\) by
+Taylor's formula with integral remainder from \(b=1\). An \(m\)-th derivative in \(b\) may
+be integrated by parts \(m\) times onto the test function in \(a\) by analyticity. Thus
+its pairing is \(O(b^{-C})\) with the same exponent \(C\) for every \(m\), and with a
+continuous Schwartz seminorm depending on \(m\). Taking \(m>C+1\) gives an integrable
+remainder to zero. On compactly supported tests the boundary agrees with \eqref{airy:7},
+by first taking the limit of the transform of \(h(z)e^{-bz}\), then multiplying by
+\(e^{-iy^3/3}\) on the compact set. This identifies the tempered limit.
+
+For a smooth compactly supported test \(\gamma\) on \((-\infty,t)\), shift the contour of
+\(f(y)\widehat\gamma(y)\) from any positive height to a height tending to infinity. The
+transformed test decays faster than any power along each horizontal line, with vertical
+growth at most a polynomial times \(\exp(b\max\operatorname{supp}\gamma)\), by integration
+by parts. The bound just proved makes the pairing zero. Passing to the boundary gives
+\eqref{airy:8}.
+
+\subsection{Approximation preserving the global bound}\label{sub:airy3}
+
+For \(h\in\mathcal H_t\) let \(k_\epsilon\ge0\) be a smooth probability density supported
+on \([\epsilon,2\epsilon]\). Replacing \(h\) by \(h*k_\epsilon\) multiplies \(f\) in
+\eqref{airy:7} by \(K_\epsilon(y)=\int k_\epsilon(r)e^{iyr}\,dr\). Thus
+\(f_1=fK_\epsilon\) has Fourier support in \([t+\epsilon,\infty)\). On \(z\ge2\epsilon\),
+\(|(h*k_\epsilon)(z)|\le1\), and on \(0\le z\le2\epsilon\) it is at most \(1+o(1)\). The
+convergence to \(h\) is locally \(C^1\) on the real line.
+
+We still need to smooth the distribution \(f_1\). Take an even nonnegative smooth
+probability density \(\rho_\delta\) supported on \([-\delta,\delta]\), and replace \(f_1\)
+by \(f_2=\rho_\delta*f_1\). This is Schwartz, since \(f\) is tempered and \(K_\epsilon\)
+is Schwartz. For example bound each derivative at \(y\) by a Schwartz seminorm of
+\(K_\epsilon(x)\rho_\delta^{(j)}(y-x)\) in \(x\). The support of \(\widehat f_2\) stays in
+\([t+\epsilon,\infty)\) by multiplication. The conjugate symmetry of \(f\) is preserved.
+Therefore \eqref{airy:5} with \(f_2\) gives a function of the form \eqref{airy:2}, with
+\(g=\widehat f_2/(2\pi)\) real.
+
+To check a uniform bound for this second smoothing, for real \(v\) let \(k_{\epsilon,v}\)
+have transform \(K_\epsilon(y)e^{ivy^2}\) in the positive-sign convention. Inverting the
+cubic phase after convolution gives exactly
+\begin{equation}\label{airy:10}
+h_2(z)=\int \rho_\delta(v)e^{iv^3/3-ivz}
+    (h*k_{\epsilon,v})(z-v^2)\,dv.
+\end{equation}
+This is the expansion of \((y+v)^3/3\) after changing variables. All distributional
+pairings are against Schwartz functions. For fixed \(\epsilon\), \(k_{\epsilon,v}\to
+k_\epsilon\) in the Schwartz topology as \(v\to0\), and translations by \(v^2\) do as
+well. Since \(h\) is bounded on \(\mathbb R\), \eqref{airy:10} differs uniformly in real
+\(z\) from
+\[
+(h*k_\epsilon)(z)\int\rho_\delta(v)e^{iv^3/3-ivz}\,dv
+\]
+by \(o_{\delta\to0}(1)\). The integral factor has modulus at most one and tends to one
+locally in \(C^1\). The error also tends to zero locally in \(C^1\), by differentiating
+\eqref{airy:10}, placing derivatives on the convolution kernel. Taking first small
+\(\epsilon\) and then small \(\delta\) gives superpositions bounded by \(1+o(1)\) on the
+positive ray, with values at zero converging to \(h(0)\). Rescale to unit bound. This
+proves assertion 3. It also proves right continuity of \(A\). Monotonicity and upper
+semicontinuity give left continuity.
+
+\subsection{The plateau and its strict version}\label{sub:airy4}
+
+The set \(A(t)=1\) is nonempty. One direct example is a fixed smooth superposition as in
+\eqref{airy:2} with positive value at zero. Its absolute value has a positive maximum on
+the entire real axis, by Schwartz decay. Translate a maximum to zero and choose the sign
+and normalization. A translation of \(h(z)\) changes the support endpoint of \(g\) by a
+finite shift, so this gives a finite \(t\) with \(A(t)=1\).
+
+On the other hand \(A(0)<1\). If \(h(0)=1\) in \(\mathcal H_0\), \(F\) is a bounded
+analytic contraction in the upper half-plane with \(F(0)=1\) and \(F'(0)=0\). For a
+nonconstant such function the positive harmonic function \(1-\operatorname{Re} F\) is
+bounded below at \(iy\) by a positive constant times \(y\) as \(y\downarrow0\), by the
+Poisson integral over any interval of boundary values with positive real deficit. This
+contradicts the derivative. The constant \(F=1\) would violate reality and evenness of
+\(h(u^2)\). Compactness and continuity give a finite \(t_*<0\) with the claimed plateau.
+
+For strictness take \(t<t_*\), \(h\in\mathcal H_{t_*}\), \(h(0)=1\). Fix \(t<s_1<s_2<t_*\)
+and a nonzero function \(g_0\ge0\) smooth and supported in \([s_1,s_2]\). Let \(h_0\) be
+its superposition \eqref{airy:2}. For large positive \(R\), \(h_0(-R)>0\), and
+\begin{equation}\label{airy:11}
+\eta_R=\frac{h(-R)}{h_0(-R)}
+    =O\!\left(R^{1/4}e^{-(t_*-s_2)\sqrt R}\right).
+\end{equation}
+Indeed use \eqref{airy:4} on the imaginary axis and the positive-argument asymptotic of
+the Airy function \cite{Airy}, uniformly on the fixed support of \(g_0\). The latter lower
+estimate also follows by shifting the Airy contour to height \(\sqrt{R+r}\) and rescaling
+the Gaussian. Put
+\[
+h_1(z)=\frac{h(z)-\eta_R h_0(z)}
+    {(1-\eta_R h_0(0))(1+z/R)} .
+\]
+The pole at \(-R\) is removable. The corresponding \(e^{-is_1 u+iP(u)}h_1(u^2)\) is
+bounded in the upper half-plane, since the numerator gives a bounded function there after
+multiplication by the phase, and the only upper pole at \(i\sqrt R\) cancels. Thus its
+Fourier support has the required lower endpoint \(s_1\).
+
+For \(z\ge0\) the normalized numerator, before division by \(1+z/R\), is bounded in
+modulus by \(1+C|\eta_R|\min(z,1)\). For \(z\le1\) subtract \(h(z)\) and use the vanishing
+of the difference at zero and bounded derivatives on that interval. For \(z\ge1\) use
+boundedness. By \eqref{airy:11} this proves \eqref{airy:3} for \(h_1\), for all
+sufficiently large fixed \(R\), with some positive constant depending on \(R\). In
+particular \(h_1'(0)<0\).
+
+Apply the two smoothings in Section~\ref{sub:airy3} to \(h_1\) and divide by the new value
+at zero. The strict bound persists with a smaller positive constant. On a small fixed
+neighborhood of zero this follows by local \(C^1\) convergence, positivity there and the
+strict derivative. Outside that neighborhood the gap is uniform, and convolution with
+\(k_\epsilon\) followed by the uniform estimate \eqref{airy:10} preserves it for small
+enough parameters. The resulting superposition has support separated from \(t\) and
+satisfies \eqref{airy:3}. This proves assertion 4 and completes the proof of
+Theorem~\ref{thm:airy}. \qed
+
+\section{The Fourier constraint for a single word}\label{sec:word}
+The objective is a single designated word under exact low-cost marginal observations.
+Passing to a continuum of frequencies loses a point of measure zero. We recover that point
+by an additional step-function probe with a genuine boundary term. This argument gives the
+difficult direction of the universal critical profile.
+
+\subsection{Statement and normalization}\label{sub:word1}
+
+\begin{theorem}[A single word]\label{thm:word}
+For finite, arbitrarily varying Bernoulli product references \(\pi\), take positive costs
+\(c_i\), failure probabilities \(0<p_i<1\), and put
+\[
+b=\max c_i,\qquad \bar p_i=\min(p_i,1/2),\qquad
+  D=2\sum_i c_i\bar p_i,\qquad U^3=\sum_i c_i^3\bar p_i(1-\bar p_i)(1-2\bar p_i).
+\]
+Let \(\mu\) be any probability law with exactly the reference marginals on all subsets of
+cost at most \(B\). Suppose
+\[
+U/b\to\infty,\qquad (B-D)/U\to t\in\mathbb R .
+\]
+Here \(0\) denotes the all-success word. Then every subsequential limit of
+\(\mu(0)/\pi(0)-1\) is \(h(0)\) for some \(h\in\mathcal H_t\) of Section~\ref{sec:airy}.
+In particular
+\begin{equation}\label{word:1}
+\limsup \big|\mu(0)/\pi(0)-1\big|\le A(t).
+\end{equation}
+\end{theorem}
+
+\noindent\emph{Proof.} Divide all costs and the budget by \(b\). Condition on success at
+all sites with \(p_i\ge1/2\), reserving their total cost. This is permissible for large
+indices since the remaining \(D\) is at least \(2U^3\). Those sites have the prescribed
+product marginal and the conditional law on the remaining ones matches at every remaining
+allowable cost. The target ratio is unchanged. Thus assume \(c_i\le1,\ p_i<1/2,\
+U\to\infty\) and write
+\[
+v_i=p_i(1-p_i),\quad d_i=c_i(1-2p_i),\quad
+ \lambda=\sum c_i p_i,\quad \sigma^2=\sum v_i c_i^2,\quad L=\sigma/U,\quad a=\pi(0).
+\]
+In particular \(L\ge\sqrt U\to\infty\). Write \(N=\sum X_i,\ Y=\sum c_i X_i,\ Z=\sum d_i
+X_i\), with \(X_i\) failure indicators. Write \(A\) for an exact failure set, \(m=|A|\).
+Use the cost transform \(P_f\) defined below, the expectation \(\mathbb E=\mathbb E_\pi\),
+and the real deviations \(w_A=\mu(A)/\pi(A)-1\).
+
+Here are the transform and the identities used throughout the proof. For a subset \(S\),
+abbreviate its cost by \(c(S)\). Set
+\[
+P_f(X)=a\sum_S f(c(S))\prod_{i\in S}\frac{p_i-X_i}{1-p_i}.
+\]
+Only sets in the cost support of \(f\) occur. Put \(X_J=\prod_{i\in J} X_i\), \(\Delta_i
+f(y)=f(y+c_i)-f(y)\), and \(Y_{-J}=\sum_{i\notin J}c_i X_i\). Then
+\begin{equation}\label{word:T}
+\begin{aligned}
+ a^{-1}\mathbb E_\pi X_J |P_f|^2
+   &=\prod_{i\in J}v_i\cdot\mathbb E_\pi
+    \left|\left(\prod_{i\in J}\Delta_i\right)f(Y_{-J})\right|^2,\\
+ P_f(A)&=\prod_{i\in A}(1-p_i)
+    \sum_{S\subseteq A}(-1)^{|S|}\mathbb E_\pi f(Y_{-A}+c(S)).
+ \end{aligned}
+\end{equation}
+In the first identity, setting \(X_i=1\) on \(J\) supplies the finite differences up to a
+sign. On all other sites the centered factors are orthogonal with squared norms
+\(p_i/(1-p_i)\), which produces the product expectation. The second identity follows by
+grouping terms at a specified word. In particular the map is an isometry up to \(\sqrt
+a\), and \(P_f(\varnothing)=\mathbb E_\pi f(Y)\).
+
+\subsection{Bounded deviations suffice on the relevant patterns}\label{sub:word2}
+
+Consider the region
+\[
+\mathcal E=\{N\le\sigma^2/\sqrt U,\quad Z\le\sqrt{\sigma U}\}.
+\]
+On it
+\begin{equation}\label{word:2}
+-1\le w_A\le 1+o(1)
+\end{equation}
+uniformly. Indeed \(B-c(A)=2\lambda_{-A}-Z(A)+(t+o(1))U\), where \(\lambda_{-A}=\mathbb E
+Y_{-A}\) and the complementary variance is at least \(\sigma^2-m/4\). The probability
+\[
+q_A=\Pr_\pi\{Y_{-A}\le (B-c(A))/2\}
+\]
+is \(1/2+o(1)\) by the bounded-summand normal approximation, since \(Z(A)=o(\sigma)\) and
+\(U=o(\sigma)\). The cutoff is positive for large indices. The individual square
+\(X_A(P^{(-A)}_{1_{\{y\le (B-c(A))/2\}}}/q_A)^2\) has value one at \(A\), is nonnegative
+everywhere, costs at most \(B\), and has expectation \(\pi(A)/q_A\). This proves
+\eqref{word:2}, including at the empty set.
+
+For a function \(g:\mathbb R\to\mathbb R\) write \(G=P_{g((\,\cdot-\lambda)/U)}\). We use two kinds of test.
+
+\par\smallskip\noindent\(\bullet\)\quad A real \(g\in C_c^\infty((-\infty,t/2))\).
+Occasionally replace it by \(g_n=g*T_n\), where \(T_n\) is the distribution of a variable
+with density \(T_0\), divided by \(U\) on the spatial axis. This changes the support by at
+most \(1/U\). The transforms have the additional multiplier \(D_0(u/U)\), of modulus at
+most one and converging uniformly to one on compact sets.
+\par\smallskip\noindent\(\bullet\)\quad A smooth real step \(h(x)=\int_x^\infty k(r)\,dr\)
+with \(k\in C_c^\infty((-\infty,t/2))\), \(\int k=1\). Write
+\(H=P_{h((\,\cdot-\lambda)/U)}\).
+
+Here \(T_0\) is the mixture of the triangular probability densities
+\(c_i^{-1}(1-|x|/c_i)_+\) with weights \(v_i c_i^2/\sigma^2\), and \(D_0\) its Fourier
+transform. Use also an even smooth cutoff \(\chi\) valued in \([0,1]\), equal to one on
+\([-1/8,1/8]\) and zero outside \([-1/4,1/4]\).
+
+All the tests vanish in cost above \(\lambda+(t/2-\epsilon)U\) for some fixed
+\(\epsilon>0\) once the test functions are fixed, for sufficiently large indices.
+Consequently the expectation under \(\mu\) of every product of two such tests is correct,
+even after multiplication by any single bit. For every such test \(V\), including the
+step, we have under either probability
+\begin{equation}\label{word:3}
+\mathbb E NV^2\ll a L,\qquad \mathbb E ZV^2\ll a U/L .
+\end{equation}
+Indeed the difference in the \(i\)-th coordinate of the input to the transform is
+\(O(c_i/U)\), supported on an interval of length \(O(U)\) near \(\lambda\), which has
+product probability \(O(U/\sigma)\). Apply \eqref{word:T} with one index. Summation gives
+\eqref{word:3} since \(\sum v_i c_i^2=\sigma^2\), \(\sum v_i c_i^2 d_i=U^3\). This
+concerns the derivative of the input, so the noncompact left tail of the step causes no
+problem.
+
+Put \(d_A'=w_A1_{\mathcal E}(A)\). By \eqref{word:3}, for each test \(V\) the contribution
+of \(\mathcal E^c\) to its squared norm under either law is at most
+\[
+O\big(a L\sqrt U/\sigma^2+a U/(L\sqrt{\sigma U})\big)=o(a/L).
+\]
+For any two of the tests \(G,H\), Cauchy--Schwarz and the matched expectation give
+\begin{equation}\label{word:4}
+\frac L a\,\mathbb E_\pi[d'_A G(A) H(A)]=o(1).
+\end{equation}
+Throughout \eqref{word:4} the normalization is \(L/a\) even when one test is a step. The
+use of the first moments of \(N,Z\) against both squared tests is what justifies this
+precision.
+
+\subsection{Frequency variables and the two diagonals}\label{sub:word3}
+
+Define
+\[
+\xi_u(A)=\sqrt{\pi(A)/a}\ P_{\exp(iu(\,\cdot-\lambda)/U)}(A),
+    \quad
+  K_n(u,v)=\sum_A d'_A\,\xi_u(A)\xi_v(A).
+\]
+This is a bilinear product, with no conjugation. Applying \eqref{word:T} one site at a time gives
+\[
+|\xi_u(A)|^2=\nu_u(A),\qquad
+    \nu_u=\bigotimes_i\operatorname{Bernoulli}(q_i(u)),\qquad
+    q_i(u)=4v_i\sin^2(c_i u/(2U)).
+\]
+Consider the two real even functions
+\[
+\alpha_n(u)=\sum_A d'_A(-1)^{|A|}\nu_u(A),\qquad
+       \beta_n(u)=\sum_A d'_A\nu_u(A).
+\]
+Along any subsequence on which \(w_\varnothing\to d\), pass to a further subsequence with
+weak-star limits \(\alpha,\beta\) in \(L^\infty(\mathbb R)\). They are real, even and
+bounded in modulus by one, by \eqref{word:2}.
+
+We claim that on compact frequency sets, in distributions,
+\begin{equation}\label{word:5}
+\frac L{\sqrt{2\pi}}K_n(u,v)\ \longrightarrow\
+    F(u)\delta(v-u)+\beta(u)\delta(v+u),\qquad
+    F(u)=e^{2iu^3/3}\alpha(u).
+\end{equation}
+Here and below \(n\) indexes the finite systems. No convergence of their individual coordinates is assumed.
+
+For \(a_1=|u|,a_2=|v|\) in a fixed compact interval, the total absolute product without \(d'_A\) is
+\[
+J(u,v)=\sum_A|\xi_u(A)\xi_v(A)|
+      =\prod_i\cos(\theta_i(a_1)-\theta_i(a_2)),\qquad
+  \theta_i(x)=\arcsin(2\sqrt{v_i}\sin(c_i x/(2U))).
+\]
+The derivative of \(\theta_i(x)\) is \(\sqrt{v_i}c_i U^{-1}(1+O(U^{-2}))\) uniformly
+there. Thus \(J\le e^{-cL^2(a_1-a_2)^2}\), and if \(a_2-a_1=z/L\) for bounded \(z\), then
+\(J=e^{-z^2/2}(1+o(1))\). To obtain the latter statement, use \(\log\cos
+x=-x^2/2+O(x^4)\). The maximum single angle difference is \(O(1/\sigma)\).
+
+Assume now \(a_1,a_2\) bounded away from zero and \(z\) bounded. Under the probability
+measure with weights \(|\xi_u(A)\xi_v(A)|/J\), the bits are independent with probabilities
+\[
+p_i'=\frac{\sin\theta_i(a_1)\sin\theta_i(a_2)}
+    {\cos(\theta_i(a_1)-\theta_i(a_2))}.
+\]
+Its total variation distance to \(\nu_x\), \(x=(a_1+a_2)/2\), tends to zero uniformly. Indeed
+\[
+|p_i'-q_i(x)|\le C v_i c_i^2 U^{-2}(a_1-a_2)^2,\qquad
+       q_i(x)\asymp v_i c_i^2 U^{-2}.
+\]
+These follow by the product formula for sines about the midpoint and the cosine
+denominator. The sum of \((p_i'-q_i(x))^2/(q_i(x)(1-q_i(x)))\) is
+\(O(L^2(a_1-a_2)^4)=o(1)\). The product chi-square bound and Cauchy--Schwarz prove the
+assertion.
+
+Under \(\nu_x\), \(Z/U=x^2+o_{\mathbb P}(1)\). Indeed \(\mathbb E_{\nu_x} Z=U
+x^2(1+O(U^{-2}))\) and \(\operatorname{Var}_{\nu_x} Z\le\mathbb E_{\nu_x}Z\). Under the
+normalized absolute product law the same convergence follows. The uniform phase expansion
+gives, for \(u\ne0\)
+\begin{equation}\label{word:6}
+\arg\xi_u(A)= -\operatorname{sgn}(u)\pi |A|/2+
+    \frac{u Z(A)}{2U}-\frac{u^3}{6}+o_{\mathbb P}(1).
+\end{equation}
+For the expansion, a present site contributes the phase of \(1-e^{iw}\), equal to
+\(-\operatorname{sgn}(w)\pi/2+w/2\) for small nonzero \(w=c_i u/U\). An absent site
+contributes the phase of \(1-p_i+p_i e^{iw}\), equal to
+\[
+p_i w-\tfrac16 v_i(1-2p_i)w^3+O\big(v_i(1-2p_i)|w|^5\big).
+\]
+Uniformity follows from the identity
+\[
+ \frac{d}{dw}\arg(1-p_i+p_i e^{iw})-p_i
+ =-\frac{2v_i(1-2p_i)\sin^2(w/2)}{1-4v_i\sin^2(w/2)} .
+\]
+Summing and subtracting the centering phase gives \eqref{word:6}.
+\par The deleted part of the third cumulant is at most \(Z(A)/4=O_{\mathbb P}(U)\). The
+fifth-order error is \(O(U^{-2})\) for bounded \(u\). Hence the phases of the two factors
+sum, modulo \(2\pi\), to \(\pi|A|+2\operatorname{sgn}(u)x^3/3+o_{\mathbb P}(1)\) for the
+same signs, and \(o_{\mathbb P}(1)\) for opposite signs. In particular for the same signs
+the normalized kernel equals \(e^{2i\operatorname{sgn}(u)x^3/3}\alpha_n(x)+o(1)\), and for
+opposite signs it equals \(\beta_n(x)+o(1)\). The absolute bound \eqref{word:2} permits
+replacing the normalized product law by \(\nu_x\) and the phases by their limits.
+
+In each quadrant change variables to \(x=(a_1+a_2)/2,\ z=L(a_2-a_1)\). The Jacobian is
+\(1/L\). Use the Gaussian bound to truncate \(z\), then weak-star convergence in \(x\).
+The region \(x\le\epsilon\) has total scaled integral \(O(\epsilon)\) on compact sets by
+the Gaussian bound. This proves \eqref{word:5} with the stated factor.
+
+\subsection{Application to compactly supported probes}\label{sub:word4}
+
+We detail why \eqref{word:5} can be tested against the Fourier transforms in
+\eqref{word:4}, with no implicit interchange at distant resonances. For a compactly
+supported probe \(g\) the transformed vector is
+\[
+\sqrt{\pi(A)/a}\,G(A)=(2\pi)^{-1}\int \widehat g(u)\xi_u(A)\,du .
+\]
+With the optional smoothing include \(D_0(u/U)\). Cut the integrand by the smooth
+multiplier \(\chi(u/U)\) defined above. The inverse transform of the discarded scalar
+multiplier times \(\widehat g\) is at most \(C_j U^{-j}(1+|x|)^{-2}\) for any fixed \(j\),
+by two integrations by parts and rapid decay. The optional smoothing is a convolution by a
+probability on \([-1/U,1/U]\), which preserves this estimate with a changed constant. Thus
+the discarded vector has squared norm \(O_j(U^{-2j}/L)\) by \eqref{word:T} and
+concentration on intervals of size \(U\). The whole compact probe has squared norm
+\(O(1/L)\). Cauchy--Schwarz handles any discarded term when both probes are compact.
+
+On the retained range the same angle derivative is comparable to its value at zero and
+gives \(|K_n(u,v)|\le C\exp(-cL^2(|u|-|v|)^2)\). After scaling by \(L\), the integrals
+outside any fixed large square tend uniformly to zero as the square grows, by rapid decay.
+This proves that \eqref{word:5} applies to compact probes in \eqref{word:4}. We obtain for
+all real \(g,h\in C_c^\infty((-\infty,t/2))\)
+\begin{equation}\label{word:7}
+\int_{\mathbb R}\widehat g(u)\big[\widehat h(u)F(u)
+    +\widehat h(-u)\beta(u)\big]\,du=0.
+\end{equation}
+Equivalently, as distributions on the open quadrant \(x,y<t/2\),
+\begin{equation}\label{word:8}
+\widehat F(x+y)+\widehat\beta(x-y)=0.
+\end{equation}
+Indeed \eqref{word:7} specifies \eqref{word:8} on all tensor product tests, which
+determine a distribution by density. Under \(s=x+y,\ r=x-y\) the region is \(s<t-|r|\).
+Differentiating in \(r\) on small rectangles shows that \(\widehat\beta\) is constant on
+the entire real line, since every \(r\) occurs. A constant Fourier transform of a bounded
+function must be zero, since its inverse is a multiple of the point mass at zero. Thus
+\(\beta=0\), and \eqref{word:8} gives \(\operatorname{supp}\widehat
+F\subseteq[t,\infty)\).
+
+By Section~\ref{sub:airy1} there exists \(h_*\in\mathcal H_t\) with \(\alpha(u)=h_*(u^2)\)
+almost everywhere. In particular \(F\) has an entire representative. To prove that
+\(h_*(0)=d\), we must still recover the value at a single point.
+
+\subsection{A step recovers the missing point}\label{sub:word5}
+
+Take a real compact probe \(g\) as before with \(\widehat g(0)\ne0\), and smooth it by
+\(T_n\). For \(H\) take the step of Section~\ref{sub:word2}. Distributionally its scalar
+Fourier transform is
+\[
+\widehat h(v)=\pi\delta_0(v)+i\widehat k(v)\operatorname{pv}(1/v).
+\]
+Indeed \(h\) is the convolution of the negative-half-line indicator with \(k\). The
+constant \(1/2\) yields the vector \(\tfrac12 1_{\{A=\varnothing\}}\), because \(P_1\) is
+the no-failure indicator with the transform used here. Also
+\begin{equation}\label{word:9}
+L G(\varnothing)\to\widehat g(0)/\sqrt{2\pi}.
+\end{equation}
+This follows by the bounded-summand Berry--Esseen estimate applied to
+\(g_n((Y-\lambda)/U)\), of uniformly bounded variation. The error \(O(1/\sigma)\) becomes
+\(O(1/U)\) after scaling by \(L\). The rescaled normal integral tends to the displayed
+value. Likewise \(H(\varnothing)=1/2+o(1)\).
+
+We justify the principal-value limit in \eqref{word:4} with these probes. The entire
+contribution from \(A=\varnothing\) to the \emph{nonconstant} step term after scaling is
+\(L d'_\varnothing G(\varnothing)(H(\varnothing)-1/2)=o(1)\). We may therefore sum only
+over \(N>0\) for this term. On compact frequency sets bounded away from both axes deletion
+of the empty pattern changes nothing in \eqref{word:5}, since
+\(\nu_u(\varnothing)\le\exp(-cL^2 u^2)\) there.
+
+First discard the part of the step with \(1-\chi(v/U)\). The scalar inverse transform has
+the same estimate \(C_j U^{-j}(1+|x|)^{-2}\) as above, since the singularity is cut away.
+This costs \(o(1)\) after scaling by \(L\), by the norm of the compact probe. To bound all
+large \(u\), even at exact resonances, put
+\[
+r(u)=\left(\sum_i q_i(u)\right)^{1/2},\quad
+ J_+(u,v)=\sum_{A\ne\varnothing}|\xi_u(A)\xi_v(A)|.
+\]
+The triangular mixture has precisely \(D_0(u/U)=r(u)^2/(L^2u^2)\), continuously
+interpreted at zero. We have \(r(u)\le L|u|\). The product of the one-coordinate
+affinities is at most \(\exp[-(r(u)-r(v))^2/2]\) by the squared distance of the vectors
+with entries \(\sqrt{q_i}\). Cauchy--Schwarz also gives \(J_+\le\min(1,r(v))\). On
+\(0<v\le U/4\) we have \(r(v)\asymp Lv\) and \(r'(v)\asymp L\) by differentiating its
+square. Take the geometric mean of the two bounds. Substitution \(y=r(v)\), \(z=r(u)\)
+gives
+\[
+\int_0^{U/4}J_+(u,v)\frac{dv}{v}
+ \ll\int_0^\infty e^{-(z-y)^2/4}\min(1,y)^{1/2}\frac{dy}{y}
+ \ll \frac1{1+z}.
+\]
+For \(z>2\) split at \(z/2\), and for \(z\le2\) use integrability at zero. Consequently
+\[
+LD_0(u/U)\int_0^{U/4}J_+(u,v)\frac{dv}{v}
+ \ll\frac{r(u)^2}{L u^2(1+r(u))}\le |u|^{-1}.
+\]
+This proves uniform tail control by \(\int_{|u|>R}|\widehat g(u)|\,du/|u|\) and justifies
+dropping \(|u|\ge U/4\). No power bound on \(L\) in terms of \(U\) is required.
+
+It remains to justify passage at zero for \(|u|,|v|\le U/4\). Pair the positive and
+negative halves of each Fourier integral, since all probes are real. For \(u,v>0\) the
+compact factor is a real part of \(\widehat g(u)D_0(u/U)\xi_u\). The step factor is a
+signed imaginary part of \(\widehat k(v)\xi_v\) divided by \(v\). The imaginary parts of
+the transforms of the two real scalar functions are \(O(u)\) and \(O(v)\) near zero.
+Separating even and odd cardinalities using \eqref{word:6} bounds the absolute sum over
+\(N>0\) of the paired integrands by
+\begin{equation}\label{word:10}
+C_j(1+u)^{-j}(1+v)^{-j}\,e^{-c L^2(u-v)^2}\,
+ \frac{(u+v)uv+v^3+v+(u^3+u)\min(1,L^2uv)}{v}.
+\end{equation}
+Indeed the phase error after the parity term is at most \(C(u Z/U+u^3)\). The affinity
+weighted by \(Z/U\) is at most \(Cuv e^{-cL^2(u-v)^2}\), and the affinity on nonempty
+patterns is bounded by \(C\min(1,L^2uv)e^{-cL^2(u-v)^2}\). This proves \eqref{word:10},
+with the linear contributions from the imaginary parts just described.
+
+After multiplication by \(L\), \eqref{word:10} has uniformly small tails at infinity by
+rapid decay and the integral bound below. The same integral on \(\min(u,v)\le\epsilon\) is
+\(O(\epsilon)+o_{L\to\infty}(1)\) for fixed \(0<\epsilon<1\). To see this first integrate
+on \(u\le2\epsilon\), using
+\[
+\int_0^\infty e^{-cL^2(u-v)^2}\min(1,L^2uv)\frac{dv}{v}
+    \ll (1+Lu)^{-1}.
+\]
+The terms with \(u+u^3\) cost at most \(C L\int_0^{2\epsilon}(u+u^3)/(1+Lu)\,du\). All
+other terms are Gaussian convolutions of polynomials with integrable weights. The part
+\(u>2\epsilon,\ v\le\epsilon\) tends to zero by the Gaussian tail, using
+\(\min(1,L^2uv)\le L^2uv\). This proves the principal-value passage, by first staying on
+compact sets away from the axes and then removing symmetric cutoffs. Formula
+\eqref{word:5} there follows with smooth cutoffs. Sharp ones can also be obtained by the
+Gaussian bounds.
+
+As \(\beta=0\), the limit of \eqref{word:4}, multiplied by \((2\pi)^{3/2}\), is thus
+\begin{equation}\label{word:11}
+0=\pi d\,\widehat g(0)
+    +\operatorname{pv}\int_{\mathbb R}
+    \widehat g(u)\,i\widehat k(u)F(u)\,\frac{du}{u}.
+\end{equation}
+In particular \eqref{word:9} supplies the constant in front of \(d\). An identical
+equation holds with \(F(0)\) in place of \(d\), without taking a limit. In fact
+\(F\widehat g\) is Schwartz by Section~\ref{sub:airy1}, and its Fourier transform is
+supported on \([t-\max\operatorname{supp}g,\infty)\), since the Fourier transform of
+\(\widehat g\) is \(2\pi g(-\,\cdot\,)\). This support is disjoint from that of the step
+\(h\). Pairing \(F\widehat g\) with \(\widehat h\) gives zero, exactly the same expression
+as \eqref{word:11} with \(F(0)\).
+
+Subtracting proves \(d=F(0)=h_*(0)\). This proves \eqref{word:1}, including the individual
+word and without any symmetry assumption on the competing law. \qed
+
+\section{Exact realization and deletion}\label{sec:table}
+The one-sided Fourier condition of Section~\ref{sec:word} is sufficient as well as
+necessary. The converse argument below preserves every prescribed marginal \emph{exactly}.
+It also works for the strict finite event of deleting one word. Relative convergence to
+zero on its own would be insufficient for deletion.
+
+\subsection{Statement}\label{sub:table1}
+
+A finite reference law \(\pi\) has independent failure bits, of probabilities \(0<p_i<1\)
+and arbitrary costs \(c_i>0\). Costs of sets add. A law \(\mu\) is admissible at \(B\ge0\)
+if it agrees with \(\pi\) on the full marginal of every set of cost at most \(B\).
+Identify a word with its failure set. Let \(a=\pi(\varnothing)\),
+\[
+m(B)=\min_\mu\frac{\mu(\varnothing)}a,\qquad
+ M(B)=\max_\mu\frac{\mu(\varnothing)}a,\qquad
+ B_*=\min\{B:m(B)>0\}.
+\]
+All extrema here are attained, by finite-dimensional compactness and finiteness of the subset costs. Put
+\[
+b=\max c_i,\qquad \bar p_i=\min(p_i,1/2),\qquad
+ D=2\sum_i c_i\bar p_i,\qquad
+ U^3=\sum_i c_i^3\bar p_i(1-\bar p_i)(1-2\bar p_i).
+\]
+Let \(A(t)\) be the maximum of \(h(0)\) over the real entire functions satisfying
+\[
+|h(z)|\le1\ \ (z\ge0),\qquad
+  \operatorname{supp}\mathcal F_u[e^{2iu^3/3}h(u^2)]\subseteq[t,\infty),
+ \qquad t_*=\max\{s:A(s)=1\}.
+\]
+The transform convention is \(\mathcal F f(\xi)=\int f(y)e^{-i\xi y}\,dy\). By
+Section~\ref{sec:airy}, \(A\) is continuous, positive, nonincreasing, and
+\(-\infty<t_*<0\).
+
+\begin{theorem}[Finite tables and exact deletion]\label{thm:tables}
+For every sequence with \(U/b\to\infty\) and \((B-D)/U\to t\in\mathbb R\),
+\begin{equation}\label{table:1}
+\boxed{\qquad m(B)\longrightarrow1-A(t),\qquad
+    M(B)\longrightarrow1+A(t).\qquad}
+\end{equation}
+Even if one adds \(0\le\mu\le2\pi\) to the constraints, the same limits hold. If
+\(t<t_*\), for all sufficiently large indices one can take \(\mu(\varnothing)=0\) exactly,
+with that same domination. It follows, with no assumption on \(B\), that as
+\(U/b\to\infty\)
+\begin{equation}\label{table:2}
+\boxed{B_*=D+t_*U+o(U).}
+\end{equation}
+All assertions with bounded scaled level in \eqref{table:1} are uniform on compact sets of
+levels, by continuity and subsequences. \end{theorem}
+The arrays need no common lattice or positive lower bounds on the costs or probabilities.
+This includes a mixture with arbitrarily many sites of bias above one half. A finite
+alphabet with a designated letter at each coordinate gives the identical problem by taking
+failure bits, then independently resampling each failed letter according to its
+conditional reference law.
+
+\subsection{An exact signed perturbation}\label{sub:table2}
+
+\noindent\emph{Proof of Theorem~\ref{thm:tables}.} The outer bounds of \eqref{table:1}
+follow from Section~\ref{sec:word}, with boundedness of the target ratios supplied by
+\eqref{word:2}. To attain the opposite bounds, take any smooth superposition of
+\eqref{airy:2} with \(\sup_{z\ge0}|h(z)|\le1\). Write
+\[
+f(y)=\int g(r)e^{iry}\,dr,\qquad
+ h(z)=\frac1{2\pi}\int f(y)e^{iy^3/3-izy}\,dy
+\]
+on the real line, where \(g\) is real Schwartz, supported in \([t+\delta,\infty)\) for a
+fixed \(\delta>0\). The function \(f\) is analytic in the open upper half-plane,
+continuous to its boundary and rapidly decreasing on every closed horizontal strip there.
+This follows by integration by parts, using the lower support endpoint of \(g\).
+
+For the disk automorphisms used below, set
+\[
+\begin{gathered}
+x_i=c_i/U,\quad \epsilon=\max_i x_i,\quad
+ r_i=\min(1,p_i/(1-p_i)),\\
+\alpha_i=(1-r_i)/(1+r_i)=1-2\bar p_i,\qquad
+ z_A=\sum_{i\in A}\alpha_i x_i .
+\end{gathered}
+\]
+In particular
+\begin{equation}\label{table:3}
+\sum_i(1-\alpha_i)x_i=D/U,\qquad
+    \sum_i\alpha_i(1-\alpha_i^2)x_i^3=4.
+\end{equation}
+Define \(V_i(w)=(r_i+w)/(1+r_iw)\), with \(V_i\equiv1\) for \(r_i=1\), and put
+\begin{equation}\label{table:4}
+\begin{gathered}
+R_i(y)=e^{-i\alpha_i x_i y}V_i(e^{ix_i y}),\qquad
+ T_A=\frac1{2\pi}\int f(y)e^{-iz_Ay}\prod_{i\notin A}R_i(y)\,dy,\\
+H_A=(-1)^{|A|}\Big(\prod_{i\in A}r_i\Big)T_A.
+\end{gathered}
+\end{equation}
+Conjugate symmetry gives real values. For any \(J\) of cost at most \(B\),
+\begin{equation}\label{table:5}
+\sum_{A\supseteq J}H_A=0.
+\end{equation}
+Indeed the integrand after removing the factor \(f/(2\pi)\) is
+\[
+e^{-iy\sum_i\alpha_i x_i}\prod_{j\in J}(-r_j)
+    \prod_{i\notin J}(V_i(e^{ix_i y})-r_i).
+\]
+A free site with \(r_i=1\) makes it zero. Otherwise each free factor has an absolutely
+convergent Fourier series with frequencies \(x_i,2x_i,\dots\). Each term in the product
+has frequency
+\(\xi\ge(D-c(J))/U\ge-t+o(1)\), after including the exponential. Its integral against
+\(f/(2\pi)\) is \(g(-\xi)=0\) for large enough indices. These are finite families at each
+index, so absolute convergence at each index suffices. This proves \eqref{table:5}
+including \(J=\varnothing\).
+
+\subsection{Convergence simultaneously for every word}\label{sub:table3}
+
+On the real axis \(|R_i|=1\). For \(|x_i y|\le1\), write \(w=x_i y\). The log derivative
+of \(R_i\) with respect to \(w\) is
+\[
+\frac{i\alpha_i(1-\alpha_i^2)\sin^2(w/2)}
+ {\cos^2(w/2)+\alpha_i^2\sin^2(w/2)} .
+\]
+The expansion gives
+\begin{equation}\label{table:6}
+\log R_i(y)=\frac{i}{12}\alpha_i(1-\alpha_i^2)x_i^3 y^3+
+    O\big(\alpha_i(1-\alpha_i^2)x_i^5|y|^5\big).
+\end{equation}
+The constant is uniform in \(\alpha_i\in[0,1]\), since after removal of the displayed
+factor the logarithmic derivative has uniformly bounded analytic coefficients near zero.
+Choose the logarithm vanishing at zero. Put \(\gamma_A=\sum_{i\notin
+A}\alpha_i(1-\alpha_i^2)x_i^3/12\). Then
+\begin{equation}\label{table:7}
+0\le\gamma_A\le1/3,\qquad 0\le1/3-\gamma_A\le \epsilon^2 z_A/12,\qquad
+ T_A=\frac1{2\pi}\int f(y)e^{i\gamma_A y^3-iz_Ay}\,dy+o(1) .
+\end{equation}
+The error is uniform by \eqref{table:3}, \eqref{table:6} on compact sets and the
+integrable tail of \(f\). For bounded \(z_A\) this gives \(T_A=h(z_A)+o(1)\). For
+\(z_A\to\infty\) the integral tends uniformly to zero, since \(f(y)e^{i\gamma y^3}\) runs
+through a compact subset of \(L^1\) for \(0\le\gamma\le1/3\). Equivalently one integration
+by parts gives a uniform \(O_f(1/z_A)\) bound.
+
+Thus \(T_\varnothing\to h(0)\) and \(C_n=\max(1,\sup_A|T_A|)=1+o(1)\). The two measures
+\begin{equation}\label{table:8}
+\pi(A)\ \pm\ aH_A/C_n
+\end{equation}
+are nonnegative and bounded by \(2\pi(A)\), since \(\pi(A)=a\prod_{i\in A}p_i/(1-p_i)\).
+They have total mass one and exactly the prescribed marginals by \eqref{table:5} and
+inclusion-exclusion. Their target ratios converge to \(1\pm h(0)\). Taking the supremum in
+Section~\ref{sec:airy} proves \eqref{table:1}, including the version with domination.
+Convex mixtures give the whole intervening interval.
+
+\subsection{Finite deletion with no limit interchange at zero}\label{sub:table4}
+
+If \(t<t_*\), take a superposition with \(h(0)=1\) and \(|h(z)|\le1-c\min(z,1)\) from
+\eqref{airy:3}. We prove the \emph{exact} comparison \(|T_A|\le T_\varnothing\). For
+\(z_A\ge\eta\), any fixed \(\eta>0\), it follows from \eqref{table:7} and strictness, for
+sufficiently large indices. Near zero define
+\[
+H_n(z)=\frac1{2\pi}\int f(y)e^{-izy}\prod_i R_i(y)\,dy .
+\]
+This converges to \(h(z)\) locally in \(C^1(\mathbb R)\) by \eqref{table:6} and
+integrability of \((1+|y|)f(y)\). Thus for a fixed small \(\eta>0\), \(H_n\ge1/2\) and
+\(H_n'\le-c/2\) on \([0,\eta]\) eventually. Also \(H_n(0)=T_\varnothing\).
+
+We give the strip estimate, since the denominators could be arbitrarily small on the
+boundary. For \(y=u+iv\), \(0\le v\le1\), the maximum modulus of \(V_i\) on a centered
+circle occurs at the positive real point by differentiation with respect to the cosine of
+the angle. Hence
+\[
+|R_i(y)|\le e^{\alpha_i x_i v} V_i(e^{-x_i v})
+   \le \exp(C\alpha_i(1-\alpha_i^2)x_i^3)
+\]
+by \eqref{table:6}. On \(y=u+i\),
+\[
+|R_i(u+i)-1|\le C\alpha_i(1-\alpha_i^2)x_i^3(1+|u|)^4 .
+\]
+For \(|x_i y|\le1\) this follows from \eqref{table:6}. Otherwise \(x_i(1+|u|)\ge1\). If
+\(r_i\ge1/2\), put \(w=e^{ix_i y}\) and use \(|V_i(w)-1|\le
+2(1-r_i)/(1-e^{-x_i})\ll\alpha_i/x_i\) and \(|e^{-i\alpha_i x_i y}-1|\ll\alpha_i x_i
+|y|\). If \(r_i<1/2\), use \(|V_i(w)-w|\le4r_i\) and \(|e^{i(1-\alpha_i)x_i y}-1|\ll r_i
+x_i |y|\), with \(\alpha_i(1-\alpha_i^2)\asymp r_i\). These prove the stated estimate.
+
+For \(0\le z_A\le\eta\) move the contours for \(T_A\) and \(H_n(z_A)\) to \(y=u+i\). By
+the preceding estimates and \eqref{table:3} every subproduct is bounded on the strip by an
+absolute constant, and on the shifted line
+\[
+\sum_{i\in A}|R_i(u+i)-1|
+      \le C(1+|u|)^4\sum_{i\in A}\alpha_i(1-\alpha_i^2)x_i^3
+      \le C(1+|u|)^4\epsilon^2 z_A .
+\]
+These estimates include \(r_i=1\) by the convention in \eqref{table:4}. A telescoping sum,
+the strip decay of \(f\) and \(e^{z_A}\le e^\eta\) now give
+\[
+|T_A-H_n(z_A)|\le C_f\epsilon^2 z_A .
+\]
+This proves the comparison, even if the smallest positive \(z_A\) is arbitrarily small.
+When \(z_A=0\) the deleted factors are all identically one. Replace \(C_n\) by
+\(T_\varnothing\) in \eqref{table:8}, using the negative sign. This gives the required
+exact zero. With the positive sign the ratio is exactly two. Squeezing \(B_*\) between
+\(D+(t_*\pm\eta)U\), for every fixed \(\eta>0\), proves \eqref{table:2}.
+
+One can also arrange strict inequalities \(0<\mu(A)<2\pi(A)\) at every nonempty pattern
+when deleting. For each finite family decrease each \(r_i\) slightly so that
+\(0<r_i<\min(1,p_i/(1-p_i))\). Recompute all the \(\alpha_i,z_A,R_i\), keeping \(x_i\)
+unchanged. Choose the perturbation small enough that the changes of the two sums in
+\eqref{table:3} are at most \(1/n\) at sequence index \(n\). Then \eqref{table:5} still
+holds thanks to \(\delta\). In \eqref{table:7} replace \(1/3\) by
+\(\gamma_\varnothing=1/3+o(1)\), with \(0\le\gamma_\varnothing-\gamma_A\le\epsilon^2
+z_A/12\). All comparison estimates persist. The strict odds bounds give the stated strict
+inequalities. \qed
+
+\subsection{Bernoulli and Poisson specializations}\label{sub:table5}
+
+\subsubsection*{Equal Bernoulli biases}
+
+In the notation of Benjamini, Gurel-Gurevich and Peled \cite[\S4.9]{Independent}, let
+\(p\in[1/2,1)\) now denote the probability of \emph{success}, \(q=1-p\), and \(n_c(k,p)\)
+the least number of \(k\)-wise independent bits allowing the all-ones word to be absent.
+Unit costs give \(D=2nq,\ U^3=npq(2p-1)\). In the full range \(k(2p-1)\to\infty\),
+allowing \(p\) to vary,
+\begin{equation}\label{table:9}
+\boxed{\quad 2q\,n_c(k,p)-k=
+    (-t_*+o(1))\big(kp(2p-1)/2\big)^{1/3} .\quad}
+\end{equation}
+Indeed put \(L_k=(kp(2p-1)/2)^{1/3}\) and take the integers nearest to
+\((k+(-t_*\pm\eta)L_k)/(2q)\) for small fixed positive \(\eta\). They have \(U/L_k\to1\),
+since rounding changes \(2nq\) by at most one. At the smaller length exact deletion is
+impossible by \eqref{table:1}, and at the larger it is possible by
+Section~\ref{sub:table4}. Adjoining independent bits preserves deletion. This proves
+\eqref{table:9}. At fixed scaled level \eqref{table:1} also gives both minimal and maximal
+all-ones probabilities divided by \(p^n\). Along bounded \(k(2p-1)\) the continuous limit
+need not apply. The case of exact fairness is outside the growing third-cumulant regime.
+
+\subsubsection*{The discrete Poisson moment problem}
+
+Let \(R\ge1\) be an integer and let \(v>0\). Consider probability distributions on
+\(\mathbb Z_{\ge0}\) matching the moments through order \(R\) of \({\rm Pois}(v)\). Their
+infimum and supremum of mass at zero, divided by \(e^{-v}\), have the limits \(1-A(t)\)
+and \(1+A(t)\) as \(v\to\infty\), \((R-2v)/v^{1/3}\to t\). For \(t<t_*\) there is an exact
+deletion for all sufficiently large indices.
+
+Here are details on the order of limits. At fixed \(R,v\) use \(n\) bits of probability
+\(v/n\), \(n>2v+R\), then let \(n\to\infty\). By symmetrizing, admissible laws are exactly
+count distributions matching the first \(R\) factorial moments of \({\rm Bin}(n,v/n)\),
+lifted uniformly on each count layer. The two laws \eqref{table:8} and the deletion laws
+are bounded by twice their binomial references, so along subsequences their count laws
+converge with all fixed moments to laws bounded by twice the Poisson reference. The
+explicit construction works for all sufficiently large outer indices and then all
+sufficiently large \(n\). Otherwise select an increasing sequence of offending indices
+with \(n\) large enough that \(U/v^{1/3}\to1\), contradicting
+Sections~\ref{sub:table2}--\ref{sub:table4} for that sequence. For each accuracy use one
+fixed superposition, followed by arbitrarily large \(n\).
+
+Conversely any Poisson moment competitor at fixed \(R,v\) can be approximated in mass at
+zero by such \emph{moment-matching binomial competitors}, without requiring domination in
+this direction. Mix in an arbitrarily small positive proportion of the reference, truncate
+above \(n\), and correct the moment errors of orders \(0,\ldots,R\) on the fixed nodes
+\(0,\ldots,R\). The moment matrix there is invertible, the desired binomial moments
+converge, and truncation errors tend to zero by finiteness of the \(R\)-th moment. The
+corrections tend to zero, leaving the mixed masses nonnegative. At each outer index make
+the mixing and correction errors arbitrarily small relative to the fixed \(e^{-v}\). A
+diagonal choice of \(n\) now proves the outer bounds by \eqref{table:1}.
+
+For Selberg's equal-size model \cite[pp.~2--3]{Model} write \(v_R\) for the last
+nonnegative value of the normalized lower polynomial problem, with \(\theta(0)=1,\
+\theta(j)\le0\) on positive integers, \(\deg\theta\le R\). Then
+\begin{equation}\label{table:10}
+\boxed{\quad v_R=\frac R2-\frac{t_*}{2}
+    \left(\frac R2\right)^{1/3}+o(R^{1/3}).\quad}
+\end{equation}
+For the strict forcing side, at fixed sufficiently large outer index with scaled level
+tending to \(t>t_*\), all sufficiently large binomial models have minimum mass at least
+\(c_t e^{-v}\). By finite linear programming duality there are degree-\(\le R\)
+polynomials \(\theta_n\) below the zero indicator on the grid \(0,\ldots,n\) with this
+mean. Their positive parts are bounded by the zero indicator, so the expected absolute
+values are at most two. The first \(R+1\) nodes have limiting positive masses, hence
+bounded values there and bounded coefficients at fixed \(R,v\). Pass to a subsequence. All
+integer inequalities survive, and the Poisson expectation is positive by moment
+convergence. Divide by \(\theta(0)>0\) to normalize. On the deletion side every such
+normalized polynomial has nonpositive Poisson expectation, by evaluating it under the
+matching law missing zero.
+
+To justify the endpoint convention, for each fixed \(v,R\) a maximizing normalized
+polynomial exists by the same interpolation bound on any level set bounded below in mean.
+For each feasible polynomial \(e^v\mathbb E_v\theta=1+\sum_{j\ge1}\theta(j)v^j/j!\) is
+strictly decreasing for \(v>0\), since at least one term is strictly negative. Attainment
+makes the optimized expression strictly decreasing as well. Hence a nonpositive upper
+bound on it at \(v\) gives \(v_R\le v\). Apply the two tests at
+\(v=(R-(t_*\pm\eta)(R/2)^{1/3})/2\) and let \(\eta\downarrow0\). This proves
+\eqref{table:10}. We distinguish the normalized lower polynomial value, which can be
+negative, from the probability infimum, which is always nonnegative.
+
+\clearpage
+\part{Optimal sieves and exponential sums}
+
+\section{Optimal sifting bounds in large dimension}\label{sec:sieve}
+Selberg's large-dimensional upper bound for the sifting limit is
+\(2\kappa+0.4454\) \cite[eq.~(14.40)]{Selberg}; see also
+\cite[pp.~37--38]{Ford}. Brady \cite[p.~3, Conjecture~1]{Thesis}
+asked whether some absolute \(\varepsilon>0\) gives
+\(\beta_\kappa\le2\kappa-\varepsilon\kappa^{1/3}\) for every sufficiently
+large real \(\kappa\). The equal-size model \cite{Model} suggests the
+scale. Related approaches use Poisson moment matching \cite{Poisson},
+iteration \cite{Iterations} and semidefinite constraints \cite{SDP}.
+Here the optimization ranges over all admissible data. The sifting
+limits of particular weight constructions, such as the sieves of
+Diamond, Halberstam and Richert \cite{Diamond} and the
+\(\Lambda^2\Lambda^-\) sieve \cite{Franze}, concern restricted families.
+
+\subsection{Conventions and result}\label{sub:sieve1}
+
+Use Brady's convention \cite[Ch.~6, (6.1), pp.~80--81]{Thesis}. Fix a multiplicative \(K\)
+with \(g(p)=K(p)/p\in[0,1)\),
+\[
+A_0(x)=\sum_{p\le x}g(p)\log p=(\kappa+o(1))\log x.
+\]
+Use nonnegative real weights on integers, \(y=z^s\), and require
+\begin{equation}\label{eq:individual}
+ |A_d-yg(d)|\le K(d)=dg(d)
+ \qquad\left(d\mid\prod_{p<z}p,\ \text{including }d=1\right).
+\end{equation}
+There is no restriction to integers at most \(y\). Here \(A_d\) is the weight divisible by
+\(d\), \(S\) is the weight divisible by none of these primes, and
+\(V(z)=\prod_{p<z}(1-g(p))\). The functions \(f_\kappa(s),F_\kappa(s)\) are the optimal
+asymptotic bounds for \(S/(yV(z))\) as \(z\to\infty\) at fixed \(\kappa,K,s\). More
+explicitly, take the lower limit of the infima and the upper
+limit of the suprema over admissible weights as \(z\to\infty\).
+The lower and upper estimates below apply for every fixed \(K\), including
+when a different fixed \(K\) is chosen at each outer index. Thus they apply
+also to the best bounds common to all such \(K\). The starting point in
+\(z\) may depend on \(K\).
+
+\begin{theorem}[Brady's conjecture and the two sifting functions]\label{thm:brady}
+Write \(L_\kappa=(\kappa/3)^{1/3}\). For any real \(t\), as \(\kappa\to\infty\) through
+real values and \((s_\kappa-2\kappa)/L_\kappa\to t\),
+\begin{equation}\label{sieve:1}
+\boxed{\qquad f_\kappa(s_\kappa)=1-A(t)+o(1),\qquad
+    F_\kappa(s_\kappa)=1+A(t)+o(1).\qquad}
+\end{equation}
+Here \(A,t_*\) are exactly the one-sided Fourier extremum and its last plateau point in
+Section~\ref{sec:airy}. For the sifting limit \(\beta_\kappa=\inf\{s:f_\kappa(s)>0\}\),
+\begin{equation}\label{sieve:2}
+\boxed{\qquad\beta_\kappa=2\kappa+t_* L_\kappa+o(L_\kappa).\qquad}
+\end{equation}
+Since \(t_*<0\), this proves Conjecture~1, for instance with
+\(\varepsilon=-t_*/(2\sqrt[3]{3})\).
+\end{theorem}
+
+\paragraph{The unit-coefficient convention.}
+We use Ford's dimension condition \cite[pp.~18, 37, Definition~2]{Ford}.
+Use \(P(z)=\prod_{p\le z}p\), \(r_d=A_d-Xg(d)\) and multiplicative
+\(g\) with \(0\le g(p)<1\). For a fixed finite \(B\) assume
+\begin{equation}\label{sieve:3}
+\sum_{u\le p\le w}\ell_p\le \kappa\log\frac{\log w}{\log u}+\frac B{\log u},
+  \qquad \ell_p=-\log(1-g(p)),\qquad 2\le u\le w\le z.
+\end{equation}
+Define \(\beta_\kappa^{\rm as}\) as the infimum of the exponents for
+which a positive constant independent of the sieve gives the following
+type of lower bound for each fixed finite \(B\) and all sufficiently
+large \(z\). We allow the starting point to depend on \(B\).
+
+\begin{theorem}[Asymptotic positivity with unit error coefficients]\label{thm:ford}
+For every \(t>t_*\), all sufficiently large \(\kappa\), every fixed
+finite \(B\) and \(z\ge z(\kappa,B,t)\), one has
+\begin{equation}\label{sieve:4}
+S\ \ge\ c_{\kappa,t}XV(z)-
+    \sum_{\substack{d\le z^{2\kappa+tL_\kappa}\\d\mid P(z)}}|r_d|,
+    \qquad c_{\kappa,t}>0.
+\end{equation}
+Here \(X>0\) is the mass parameter, \(S\) is the sifted weight and
+\(V\) uses \(p\le z\). Both \(g\) and the sieve may vary with \(z\). The sum includes \(d=1\). The asymptotic
+positivity threshold satisfies
+\[
+ \beta_\kappa^{\rm as}=2\kappa+t_* L_\kappa+o(L_\kappa).
+\]
+This assertion is for large \(z\), without uniformity down to small
+\(z\). The two optimal curves in \eqref{sieve:1} are for \eqref{eq:individual} alone.
+\end{theorem}
+
+\subsection{A two-sided transfer with coefficient control}\label{sub:sieve2}
+
+\noindent\emph{Proof of Theorems~\ref{thm:brady} and~\ref{thm:ford}.} Fix \(\kappa\) large, \(\delta=\kappa^{-3}\) and
+\(H_0=3\kappa\log\kappa+1\). On the large-prime band \(c_p=\log p/\log z>\delta\) set
+\[
+H=\sum\ell_p,\qquad \lambda=\sum c_p\ell_p,\qquad W^3=\sum c_p^3\ell_p,\qquad
+  a_b=e^{-H}.
+\]
+We use \(H\le H_0\), established in Section~\ref{sub:sieve3}. Round \(c_p\) up on a fixed
+grid \(r_1,\ldots,r_J\) inside \([\delta,1]\) of mesh at most \(1/(1+H_0)\) containing the
+endpoints. Round ties consistently. Write \(j(p)\) for the assigned group. The total
+additional Poisson mean must vanish. Take \(\rho=1/\kappa\) and
+\begin{equation}\label{sieve:5}
+\begin{gathered}
+\theta_j=\rho/J+\sum_{j(p)=j}\ell_p,\quad
+   H'=H+\rho,\\
+\lambda'=\sum_j r_j\theta_j=\lambda+O(1),\qquad
+   (W')^3=\sum_j r_j^3\theta_j=W^3+O(1).
+\end{gathered}
+\end{equation}
+The errors are absolute, by the Lipschitz bound three on \(x^3\) on the price interval.
+
+At fixed data approximate each independent \({\rm Pois}(\theta_j)\) by \(n\) failure bits
+of bias \(\theta_j/n\) and cost \(r_j\). Take \(n\to\infty\). Then \(D=2\lambda'\) for
+large \(n\), \(U^3\to(W')^3\), and the zero mass \(a_n\to e^{-H'}\). Take the budget
+\(u=s_\kappa-1\), using all sets of total cost at most \(u\) with
+no rounding of the budget. Suppose that, in the outer limit, \(W'\to\infty\) and
+\begin{equation}\label{sieve:6}
+(u-2\lambda')/W'\to t'.
+\end{equation}
+Finite linear programming duality supplies multilinear polynomials of cost \(\le u\) below
+and above the zero indicator whose expectations are the exact minimum and maximum mass at
+zero in the matching problem. Indeed the monomial indexed by \(J_0\) records its
+all-failure intersection, and these observations determine the prescribed
+marginals. By Theorem~\ref{thm:tables}, any inner cluster values of the
+two expectations divided by \(a_n\) tend respectively to \(1-A(t')\) and
+\(1+A(t')\) as the outer index increases. Indeed at outer index \(j\)
+choose \(n\) so large that each ratio under consideration is within
+\(1/j\) of its cluster value and \(|U^3-(W')^3|\le1/j\). The resulting
+diagonal sequence satisfies the hypotheses of that theorem.
+
+Symmetrize each polynomial within groups to obtain polynomials of the counts, as sums of
+\(\prod_j\binom{y_j}{m_j}\) with \(\sum r_jm_j\le u\). The ordinary degree is at most
+\(K_0=\lceil u/\delta\rceil\). The lower test has mean at least zero and positive part
+bounded by the zero indicator, so its expected absolute value is at most \(2a_n\). The
+upper test is nonnegative with expectation at most one. On the grid \(\{0,\ldots,K_0\}^J\)
+each reference probability is bounded below by a positive constant at fixed
+\(\kappa,s_\kappa\), uniformly in \(H\le H_0\) and in the group contents, for large \(n\).
+This follows directly from \(\rho/J\le\theta_j\le H_0+1\). Interpolation gives a uniform
+bound on every coefficient. Thus at fixed data along a subsequence the coefficients
+converge, yielding
+\[
+\Phi^-(y)\le1_{\{y=0\}}\le\Phi^+(y)
+    \qquad(y\in\mathbb Z_{\ge0}^J).
+\]
+Indeed every fixed grid point eventually lies in the binomial support. Expectations
+converge by factorial moments. In particular under the independent Poisson counts the two
+mean ratios relative to \(e^{-H'}\) have exactly the limits specified after
+\eqref{sieve:6}. The coefficient bound is valid even in instances outside the scale
+\eqref{sieve:6}.
+
+To return to the original events use independent \(Y_p\sim{\rm Pois}(\ell_p)\),
+\(Y'_j\sim{\rm Pois}(\rho/J)\), \(T_j=Y'_j+\sum_{j(p)=j}Y_p\). Conditional on the failure
+bits \(X_p\), take \(Y_p=0\) at success and take a positive-truncated Poisson at failure.
+At an impossible failure with \(\ell_p=0\) prescribe one. Set
+\[
+Q_b^-=e^\rho\mathbb E[\Phi^-(T)\mid X],\qquad
+       Q_b^+=e^{\rho}\mathbb E[\Phi^+(T)\mid X].
+\]
+These bracket the large-band success indicator \(I_b\) pointwise. A nonempty failure set
+forces \(T\ne0\), and at the empty pattern the probability of \(T=0\) is \(e^{-\rho}\).
+Thus the factor \(e^\rho\) on both sides preserves the inequalities and exactly cancels
+the change in the reference mass. Under the product law of the original bits,
+\begin{equation}\label{sieve:7}
+\frac{\mathbb E Q_b^-}{a_b}\to1-A(t'),\qquad
+    \frac{\mathbb E Q_b^+}{a_b}\to1+A(t')
+\end{equation}
+by the Poisson mean identities.
+
+To bound the coefficients, use the conditional binomial moment generating function
+\[
+\mathbb E\!\left[\prod_j(1+w_j)^{T_j}\mid X\right]
+    =e^{(\rho/J)\sum w_j}
+    \prod_p\left(1+X_p\frac{e^{\ell_p w_{j(p)}}-1}{1-e^{-\ell_p}}\right)
+\]
+with the quotient interpreted as \(w_{j(p)}\) at zero. Each selected position costs at
+least one degree of its own group, so the Boolean tests have actual cost at most \(u\).
+The series for each quotient has nonnegative coefficients and sums to \(e^{\ell_p}\) at
+one. Thus each Boolean coefficient is bounded by \(e^{H+2\rho}\) times the uniform bound
+for the binomial-basis coefficients, independent of the number of primes, \(z\), or the
+least positive probability. This point is necessary for the original arithmetic
+remainders.
+
+\subsection{The direct inequalities}\label{sub:sieve3}
+
+For Brady's hypothesis the jump at \(p\) in \(A_0(x)\) implies \(g(p)\to0\). By partial
+summation at each fixed \(\kappa\), on the large band
+\[
+H=\kappa\log(1/\delta)+o_z(1),\qquad
+      \lambda=\kappa(1-\delta)+o_z(1),\qquad
+      W^3=\kappa(1-\delta^3)/3+o_z(1).
+\]
+For instance the measure \(\sum_{p}g(p)c_p\delta_{c_p}\) on \([\delta,1]\) converges
+weakly to \(\kappa\,dx\) there, and replacing \(g\) by \(\ell\) changes the mass by
+\(o_z(1)\). These facts and \eqref{sieve:5} imply \eqref{sieve:6} with \(t'=t\) in the
+successive limits. Every use of a sequence here can take \(z\) so large at the fixed outer
+data that all three displayed errors have absolute value below \(1/\kappa\). The same
+holds for a sequence witnessing an alleged violation of an asymptotic bound, by taking
+arbitrarily large violating \(z\)'s at the fixed data. Hence \eqref{sieve:7} gives the
+required two-sided product bounds uniformly in this order of limits.
+
+For Ford, \eqref{sieve:3} gives \(H\le H_0\) eventually and the following bounds uniformly
+in the profiles at fixed \(\kappa,B\):
+\begin{equation}\label{sieve:8}
+\lambda\le\kappa(1-\delta)+o_z(1),\qquad
+ W^3\le\kappa(1-\delta^3)/3+o_z(1),\qquad
+ \lambda-W^3\le\kappa\int_\delta^1(1-r^2)\,dr+o_z(1).
+\end{equation}
+For a proof, bound the mass of every subinterval \([a,b]\subset[\delta,1]\) for
+\(\sum\ell_p\delta_{c_p}\) by \(\kappa\log(b/a)+B/(a\log z)\). Use upper sums on any fixed
+partition for the nonnegative weights \(r,r^3,r-r^3\), then refine after taking the
+limsup. Boundary repetitions only enlarge the upper sums.
+
+Fix \(t>t_*\) and \(s_\kappa=2\kappa+t L_\kappa\). If
+\(\lambda\le\kappa-(|t|+2)L_\kappa\), the elementary ramp described below already gives a
+lower test of cost at most \(2\lambda'+3<u\) with mean at least \(a_b\kappa^{-4}\). This
+uses the same interpolation and coefficient bounds as above, or simply the optimal lower
+test since it does at least as well as the ramp. Otherwise \eqref{sieve:8} gives
+\(W^3=\kappa/3+O_t(L_\kappa+1)\) and all cluster values in \eqref{sieve:6} are finite and
+at least \(t\). By continuity and monotonicity of \(A\), \eqref{sieve:7} gives a lower
+ratio at least \((1-A(t))/2>0\) eventually. This is uniform by subsequences, taking \(z\)
+sufficiently large at each fixed \(\kappa,B\). Thus we have a lower ratio at least
+\(\kappa^{-4}\) in either case.
+
+For the ramp calculation, in the approximating Bernoulli model let \(Y\) be total cost,
+\(N\) the failure count and \(f(y)=(\lambda'+1-y)_+/(\lambda'+1)\). Use \((1-N)P_f^2\), a
+pointwise minorant of the zero indicator. Its expectation divided by the product success
+probability is, by \eqref{word:T},
+\[
+\mathbb E f(Y)^2-\sum_i v_i \mathbb E|\Delta_i f(Y_{-i})|^2
+ \ \ge\ \mathbb E f(Y)^2+\frac{\operatorname{Cov}(Y,f(Y))}{\lambda'+1}
+ =\frac{\mathbb E f(Y)}{\lambda'+1}\ge(\lambda'+1)^{-2}.
+\]
+Indeed \(0\le-\Delta_i f\le c_i/(\lambda'+1)\) and the covariance is \(\sum_i v_i
+c_i\mathbb E\Delta_i f(Y_{-i})\). The cost is at most \(2\lambda'+3\).
+
+Partition \(0<c_p\le\delta\) into \(\delta 2^{-j-1}<c_p\le\delta 2^{-j}\), \(j\ge0\). With
+\(n_j\) failures in block \(j\), put
+\[
+\begin{gathered}
+k_j=2\lceil\kappa^2\rceil(j+1),\quad
+ U_j=\sum_{l=0}^{k_j}(-1)^l\binom{n_j}l,\quad
+ D_j=\binom{n_j}{k_j+1},\\
+U_s=\prod_j U_j,\quad
+ D_s=\sum_j D_j\prod_{i\ne j} U_i.
+\end{gathered}
+\]
+Bonferroni gives \(0\le U_j-1_{\{n_j=0\}}\le D_j\). Products and telescoping give the
+pointwise estimates below. Supports in the Boolean expansion of \(D_s\) have exactly one
+exceptional block of size \(k_j+1\). This explains the coefficient bound. The cost is at
+most \(\delta\sum_j 2^{-j}(k_j+1)\). For \(L_j=\sum_{p\text{ in block }j}\ell_p\),
+\[
+\frac{\mathbb E D_s}{\mathbb E U_s}\le
+ \sum_j e^{L_j}L_j^{k_j+1}/(k_j+1)! .
+\]
+For each fixed block, \(\limsup_{z\to\infty}L_j\le\kappa\log2\). All blocks are bounded at
+fixed input, by \eqref{sieve:3} for Ford and by \(\sum_{\sqrt w<p\le w}g(p)\le2A_0(w)/\log
+w\), \(\ell_p\ll_K g(p)\) for Brady. The factorial gives summable domination, so the
+limsup is bounded by the series with \(L_j=\kappa\log2\), giving the claimed decay.
+
+Thus, for both conventions, the small-prime factors satisfy
+\[
+0\le U_s-I_s\le D_s,\qquad
+ \mathbb E D_s/\mathbb E U_s\le \exp(-c\kappa^2\log\kappa),
+ \qquad {\rm cost}\le O(1/\kappa)
+\]
+for large enough \(z\) after fixed \(\kappa\), where \(I_s\) is success in the small
+blocks. Both have coefficients of modulus at most one. Their supports use disjoint sets of
+variables from the large band. Consequently
+\begin{equation}\label{sieve:9}
+U_s Q_b^--D_s\le I_s I_b\le U_s Q_b^+
+\end{equation}
+at cost at most \(s_\kappa-1/2\) eventually, with coefficients bounded by
+\(C_{\kappa,t}\ge1\) independent of \(z\) and the profile (allow dependence on the fixed
+level). In the product mean divided by \(V(z)\), the additive loss from \(D_s\) is at most
+\(2\exp(-c\kappa^2\log\kappa)/a_b=o(\kappa^{-4})\) since \(a_b\ge e^{-1}\delta^\kappa\).
+The multiplicative error of \(U_s\) tends to zero as well.
+
+In Brady's case the arithmetic remainders divided by \(yV(z)\) cost at most
+\[
+\frac{C_{\kappa,t} z^{s_\kappa-1/2}}{yV(z)}
+    \prod_{p<z}(1+g(p))=o_z(1)
+\]
+by partial summation, with \(y=z^{s_\kappa}\) and \(V(z)=(\log z)^{-\kappa+o(1)}\). We
+used \(K(d)=dg(d)\) over the squarefree products. This proves the lower bound for
+\(f_\kappa\) and upper bound for \(F_\kappa\) in \eqref{sieve:1}. In Ford's case divide
+the lower polynomial in \eqref{sieve:9} by \(C_{\kappa,t}\). It remains a minorant with
+expectation at least \(V(z)/(2C_{\kappa,t}\kappa^4)\) and all coefficients of modulus at
+most one. Substitution gives \eqref{sieve:4}.
+
+\subsection{Sharpness and actual deletion}\label{sub:sieve4}
+
+For Brady take any fixed \(K\) as above. On all primes below \(z\), with \(p_i=g(p)\),
+\(c_i=c_p\), omit zero-probability events. For fixed \(\kappa\)
+\[
+D=2\kappa+o_z(1),\qquad U^3=\kappa/3+o_z(1)
+\]
+by partial summation of \(A_0\). For each fixed dimension, \(g(p)\to0\), so one can
+replace the clipped bias and third cumulant by \(g(p)\) here with an error tending to
+zero. Each fixed initial set of primes contributes a vanishing amount. Apply
+Section~\ref{sec:table} at budget \(s_\kappa\), choosing both competitors bounded by twice
+the product law. For the sequential limit the supremum and infimum with this extra bound
+can be used directly. Multiply the pattern probabilities by \(y\), placing the mass
+\(y\mu(A)\) at the integer \(\prod_{p\in A}p\), with empty product 1. For a squarefree
+product \(d\) of these primes, \(d\le y\) gives zero remainder. At \(d>y\) the domination
+gives \(|r_d|\le yg(d)\le K(d)\). Products containing an omitted prime have zero mass and
+zero main term. All of \eqref{eq:individual} holds, so these examples give the opposite
+bounds in \eqref{sieve:1}.
+
+For \(t<t_*\), Section~\ref{sub:table4} gives a law missing the zero word for all
+sufficiently large \(\kappa\) and then all sufficiently large \(z\) at budget
+\(2\kappa+tL_\kappa\). The same law works at every smaller nonnegative budget. In the
+realization above the mass multiplier \(y=z^s\) is changed with that budget. This makes
+the optimal lower bound exactly zero up to the indicated level. For Ford, take
+\(g(p)=\kappa/p\) for \(p>2\kappa\), zero otherwise, satisfying \eqref{sieve:3} for some
+fixed \(B=B(\kappa)\) by the prime harmonic sum estimate with error \(O(1/\log u)\) and
+the summable correction \(O_\kappa(\sum_{p\ge u} p^{-2})\). Use the very same deletion at
+the inclusive endpoint, adjoining independent events beyond \(z\) if necessary. All
+remainders up to the indicated level vanish while \(S=0\).
+
+Squeezing with \(t=t_*\pm\eta\) for every fixed \(\eta>0\) proves \eqref{sieve:2} in both
+conventions. Positivity gives the upper bound on the threshold. Exact deletion,
+rather than convergence of the minimum to zero, gives the lower bound.
+\qed
+
+\clearpage
+\section{Exponential sums and cutoff times}\label{sec:rates}
+The analytic theorem of Section~\ref{sec:airy} also describes a
+finite-dimensional norm problem. Here a rational multiplier takes the
+place of the product of Bernoulli factors. Its poles record the rates,
+and its inverse leaves a function supported on a half-line.
+
+\subsection{Endpoint and norming conventions}\label{sub:rates1}
+
+Let \(\lambda_j\), \(1\le j\le N\), be a multiset closed under conjugation. Allow
+repetitions. Suppose that for a fixed \(\theta<\pi/6\)
+\[
+|\arg\lambda_j|\le\theta,\qquad \lambda_j\ne0 .
+\]
+Write \(V\) for the real span of the real and imaginary parts of
+\(x^k e^{-\lambda x}\), \(0\le k<m_\lambda\), where \(m_\lambda\) is the multiplicity in the list. Define
+\[
+E(S)=\max\{p(S):p\in V,\ |p(x)|\le1\text{ on }[0,S]\},\qquad
+ T=\sup\{S>0:E(S)=1\} ,
+\]
+using 0 if the set is empty. For \(S>0\) the maximum is attained since a compact interval
+defines a norm on the finite-dimensional space. By translation invariance, \(E\) is
+nonincreasing. Let \(T_0\) denote the smallest length giving
+\(\|p\|_{[0,T_0]}=\|p\|_{[0,\infty)}\) for all \(p\in V\), which exists by continuity and
+compactness. Always \(T_0\le T\), since a global maximum strictly after \(T\) would give
+equality \(E=1\) there. We will prove the asymptotic for both conventions without
+requiring an implication from a tie to a strict maximum. In all cases \(T<\infty\) since
+the unit ball for \([0,1]\) tends uniformly to zero at infinity.
+
+In Protasov and Kamalov \cite[Theorem~3]{Cutoff}, a cutoff time for a Hurwitz matrix is
+characterized by the reciprocal of \(E(S)\), with the space of scalar solutions of the
+minimal polynomial. Use \(-\lambda_j\) equal to its roots with their multiplicities in
+that polynomial, not the characteristic polynomial unless the two agree.
+
+Put
+\[
+a_j=1/\lambda_j,\qquad D=2\sum_j\Re a_j,\qquad
+        L^3=2\sum_j\Re(a_j^3),\qquad\epsilon=\max_j |a_j|/L .
+\]
+\begin{theorem}[Endpoint norm and cutoff]\label{thm:rates}
+For every sequence of such spaces with \(\epsilon\to0\),
+\begin{equation}\label{rates:1}
+\boxed{\quad E(D+t_n L)\ \longrightarrow A(t)\quad(t_n\to t\in\mathbb R),
+       \qquad T=D+t_* L+o(L).\quad}
+\end{equation}
+The shortest norming length has the same expansion:
+\(T_0=D+t_*L+o(L)\).
+\end{theorem}
+In particular for \(p(x)=e^{-x}P(x)\) of degree at most \(n\) in the polynomial factor, the endpoint is
+\[
+2(n+1)+t_*(2(n+1))^{1/3}+o(n^{1/3}).
+\]
+Under \(r=e^{-x}\), the real-rate case also gives the shortest terminal interval
+\([e^{-T_0},1]\) for the associated powers \(r^{\lambda_j}\), with logarithmic factors for
+repeated exponents. Complex rates in \eqref{rates:1} need no separation or
+commensurability.
+
+For the weight \(e^{-x}\) this is a last-contact problem of the type
+studied by Saff and Varga \cite[\S4]{Contact}. Their monic
+\emph{error} problem \cite[(4.12)]{Contact} belongs to the Gaussian
+theory of Lubinsky and Saff \cite[Theorem~3.2]{Gaussian}: substitution
+\(x=y^2\) and taking the even part reduce it to the monic problem of
+degree \(2n\) with weight \(e^{-y^2}\). The uniform closure question
+for two varying endpoint orders \cite[Conjecture~4.2]{Electrostatic}
+was settled by He and Li \cite[Theorem~1(ii)]{Jacobi}. The quantity
+here is the value at a moving endpoint of the unit ball.
+
+\subsection{A centered rational transform}\label{sub:rates2}
+
+We use the Fourier convention of Section~\ref{sec:airy}. Put \(d_j=a_j/L,\ M=D/L=2\sum_j d_j\), which is real. Then
+\[
+2\sum_j d_j^3=1,\qquad \sum|d_j|^3\le(2\cos(3\theta))^{-1},\qquad
+ M\ge \cos(\theta)/\epsilon^2\longrightarrow\infty .
+\]
+Define a multiplier and its inverse Fourier transform
+\[
+B(y)=e^{iMy}\prod_j\frac{1-i d_j y}{1+i d_j y},\qquad
+       K=\mathcal F^{-1}B .
+\]
+On the real axis \(|B|=1\) by conjugation of the list. Its logarithmic derivative is
+\begin{equation}\label{rates:2}
+B'(y)/B(y)=2i\sum_j \frac{d_j^3 y^2}{1+d_j^2 y^2}.
+\end{equation}
+Thus \(B\to e^{iy^3/3}\) locally uniformly on the complex plane as \(\epsilon\to0\), since
+the poles go to infinity and the error in the logarithm on fixed compacts is
+\(O(\epsilon^2)\). On the real line each fixed number of derivatives of \(B\) and
+\(B^{-1}\) is bounded by a fixed polynomial in \(1+|y|\), uniformly over the lists with
+\(\epsilon\) small. Indeed \(|1+d_j^2 y^2|\gg_\theta 1+|d_j y|^2\), so this follows by
+differentiating \eqref{rates:2} and using the cubic sum bound.
+
+For \(p\in V\) extend \(p\) by zero to \(x<0\), and set
+\[
+P(x)=1_{\{x\ge-M\}}p(D+Lx),\qquad
+       G=\mathcal F^{-1}\big(B^{-1}\widehat P\big).
+\]
+Two elementary rational-transform facts are
+\begin{equation}\label{rates:3}
+\operatorname{supp}G\subseteq(-\infty,0],\qquad
+     K=(-1)^N\delta_{-M}+1_{\{x\ge-M\}}\,q(D+Lx)
+    \quad \text{for some }q\in V.
+\end{equation}
+In fact, \(\widehat P\) is \(e^{iMy}\) times a proper rational function with denominator
+\(\prod_j(1+i d_j y)\) and numerator of degree at most \(N-1\). Dividing by \(B\) replaces
+the denominator by \(\prod_j(1-i d_j y)\). Inverse transforming by partial fractions gives
+an integrable sum of polynomial times exponential terms on the negative half-line, proving
+the assertion about \(G\). Dividing the numerator of the uncentered product by the
+denominator gives the constant \((-1)^N\) plus a proper rational function of the first
+kind, proving the other assertion. In particular \(P=K*G\). These are ordinary
+convolutions with a finite signed measure at each fixed index.
+
+If \(\|P\|_\infty\le1\), the family of \(G\)'s is bounded in tempered distributions, even
+though a uniform \(L^1\) bound is not needed. To see this, pair with a Schwartz function.
+After Fourier transformation the test is multiplied by the reflected inverse multiplier,
+which has uniform polynomial derivative bounds. The \(L^1\) norm of its transformed test
+is controlled by a fixed finite Schwartz seminorm, for instance using two integrations by
+parts. The bound follows from the uniform bound on \(P\).
+
+\subsection{Kernel convergence past the center}\label{sub:rates3}
+
+For each fixed \(R>0\) the kernels \(K\), on \(x\ge-R\) and for all sufficiently small
+\(\epsilon\), are smooth functions. On this half-line,
+\begin{equation}\label{rates:4}
+K(x)\longrightarrow \operatorname{Ai}(x)
+        \quad\text{with every fixed derivative and every polynomial weight}.
+\end{equation}
+There is also convergence locally uniformly on complex compact sets of their analytic
+continuations from \(x>-M\). To obtain bounds uniform over very disparate rates we deform
+the Fourier inversion contour. Bounds on the real line alone would not justify
+\eqref{rates:4}.
+
+Take \(0<\gamma<1\) so small that \(3\theta+2\arctan(2\gamma)<\pi/2\). Use the contour
+\(y=u+iv\), \(v=1+\gamma |u|\). For \(|u|\ge1/\gamma\) and \(0\le v'\le v\), let
+\(w=u+iv'\). Uniformly over \(j\),
+\begin{equation}\label{rates:5}
+\Re\left(\frac{d_j^3 w^2}{1+d_j^2 w^2}\right)
+ =\frac{\Re(d_j^3 w^2)+|d_j|^4|w|^4\Re d_j}{|1+d_j^2 w^2|^2}
+ \ \ge\ c_\theta\frac{|d_j|^3 u^2}{1+|d_j|^2 u^2}.
+\end{equation}
+For negative \(u\) take the argument of \(w\) modulo \(\pi\) before squaring. The two
+summands in the numerator both have the asserted positive margin. This also keeps the
+deformation away from poles and zeros there. For bounded \(u\) there are no poles in the
+strip of deformation once \(\epsilon\) is small. By \eqref{rates:2} and integration in the
+vertical direction from the real axis,
+\begin{equation}\label{rates:6}
+|B(u+iv')|\le
+    \exp\!\left(-c_\theta v'\frac{u^2}{1+\epsilon^2 u^2}\right).
+\end{equation}
+Here we used \(\sum|d_j|^3\ge1/2\).
+
+Consequently for any fixed \(R\), all small enough \(\epsilon\), and \(x\ge-R\),
+\begin{equation}\label{rates:7}
+K(x)=\frac1{2\pi}\int_{\text{contour}} B(y)e^{ixy}\,dy .
+\end{equation}
+For a distributional justification pair the real-axis inversion with a smooth compactly
+supported test on \((-R-1,\infty)\). Its transform at \(-y\) is
+\(O_m((1+|y|)^{-m}e^{(R+1)\Im y})\) for \(\Im y\ge0\). On the vertical ends
+\eqref{rates:6} dominates this growth for \(|u|\) sufficiently large and \(\epsilon\)
+sufficiently small. Sending the ends to infinity proves \eqref{rates:7} for the pairing.
+The bent contour integral converges absolutely, so it gives the ordinary kernel on this
+region. Increasing \(R\) slightly covers endpoints.
+
+More explicitly, for any fixed \(C>0\), outside a sufficiently large fixed interval on the
+contour the coefficient \(c_\theta u^2/(1+\epsilon^2 u^2)\) exceeds \(C\) for every
+sufficiently small \(\epsilon\). Thus for \(x\ge-R\), any fixed number of differentiations
+only costs a polynomial, with an integrable majorant even after extracting \(e^{-x}\). On
+complex compact sets the additional \(\exp(|u||\Im x|)\) can be absorbed by choosing \(C\)
+larger. Dominated convergence, \eqref{rates:2}, and the Airy integral with the same
+contour give \eqref{rates:4}. The limit contour identity follows by the same test-function
+deformation for \(e^{iy^3/3}\), whose modulus at \(u+iv'\) is \(e^{-u^2v'+(v')^3/3}\).
+This also proves the claimed complex convergence. In particular for \(x\ge0\) the needed
+real derivatives are bounded by constants times \(e^{-x}\), uniformly for small
+\(\epsilon\).
+
+\subsection{Compactness and the half-line norm}\label{sub:rates4}
+
+Let \(P_n\) be as in Section~\ref{sub:rates2} with \(\|P_n\|_\infty\le1\). Extract a
+weakly convergent subsequence \(G_n\to G\) in tempered distributions using the common
+seminorm bound and separability. The limit is real and supported on \((-\infty,0]\). For
+\(x\) in any fixed real compact set,
+\begin{equation}\label{rates:8}
+P_n(x)\longrightarrow P(x)
+    =\left\langle G(v),\operatorname{Ai}(x-v)\right\rangle .
+\end{equation}
+The test in \(v\) is multiplied throughout by a fixed smooth cutoff equal to one on a
+neighborhood of \((-\infty,0]\) and zero on \([1,\infty)\). This makes it Schwartz. Indeed
+the point mass in \eqref{rates:3} does not enter this pairing for large indices, since it
+would require \(v=x+M>0\). The convergence in \eqref{rates:4} with weights and derivatives
+gives convergence of the cutoff tests in the Schwartz topology, uniformly on compact sets
+of \(x\). This proves \eqref{rates:8} locally uniformly, also for the analytic extensions
+by \eqref{rates:7}, and gives an entire \(P\). For compact complex \(x\) the same
+estimates apply with \(\Re(x-v)\) bounded below and \(\Im(x-v)\) bounded. Furthermore
+\begin{equation}\label{rates:9}
+|P_n(x)|\le C_\theta e^{-x}\quad(x\ge0)
+\end{equation}
+for all sufficiently large indices. Use the common Schwartz seminorm bound on \(G_n\) and
+the derivative estimates from Section~\ref{sub:rates3}, observing that \(e^v\) absorbs any
+fixed polynomial in \(v\le1\).
+
+Equations \eqref{rates:8}--\eqref{rates:9} bound the whole half-line norm uniformly whenever
+\(|p|\le1\) on \([0,D+t_n L]\) and \(t_n\to t\). If it were false along a sequence, divide
+by the diverging whole norm. A point of modulus one for the rescaled functions lies to the
+right of \(t_n\) in scaled coordinates, and by \eqref{rates:9} lies in a fixed compact
+set. But \eqref{rates:8} gives an entire limit vanishing on \((-\infty,t)\), hence
+vanishing identically, a contradiction. Thus \eqref{rates:8} applies also to the original
+bounded-prefix extremizers, after a common constant rescaling.
+
+We check exactly which continuous class occurs. For a limit in \eqref{rates:8} one has
+\(|P(x)|\le1\) on \(x\le t\). Write \(h(z)=P(t-z)\). We claim
+\begin{equation}\label{rates:10}
+h\in\mathcal H_t .
+\end{equation}
+Approximate \(G\) in tempered distributions by real smooth compactly supported functions
+supported in \((-\infty,0]\), by cutoff at the left followed by convolution with a smooth
+probability on a short negative interval. The approximants can be chosen uniformly bounded
+in a common finite Schwartz seminorm on tests. For example use cutoffs \(\chi(v/m)\) equal
+to one on \([-m,m]\) and convolution at scale \(1/m\). For each approximant \(G_m\),
+changing variable \(r=t-v\) in \eqref{rates:8} gives a smooth Airy superposition with
+spectral support \(r\ge t\). Thus \eqref{airy:6} gives the one-sided support in
+\eqref{rates:10}, independently of the norm of the approximant. This support passes to the
+limit. Indeed \(\operatorname{Ai}\) and all fixed derivatives decay rapidly at positive
+infinity and grow at most polynomially at negative infinity by the standard Airy
+asymptotics \cite{Airy}. Consequently the seminorm of the cutoff test
+\(\operatorname{Ai}(t-u^2-v)\) as a function of \(v\) is at most polynomial in \(u\).
+Split at \(v=-2(1+|t|+u^2)\) to see this directly. The approximating functions converge
+pointwise with a uniform polynomial majorant, hence in tempered distributions after
+multiplication by \(e^{2iu^3/3}\). This proves \eqref{rates:10}. By
+Section~\ref{sec:airy}, every subsequential extremal limit at \(t\) is at most \(A(t)\).
+
+\subsection{Realizing smooth profiles with the prescribed rates}\label{sub:rates5}
+
+Take \(h\) as in \eqref{airy:2}, with spectral density \(g\) supported on
+\([t+\delta,\infty)\), and set \(G(v)=g(t-v)\). This is Schwartz supported in
+\((-\infty,-\delta]\). Define on the whole real line
+\[
+P_n=K_n*G .
+\]
+By \eqref{rates:3}, its restriction to \(x\ge-M_n\) comes exactly from a member of \(V_n\)
+under \(x\mapsto D_n+L_nx\). Indeed the point mass gives \(G(x+M_n)=0\), and in the
+remaining integral \(x-v>-M_n\) for every \(v\) in the support. Translating polynomial
+times exponential functions leaves the same space, and the integrals of their coefficients
+converge since \(\Re\lambda_j>0\) and \(v\) is negative. There is no approximation of the
+prescribed list of exponents.
+
+Since \(\widehat G\) is Schwartz and \(B_n\) has modulus one on the real axis, dominated
+convergence on that line gives
+\[
+P_n(x)\longrightarrow \int G(v)\operatorname{Ai}(x-v)\,dv
+    = h(t-x)
+\]
+uniformly on the real line with every fixed derivative. Hence
+\[
+ \sup_{-M_n\le x\le t_n}|P_n(x)|\le1+o(1),
+ \qquad P_n(t_n)\to h(0).
+\]
+Divide by the
+larger of one and the prefix norm. The smooth approximation part of Section~\ref{sec:airy}
+gives \(\liminf E(D+t_n L)\ge A(t)\). Together with \eqref{rates:10} this proves the first
+limit in \eqref{rates:1}.
+
+If \(t<t_*\), choose the strict \(h\) of \eqref{airy:3}. The profile \(h(t-x)\) is
+positive and strictly increasing on a fixed neighborhood of \(t\), with derivative bounded
+below by a positive constant, and its modulus has a uniform gap from one on \(x\le
+t-\eta\) for any fixed \(\eta>0\). Uniform \(C^1\) convergence shows that the maximum of
+\(|P_n|\) on \([-M_n,t_n]\) occurs at \(t_n\) and is immediately exceeded to the right.
+Thus the interval ending at \(D_n+t_n L_n\) is strictly too short, even in the norming
+convention. For \(t>t_*\), \(E(D+t_n L)<1\) for large indices by \eqref{rates:1}.
+Squeezing at \(t_*\pm\eta\) proves
+\[
+T_0=D+t_* L+o(L),\qquad T=D+t_* L+o(L).
+\]
+The strict slope at the endpoint is what excludes a tie on the shorter interval. \qed
+
+\subsection{Comparison of the three limits}\label{sub:rates6}
+
+The equality of the profiles is a limiting statement. For instance a single real rate
+gives a strictly decreasing exponential, whereas a single bit has a budget with a
+discontinuous transition. The exact common object appears after centering and taking the
+specified limits. For arbitrary sequences satisfying the hypotheses of
+Section~\ref{sec:table} and of this theorem, at corresponding levels \(B=D_{\rm
+bit}+tU_{\rm bit}+o(U_{\rm bit})\) and \(S=D_{\rm exp}+t L_{\rm exp}+o(L_{\rm exp})\),
+\[
+\frac{M(B)-m(B)}{2}=E(S)+o(1),\qquad
+        \frac{B_*-D_{\rm bit}}{U_{\rm bit}}-\frac{T-D_{\rm exp}}{L_{\rm exp}}\to0 .
+\]
+The same identity with \((F_\kappa(s)-f_\kappa(s))/2\) follows from
+Section~\ref{sec:sieve}. At angle \(\pi/6\), conjugate pairing can make the cubic sum
+vanish. The angular margin in \eqref{rates:5} keeps this degeneracy out of the
+norm limit.
+
+\clearpage
+\part{Supercritical deviations and tails}
+\section{Logarithmic recovery beyond the critical window}\label{sec:moderate}
+Keep the notation of Theorem~\ref{thm:tables}. Let \(b_0\) denote the
+largest cost among the sites with \(p_i<1/2\); here \(U>0\).
+In Part~III we use \(s=B-D\) for the excess in a table, and \(s_\kappa\)
+for the level of a sieve. In particular a growing level in the
+normalization of Part~I is \(t=s/U\).
+
+\begin{theorem}[Logarithmic recovery]\label{thm:log}
+Suppose \(s>0\) and
+\[
+ s/U\to\infty,\qquad h b_0\to0,\qquad h=\sqrt{s/U^3}.
+\]
+For each of \(E=1-m(B)\) and \(E=M(B)-1\),
+\begin{equation}\label{mod:1}
+ -\log E=(2/3+o(1))(s/U)^{3/2}.
+\end{equation}
+The same holds with the extra constraint \(0\le\mu\le2\pi\).
+\end{theorem}
+
+The dominant exponent can be read from a single analytic inequality
+under this extra constraint. To bound unrestricted laws we divide the
+cubic mass into blocks and assign levels recursively. Only the sum of the
+levels is constrained.
+
+\subsection{A finite estimate under domination}
+
+Condition on success at all sites with \(p_i\ge1/2\), subtracting their total cost from
+\(B\) and \(D\). That joint marginal is measured, and the conditioned law has all required
+remaining marginals at the reduced budget. The target ratio is unchanged. Conditioning
+preserves domination when present. For any converse construction on the reduced list with
+deviation \(\Delta\), take its product as a signed measure with the one-site deviations
+\[
+    (1-p_i)(\delta_0-\delta_1)
+\]
+on the charged sites. Add or subtract the resulting signed measure from the original
+product. Indeed a measured intersection missing any charged site annihilates the signed
+part. An intersection containing all of them leaves a measured support on the remaining
+list. Domination by the product for the absolute signed measure is preserved, as is the
+relative deviation at the empty word. Hence we work below half.
+
+For a signed \(\Delta=\mu-\pi\) with all measured intersections zero and
+\(|\Delta|\le\pi\) pointwise, write \(r_i=p_i/(1-p_i)\). For every \(v>0\),
+\begin{equation}\label{mod:3}
+\boxed{\displaystyle
+  |\Delta(\varnothing)|/a\ \le\
+   \exp\{-Bv+\mathcal L(v)\},\quad
+  \mathcal L(v)=\sum_i\log\frac{1+r_i e^{vc_i}}{1+r_i e^{-vc_i}} .}
+\end{equation}
+To prove it, put \(w_i=e^{c_i(z-v)}\), \(\rho_i=e^{-vc_i}\), and
+\[
+ f_{i,0}=(1+r_i w_i)^2,\qquad
+ f_{i,1}=(1-w_i/\rho_i)(1-\rho_i w_i),\qquad
+ C_i=(1+r_i/\rho_i)(1+r_i\rho_i).
+\]
+The function
+\[
+    P(z)=\frac{1}{a}\sum_A \Delta(A)\prod_i \frac{f_{i,1_{\{i\in A\}}}}{C_i}
+\]
+is a finite exponential sum. Expanding each numerator as
+\(f_{i,0}+X_i(f_{i,1}-f_{i,0})\), the difference has no constant term in \(w_i\). Thus
+every surviving exponential has frequency strictly above \(B\), by the vanishing
+intersections. For \(\Re z=v\),
+\[
+    |f_{i,0}|+r_i|f_{i,1}|=
+    |1+r_i w_i|^2+r_i(\rho_i+\rho_i^{-1}-2\Re w_i)=C_i.
+\]
+Hence \(|P|\le1\) on that line. The function \(e^{-B(z-v)}P(z)\) is bounded in the left
+half-plane and is bounded there by one by the maximum principle for bounded analytic
+functions. At \(z=0\), \(f_{i,1}=0\) and \(\prod_i (f_{i,0}/C_i)=e^{-\mathcal L(v)}\). This
+proves \eqref{mod:3}. In particular no commensurability is needed.
+
+For \(v b_0\le 1/2\),
+\begin{equation}\label{mod:4}
+\mathcal L(v)=D v+U^3v^3/3+O(U^3v^3(v b_0)^2).
+\end{equation}
+With \(x=vc_i\), \(\alpha_i=1-2p_i\), the summand is
+\(x-2\operatorname{artanh}(\alpha_i\tanh(x/2))\). Its derivative minus \(1-\alpha_i\) is
+\(\alpha_i(1-\alpha_i^2)\tanh^2(x/2)/(1-\alpha_i^2\tanh^2(x/2))\).
+This proves \eqref{mod:4}, including arbitrarily near-fair biases.
+
+At \(v=h\) this gives the desired upper estimate for the dominated problem. It also gives
+the elementary right-hand bound
+\begin{equation}\label{mod:5}
+c(1+t)^{-1/4}e^{-2t^{3/2}/3}\ \le A(t)\le e^{-2t^{3/2}/3}
+    \qquad(t\ge0).
+\end{equation}
+Indeed take a sequence of, say, bias \(1/4\) unit-cost arrays with \(U\to\infty\),
+\(B=D+tU\), and the dominated extremizers of Theorem~\ref{thm:tables}. In \eqref{mod:3}
+use \(v=\sqrt t/U\), interpreting zero by continuity. For the opposite direction use
+\(h_0(z)=\operatorname{Ai}(t-z)/\|\operatorname{Ai}\|_{\infty,\mathbb R}\) in
+Section~\ref{sec:airy}, by approximating the point mass at \(t\) by smooth probabilities
+supported just to its right. Then use positivity and the standard real Airy asymptotic, or
+translate the Airy contour to height \(\sqrt t\) and rescale the Gaussian.
+
+\subsection{A uniform bound at high levels}\label{sub:rough}
+
+The block argument below uses the critical theorem at finitely many
+levels per block. A single block, however, may be assigned almost the
+whole budget. We first give a bound valid at arbitrarily high levels.
+
+\begin{lemma}\label{lem:rough}
+For \(p_i<1/2\), \(b_0=\max c_i\), and \(s\ge C(U+b_0)\), every law
+admissible at \(B=D+s\) satisfies
+\begin{equation}\label{eq:rough}
+ \left|\frac{\mu(\varnothing)}{\pi(\varnothing)}-1\right|
+ \le C\exp\left\{-c\,\frac{s}{b_0}
+    \log(1+b_0\sqrt{s/U^3})\right\}.
+\end{equation}
+The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Rescale to \(b_0=1\). Use \(d_i=c_i(1-2p_i)\), \(v_i=p_i(1-p_i)\),
+\(Z(A)=\sum_{i\in A}d_i\), and let
+\[
+ w=s/32,\quad h_*=s/16,\quad
+ m_*=\left\lfloor\tfrac18\min(s,(s/U)^{3/2})\right\rfloor,\quad
+ \rho=\frac{\eta w^2}{m_*U^3},\quad \ell=\log(1+\rho).
+\]
+Take \(\eta>0\) sufficiently small and then the constant in the lower
+bound on \(s\) sufficiently large. In particular \(m_*\ge1\).
+
+\emph{A pair of tests on any complement.}
+In this paragraph \(\pi',a',Y,\lambda,\sigma,U'\) refer to an arbitrary
+sublist, with \(a'=\pi'(\varnothing)\), \(Y\) its random cost,
+\(\lambda=\mathbb E Y\), \(\sigma^2=\operatorname{Var}Y\) and
+\((U')^3=\sum d_i v_i c_i^2\le U^3\). Put \(l=\min(1,w/\sigma)\),
+taking \(l=1\) at \(\sigma=0\). Convolve a fixed even smooth probability
+density supported on \([-3/4,3/4]\) and positive in its interior with
+\(m_*\) uniform probabilities on \([-1/(8m_*),1/(8m_*)]\).
+The resulting density \(\varphi\) is uniformly positive on
+\([-1/2,1/2]\) and has bounded seminorms at each fixed order.
+Write \(\varphi_w(x)=w^{-1}\varphi(x/w)\). With the triangular mixture
+\(T_0\) of Section~\ref{sub:word2} for the sublist (a point mass at zero
+if \(\sigma=0\)), set
+\[
+ g=w\varphi_w*T_0,\qquad h(x)=\int_x^\infty\varphi_w(y)\,dy,\qquad
+ G=P_{g(\cdot-\lambda)},\quad H=P_{h(\cdot-\lambda)} .
+\]
+Here the transform is on the sublist. We shall use
+\begin{align}
+ G(\varnothing)H(\varnothing)&\asymp l,\qquad \mathbb E G^2\ll a'l,
+ \label{eq:pairmean}\\
+ \frac1{a'}\sum_{A\ne\varnothing}\pi'(A)|G(A)H(A)|
+ &\ll l\big((U/w)^3+w^{-3}\big).
+ \label{eq:pairabs}
+\end{align}
+Indeed the concentration function on intervals of length \(O(w)\) is
+\(O(l)\). For large \(\sigma\), the Berry--Esseen error is
+\(O(1/\sigma)\), so the interval of radius \(w/4\) at the mean has
+probability \(\gg l\) and the half-line to the left of the mean has
+probability \(\gg1\). For bounded \(\sigma\) use Chebyshev on the
+central interval. These estimates and \eqref{word:T} give
+\eqref{eq:pairmean}.
+
+For \eqref{eq:pairabs} we give the scaling details of the parity argument
+of Section~\ref{sub:word5}. Use physical frequencies \(u,v\), so that
+the factors of \(\xi_u\) there now involve \(c_i u\).
+Off the empty word the normalized vectors for \(G,H\) are respectively
+\[
+ \frac1\pi\int_0^\infty w\widehat\varphi(wu)D_0(u)\Re\xi_u\,du,\qquad
+ -\frac1\pi\int_0^\infty\widehat\varphi(wv)\Im\xi_v\,\frac{dv}{v}.
+\]
+On \(0<u,v\le1/4\) the affinity, its version weighted by \(Z\) and
+its restriction to nonempty words are bounded respectively by
+\[
+ C e^{-c\sigma^2(u-v)^2}
+ \left(1,\ (U')^3uv,\ \min(1,\sigma^2uv)\right)
+\]
+componentwise, by fixing one failure as in \eqref{word:10}.
+The phase after the parity term is \(O(uZ+(U')^3u^3)\).
+There is no imaginary part from the even bump. With \(x=wu,y=wv\)
+and \(r=\sigma/w\), factor out \(C(U/w)^3\). The remaining integral
+is bounded by the integral of
+\[
+ e^{-cr^2(x-y)^2}
+ \left((x+y)x+y^2+x^3\min(1,r^2xy)/y\right)
+\]
+against rapidly decreasing weights on the positive quadrant. It is
+\(O(l)\): for \(r\le1\) the last term is at most \(x^4\); for \(r>1\)
+the integral in \(y\) of the Gaussian times \(\min(1,r^2xy)/y\) is
+\(O((1+rx)^{-1})\), as above.
+
+Cut off the step smoothly at \(v=1/4\), retaining it on
+\([0,1/8]\). The discarded scalar function is
+\(O_j(w^{-j}(1+|x|)^{-2})\) by integration by parts. Its squared
+norm divided by \(a'\) is \(O_j(w^{-2j}l)\) by \eqref{word:T}
+and concentration; pair with \eqref{eq:pairmean}. For \(u\ge1/4\)
+and \(0<v\le1/4\) use the nonempty affinity \(J_+\) as in
+Section~\ref{sub:word5}. When \(\sigma>w\) the same substitution
+by the square root of the sum of the failure parameters gives
+\[
+ D_0(u)\int_0^{1/4}J_+(u,v)\frac{dv}{v}\ll(\sigma u)^{-1}.
+\]
+When \(\sigma\le w\) integrate \(\min(1,\sigma v)\) against
+\(|\widehat\varphi(wv)|\,dv/v\) instead. Rapid decay of
+\(w\widehat\varphi(wu)\) on the high range proves \eqref{eq:pairabs}.
+
+\emph{Mixed differences.}
+On the same sublist define
+\[
+ W=\sum_{j=0}^{m_*}\rho^j\sum_{|J|=j}\prod_{i\in J}d_iX_i .
+\]
+For \(1\le j\le m_*\),
+\[
+ \|g^{(j)}\|_\infty+\|h^{(j)}\|_\infty
+ \le C(C\sqrt{m_*j}/w)^j.
+\]
+Partition the uniforms into \(j\) groups as equal as possible and
+differentiate each group once. Before scaling by \(w\), a group of
+\(k\) uniforms has a symmetric unimodal density with maximum
+\(O(m_*/\sqrt k)\). Unimodality is preserved by centered interval
+averaging. The maximum bound for \(k\ge2\) follows by Fourier inversion
+from \(\int|\sin x/x|^k\,dx\ll k^{-1/2}\), using Gaussian decay near
+zero and an integrable square with geometric gain elsewhere. For \(k=1\)
+it is immediate. The variation of the derivative measure is twice the
+maximum. Convolve against the bounded initial bump or its primitive.
+
+The difference over \(J\) is an integral of this derivative over a box
+with sides \(c_i\); it vanishes unless the full cost, with the deleted
+bits restored, lies within \(w+1+j=O(w)\) of its mean.
+Consequently \eqref{word:T} gives
+\[
+ \frac{\mathbb E X_J(G^2+H^2)}{a'l}
+ \le C(Cm_*j/w^2)^j\prod_{i\in J}v_i c_i^2.
+\]
+Summing, using \(j!\ge(j/e)^j\), gives
+\begin{equation}\label{eq:weighted}
+ \frac{\mathbb E(G^2+H^2)(W-1)}{a'l}
+ \le C\sum_{j=1}^{m_*}(C\rho m_* U^3/w^2)^j\ll\eta.
+\end{equation}
+
+At a word with \(Z=z\), we have
+\begin{equation}\label{eq:weightlower}
+ 2W\ge e^{\ell\min(z,h_*)},\qquad
+ \ell h_*\asymp_\eta s\log(1+\sqrt{s/U^3}).
+\end{equation}
+Reduce the entries \(d_iX_i\in[0,1]\) to total \(z_0=\min(z,h_*)\).
+The full product of \(1+\rho d_iX_i\) is at least
+\((1+\rho)^{z_0}\) by concavity of the logarithm.
+If \(s\le U^3\), then \(\rho h_*\le m_*/2\). Normalizing the product
+expansion defines independent selections with expected count at most
+\(\rho z_0\); Markov's inequality retains at least half its mass.
+If \(s\ge U^3\), move pairs of entries of fixed sum towards the endpoints.
+This decreases their product and cannot increase any elementary symmetric
+function. At the end at most \(\lceil z_0\rceil\le m_*\) entries are
+positive and the whole product is retained. The comparison for \(\ell h_*\)
+follows from \(\rho\asymp\eta\sqrt{s/U^3}\) in the first range and
+\(\rho\asymp\eta s/U^3\) in the second. We may assume
+\(e^{\ell h_*}\ge4\).
+
+\emph{Contraction over exact cells.}
+For each \(A\) with \(Z(A)\le h_*\) use the tests on its complement.
+Put \(t_A=GH/(G(\varnothing)H(\varnothing))\) and
+\(K_A(B')=\pi'(B')|t_A(B')|/a'\).
+By \eqref{eq:pairmean}--\eqref{eq:weightlower},
+\[
+ \sum_{B'\ne\varnothing}K_A(B')e^{\ell\min(Z(B'),h_*)}
+ \le C\big((U/w)^3+w^{-3}+\eta\big)\le1/2.
+\]
+Use \(2|GH|\le G^2+H^2\) only on the part with \(W-1\).
+For any admissible law write \(d(A)=\mu(A)/\pi(A)-1\).
+On \(h_*<Z(A)\le2h_*\) the complementary square in
+Section~\ref{sub:word2} gives \(|d(A)|\ll1\): the cutoff
+\(\lambda_{-A}+(s-Z(A))/2\) has probability bounded below by
+Berry--Esseen at large variance and Chebyshev otherwise.
+
+On \(Z(A)\le h_*\), the mean of \(X_A t_A\) matches. Its cost, even
+for \(X_A(G^2+H^2)(W-1)\), is at most
+\[
+ c(A)+2\lambda_{-A}+2w+2+m_*=D+Z(A)+2w+2+m_*\le D+s .
+\]
+Thus the contribution from \(B'\) with \(Z(A\cup B')>2h_*\) to the
+absolute deviation identity, divided by \(\pi(A)\), is
+\(O(e^{-\ell h_*})\). Indeed \(W(B')-1\ge e^{\ell h_*}/4\) on those
+cells. Bound \(|d|\) by \(1+\mu/\pi\) and use the matched nonnegative
+square with \(W-1\), then \eqref{eq:weighted}. The remaining terms give
+\[
+ |d(A)|\le Ce^{-\ell h_*}+
+ \sum_{\substack{\varnothing\ne B'\subseteq A^c\\ Z(A\cup B')\le2h_*}}
+ K_A(B')|d(A\cup B')|.
+\]
+Multiply by \(e^{\ell(h_*-Z(A))_+}\); the ratio to the multiplier at
+\(A\cup B'\) is at most \(e^{\ell\min(Z(B'),h_*)}\). The maximum over
+\(Z(A)\le2h_*\) of the rescaled deviations is bounded by a constant
+plus half itself. At the empty word this gives \eqref{eq:rough} after
+rescaling.
+\end{proof}
+
+\subsection{A product lemma with only a total budget}
+
+We give a product estimate that does not require a separate budget in each block.
+Partition the variables into \(m_0\) blocks. On block \(i\) consider an indicator \(I_i\)
+of positive reference mean \(a_i\). At each level \(j=0,1,\ldots,K\) let \(P_{ij}^-\le
+I_i\le P_{ij}^+\) be polynomials of cost at most \(D_i+j d\) for \(d>0\). Polynomial cost
+is the maximum total price of a monomial support. Suppose
+\[
+  \mathbb E(P_{ij}^+-P_{ij}^-)/a_i\le 2e_{ij},\qquad
+    e_{ij}\le C_0\exp(g_i-\lambda j),\quad e_{i0}\le C_0,
+ \qquad g_i\ge0,\quad \lambda>0,\quad C_0\ge1.
+\]
+Expectations are taken in each reference. Any law agreeing on all marginals through \(\sum_i D_i+Kd\) satisfies
+\begin{equation}\label{mod:6}
+\left|\frac{\mathbb E_\mu\prod_i I_i}{\prod_i a_i}-1\right|
+ \le 2m_0\binom{K+m_0}{m_0}
+       (4C_0+2)^{m_0}\exp\left(\sum_i g_i+\lambda m_0-\lambda K\right).
+\end{equation}
+
+To see this, set \(V_{i0}=P_{i0}^+\) and \(V_{ij}=P_{ij}^+-P_{i,j-1}^+\) for \(j\ge1\),
+and \(W_{ij}=P_{ij}^+-P_{ij}^-\). Then \(0\le I_i\le V_{i0}\), \(|V_{ij}|\le
+W_{ij}+W_{i,j-1}\) for \(j>0\), and
+\[
+    I_i=\sum_{j=0}^k V_{ij}+R_{ik},\qquad |R_{ik}|\le W_{ik}.
+\]
+Starting at block one expand to the whole remaining level \(k\) in each branch, starting
+with \(K\). The branch using \(V_{ij}\) continues with \(k-j\); the remainder terminates
+that branch. Each completed term is a polynomial of affordable cost. In a remainder at
+block \(i\), bound all earlier factors as above, the remainder by \(W_{ik}\), and every
+later indicator by \(V_{l0}\). The resulting product is nonnegative, and its cost is still
+affordable because the sum of the earlier levels and \(k\) is exactly \(K\). Its
+expectation under \(\mu\) is therefore exactly its product expectation. The normalized
+factors cost at most \(1+2C_0\) at level zero, \(4C_0e^{g_i+\lambda-\lambda j}\) on a
+positive-level increment, and \(2C_0 e^{g_i-\lambda k}\) on a remainder. At each
+terminating block there are at most \(\binom{K+m_0}{m_0}\) earlier level choices. The two
+expectations of the polynomial part cancel and we pay for the remainders under both laws.
+This is \eqref{mod:6}. In particular independence of the \emph{competing} law across
+blocks is never assumed.
+
+In the opposite direction suppose there are signed deviations \(\Delta_i\) dominated in
+modulus by the local reference, vanishing on every marginal through \(D_i+v_i\) on their
+respective blocks. Then
+\begin{equation}\label{mod:7}
+\pi\pm\bigotimes_i\Delta_i
+\end{equation}
+are admissible through \(\sum_i(D_i+v_i)\). Every support of that total cost has at least
+one affordable block, giving zero there. The relative deviations at the joint target
+multiply. In applications the local signed deviations need only attain the specified local
+deviation in modulus.
+
+\subsection{The sharp finite exponent without domination}
+
+\noindent\emph{Proof of Theorem~\ref{thm:log}.} Put \(R=sh=U^3h^3=(s/U)^{3/2}\to\infty\).
+Fix a sufficiently large number \(L\) independently of this limit. Partition the sites
+below half into \(m_0=\lfloor R/L\rfloor\) blocks of nearly equal cubic mass, so that
+\begin{equation}\label{mod:8}
+U_i^3h^3=L+o(1),\qquad U_i/b_i\to\infty,
+    \qquad b_i=\max\{c_l:l\text{ in block }i\}.
+\end{equation}
+These estimates hold uniformly in the block index for fixed \(L\). Indeed split the
+ordered list at the first partial sums of cubic mass times \(h^3\) reaching multiples of
+\(R/m_0\). Each overshoot is at most \((hb_0)^3=o(1)\). The quantity \(D\) is additive
+across the blocks. Choose
+\[
+    d=L^{1/3}/h,\qquad K=\lfloor s/d\rfloor .
+\]
+
+Use the optimal polynomial brackets for the all-success indicator in each block at level
+\(D_i+j d\). These exist by finite linear programming duality, since monomials record
+failure intersections and the latter determine the prescribed marginals. Take \(e_{ij}\)
+to be the larger of the two normalized deviations. We claim that for a numerical constant
+\(C_0\), independent of the large fixed \(L\), eventually
+\begin{equation}\label{mod:9}
+e_{i0}\le C_0,\qquad
+    e_{ij}\le C_0\exp(L/3-jL^{1/3})\quad(j\ge0).
+\end{equation}
+First take any fixed large constant \(C_1\) and \(j\le C_1L^{2/3}\). At fixed \(L\) there
+are only finitely many such indices. By \eqref{mod:8} and Theorem~\ref{thm:tables}, their
+limits are \(A(j)\), uniformly in the choice of block by subsequences. By \eqref{mod:5}
+and the supporting tangent to the convex function \(2x^{3/2}/3\) at \(L^{2/3}\),
+\[
+    A(j)\le e^{-2j^{3/2}/3}\le \exp(L/3-jL^{1/3}).
+\]
+The rightmost number is a positive constant at each fixed \(L,j\), so \(C_0=2\) suffices
+in this range after the inner limit.
+
+For the remaining levels use the rough bound from Lemma~\ref{lem:rough}, with absolute \(c,C>0\),
+\[
+    e_{ij}\le C\exp\{-c (u/b_i)\log(1+b_i\sqrt{u/U_i^3})\},
+    \qquad u=j d\ge C(U_i+b_i).
+\]
+For \(j>C_1L^{2/3}\), the last condition holds. Also \(\sqrt{u/U_i^3}\ge\sqrt{C_1/2}\,h\)
+eventually. Since \(b_i h\le b_0 h\to0\), choose \(C_1\) sufficiently large to make the
+exponent in absolute value at least \(2hu\). This uses monotonicity of the logarithm, with
+\emph{no upper restriction on \(j\)}. It proves \eqref{mod:9} with \(C_0=\max(2,C)\). This
+part of the proof addresses the possibility that almost the entire budget is spent on a
+single block. Applying a fixed-window limit to all these levels would be invalid.
+
+Use \eqref{mod:6} with \(g_i=L/3,\ \lambda=L^{1/3}\). Since \(K L^{1/3}=R+O(L^{1/3})\) and \(K/m_0\to L^{2/3}\),
+\[
+      \limsup\frac{\log E}{R}
+       \le -\frac23+L^{-2/3}
+    +O\!\left(\frac{\log(2+L)}{L}\right).
+\]
+Here \(\binom{K+m_0}{m_0}\le[e(1+K/m_0)]^{m_0}\). Let \(L\to\infty\).
+
+For the reverse use exactly the same partition with excess \(s/m_0\) per block. Its scaled
+local level is \(L^{2/3}+o(1)\). By Theorem~\ref{thm:tables} there is a dominated signed
+deviation on each block of relative size at least \(A(L^{2/3})/2\) at the target,
+eventually uniformly in the block. The two signs in \eqref{mod:7} have the required exact
+total budget. Using \eqref{mod:5},
+\[
+        \liminf \frac{\log E}{R}\ge
+    L^{-1}\log(A(L^{2/3})/2)
+    \ge -\frac23-O\!\left(\frac{\log(2+L)}{L}\right).
+\]
+Letting \(L\to\infty\) proves \eqref{mod:1} for both signs and both classes of
+competitors. Large costs on the charged sites were handled in Section~\ref{sec:moderate}.
+\qed
+
+\section{An exterior saddle for exponential sums}\label{sec:outer}
+In this section \(D,L\) refer to the rates of Section~\ref{sec:rates}.
+The leading factor depends on the shape of a real phase on its entire
+range, while its exponential scale is determined at a single imaginary
+saddle. This distinction matters even for equal rates.
+\subsection{The outer factor}
+
+Use a conjugation-closed finite multiset of rates in a fixed sector
+\(|\arg\lambda_j|\le\theta<\pi/6\), all nonzero, and its space \(V\) of real exponential
+sums, with the usual powers \(x^k\) up to multiplicity minus one. Set
+\[
+ D=2\sum_j\lambda_j^{-1},\quad L^3=2\sum_j\lambda_j^{-3},\quad
+ d_j=(L\lambda_j)^{-1},\quad \epsilon=\max|d_j|,\qquad M=D/L .
+\]
+The two sums are real and positive. Write \(E(S)=\sup\{p(S):p\in V,\ |p|\le1\text{ on
+}[0,S]\}\). For a real parameter \(h\to\infty\) impose either of the following conditions:
+\begin{itemize}
+\item all rates real positive and \(\epsilon h\le\rho\) for \emph{any fixed} \(\rho<1\);
+\item rates in the indicated sector and \(\epsilon h\le\rho_\theta\) for a sufficiently
+small positive constant depending only on \(\theta\).
+
+\end{itemize}
+Define, along the real axis before the poles, with logarithms continued from zero,
+\begin{equation}\label{outer:1}
+\begin{aligned}
+ \Gamma(h)&=\sum_j\left(\log\frac{1+d_j h}{1-d_j h}-2d_j h\right),&
+ t&=\Gamma'(h),\qquad I=h t-\Gamma(h),\qquad v=\Gamma''(h)/h,\\
+ \chi(u)&=2\sum_j\frac{d_j^3 u^2}{1+(h d_j)^2 u^2},&
+ b(u)&=\chi'(u)=4\sum_j\frac{d_j^3 u}{(1+(h d_j)^2 u^2)^2}.
+ \end{aligned}
+\end{equation}
+The derivatives of \(\Gamma\) hold the list fixed.
+\begin{theorem}[Exterior evaluation]\label{thm:outer}
+Under these hypotheses,
+\begin{equation}\label{outer:2}
+\boxed{\displaystyle E(D+Lt)=
+       \frac{e^{-I}}{2\sqrt v}\,
+       \exp\left\{\frac{1}{2\pi}\int_{\mathbb R}
+    \frac{\log b(|u|)}{1+u^2}\,du\right\}(1+o(1)).}
+\end{equation}
+The same value holds for the supremum over the unit ball on the entire half-line. No
+separation, common scale, or control of the number of rates is required. If \(t\to\infty,\
+\epsilon\sqrt t\to0\), the equation \(\Gamma'(h)=t\) has a unique small-relative solution
+\(h\sim\sqrt t\), and
+\begin{equation}\label{outer:3}
+E(D+Lt)=(1/2+o(1))e^{-I},\qquad
+    I=2t^{3/2}/3+O(\epsilon^2t^{5/2}).
+\end{equation}
+\end{theorem}
+Thus replacement of \(I\) by \(2t^{3/2}/3\) in a relative asymptotic needs control of the
+higher terms. For example, if all rates are equal, put \(a=h(2N)^{-1/3}\) with \(N=\dim
+V\). The factor multiplying \(e^{-I}\) in \eqref{outer:2} reduces to \((1-a)/(2(1+a))\).
+This retains information invisible on the critical scale.
+
+\noindent\emph{Proof of Theorem~\ref{thm:outer}.} Write \(R=h^3\), \(\gamma=t/h^2\). We
+suppress the sequence index when unambiguous. Constants below may depend on the fixed
+sector or on \(\rho\). Along any subsequence pass to a further one such that \(\chi,b\)
+have smooth limits \(\chi_*,b_*\) on real compact sets, and \(v\to v_*\). The following
+uniform bounds justify the extraction and later passages:
+\begin{equation}\label{outer:4}
+0<c\le v,\gamma,I/R\le C,\qquad
+    \frac{c u}{(1+u^2)^2}\le b(u)\le C u\quad(u>0),\quad |\chi(u)|\le C u^2.
+\end{equation}
+Indeed \(2\sum d_j^3=1\), \(\sum |d_j|^3\le1/(2\cos(3\theta))\). The arguments of
+\(d_j^3/(1+(hd_j u)^2)^2\) lie between \(-\arg d_j\) and \(3\arg d_j\), with the interval
+reversed for a negative argument. These estimates and differentiation give the asserted
+compactness. For real rates, the series of \(\Gamma\) has positive coefficients starting
+with \(h^3/3\); all three estimates at \(h\) follow termwise since \(hd_j\le\rho<1\). For
+the sector use the same series with the higher terms bounded by \(O_\theta((\epsilon
+h)^2)\) after scaling. The \(t\)-inversion in \eqref{outer:3} follows from the same
+expansion and positivity of \(\Gamma''\) throughout the indicated small-relative range.
+
+\subsection{A transform with a one-sided support}
+
+Put \(\phi(u)=\int_0^u\chi(r)\,dr\) on the real axis. The centered multiplier
+\[
+       B(y)=e^{iMy}\prod_j\frac{1-i d_j y}{1+i d_j y}
+\]
+has modulus one on the real axis, \(B(ih)=e^{\Gamma(h)}\), and \(B(hu)=\exp(iR\phi(u))\).
+The latter follows by logarithmic differentiation. For \(p\) of half-line norm at most
+one, extend it by zero to negative times and write
+\[
+    P(x)=1_{\{x\ge-M\}}p(D+Lx),\quad
+    \widehat G=B^{-1}\widehat P,\quad H_n(u)=h^{-1/2}\widehat G(hu).
+\]
+Our convention is \(\widehat P(y)=\int P(x)e^{-ixy}\,dx\). Partial fractions show \(G\) is
+integrable and supported on \((-\infty,0]\), by \eqref{rates:3}. In particular \(H_n\) has
+nonnegative Fourier support. With \(K=\mathcal F^{-1}B\), \(P=K*G\). Rescaling gives
+\begin{equation}\label{outer:5}
+P(-h^2 r)=\frac{\sqrt R}{2\pi}
+    \int H_n(u)e^{iR(\phi(u)-ru)}\,du ,
+\end{equation}
+in distributions. The subscript \(n\) in \(H_n\) indexes the varying systems.
+
+These \(H_n\) are uniformly bounded in the space of tempered distributions. For a Schwartz
+test \(\psi\), a change of variables gives
+\begin{equation}\label{outer:6}
+\langle H_n,\psi\rangle=
+       \sqrt R\int_{\mathbb R}P(-h^2r)
+    \int_{\mathbb R}\psi(u)e^{iR(ru-\phi(u))}\,du\,dr.
+\end{equation}
+The \(L^1\) norm of a Fourier transform is at most \(C\|f\|_2^{1/2}\|f'\|_2^{1/2}\) by
+splitting frequencies and Cauchy--Schwarz. Thus
+\begin{equation}\label{outer:7}
+|\langle H_n,\psi\rangle|
+    \le C\|\psi\|_2^{1/2}
+    (\|u^2\psi\|_2+R^{-1}\|\psi'\|_2)^{1/2}.
+\end{equation}
+Take a subsequential limit \(H\) in distributions. The same estimate without the
+derivative term shows that \(H\) is locally \(L^2\), with no point mass at zero. Its
+Fourier support is still nonnegative. In particular the distributions \(G_n^\circ=\mathcal
+F^{-1}H_n\) are supported on the nonpositive half-line and are uniformly bounded by a
+fixed Schwartz seminorm. This use of a weak limit avoids assuming a uniform \(L^1\) norm
+for the individual \(G\)'s.
+
+\subsection{Reality and the loss of all higher harmonics}\label{sub:harmonics}
+
+For \(r\) in a compact subinterval of \((0,\sup_{u>0}\chi_*(u))\), write
+\(y_n(r)=\chi^{-1}(r)>0\) and \(\Theta_n(r)=r y_n(r)-\phi(y_n(r))\) for large \(n\). All
+fixed derivatives are uniformly bounded, \(\Theta_n'=y_n\), and \(y_n\) is bounded away
+from zero there. Extract weak-star limits \(A_m(r)\) of
+\[
+    P(-h^2r)e^{imR\Theta_n(r)}\qquad(m\in\mathbb Z)
+\]
+on all such compacts. Reality gives \(A_{-m}=\overline{A_m}\).
+
+We claim \(A_m=0\) for every \(m\ge2\). Test \eqref{outer:5} against
+\(a(r)e^{imR\Theta_n(r)}\) for smooth \(a\) compactly supported in this range. The
+integral has phase
+\[
+    \phi(u)-ru+m\Theta_n(r).
+\]
+Outside a small fixed neighborhood of \(u=m y_n(r)\) on the support, integrate by parts in
+\(r\). This yields \(O(R^{-j})\) in any prescribed Schwartz seminorm in \(u\), for any
+\(j\), by taking more integrations to absorb fixed derivatives and polynomial weights.
+Here \(|m y_n-u|\gg1+|u|\) on that complement with a constant depending on the
+neighborhood, and the derivatives of \(\phi\) have uniform polynomial bounds on the real
+line by \eqref{outer:1}. Insert a smooth cutoff for the neighborhood. There \(\chi(u)-r\ge
+c>0\) uniformly, since \(\chi(m y_n)-\chi(y_n)\) has a positive minimum by
+\eqref{outer:4}. In the pairing with \(G_n^\circ(w)\) the phase acquires the term
+\(-wu/R\). For \(w\le0\), its \(u\)-derivative is at least \(c+|w|/R\). Integrate by parts
+in \(u\) arbitrarily often, multiplying the resulting function of \(w\) by a smooth cutoff
+equal to one for \(w\le0\) and zero for \(w\ge1\). The resulting bounds are
+\(O_j((R+|w|)^{-j})\) for any fixed number of \(w\)-derivatives, since the \(u\)-range is
+compact. These estimates and \eqref{outer:7} absorb the prefactor \(\sqrt R\). This proves
+the claim.
+
+For every real trigonometric polynomial \(Q\ge0\), test the inequality
+\[
+    -Q(R\Theta_n)\le P(-h^2r)Q(R\Theta_n)\le Q(R\Theta_n)
+\]
+against nonnegative smooth functions of \(r\). Each nonconstant harmonic of
+\(Q(R\Theta_n)\) tends weakly to zero by integration by parts. Applying the inequality to
+the translates of the nonnegative Fej\'er kernels and passing to the limit in their orders
+gives, almost everywhere,
+\begin{equation}\label{outer:8}
+|A_0(r)+2\Re(e^{i\alpha}A_1(r))|\le1
+    \quad(\alpha\in\mathbb R),\qquad |A_1|\le1/2.
+\end{equation}
+One may use only rational angles and then continuity. Bounding just the first coefficient
+of an arbitrary real function of modulus one would give a weaker constant. The exclusion
+of the other harmonics is essential.
+
+For a smooth \(\psi\) supported on a compact subinterval of \(u>0\), apply stationary
+phase in the inner integral of \eqref{outer:6}. Its leading term, after multiplication by
+\(\sqrt R\), is
+\[
+    (2\pi/b(y_n(r)))^{1/2}\psi(y_n(r))
+    e^{iR\Theta_n(r)-i\pi/4}.
+\]
+This holds with error \(o(1)\) in \(L^1(dr)\). Indeed enlarge the support interval
+slightly with a margin on each side. Outside its image under \(\chi\), nonstationary
+integration by parts twice gives a rapidly vanishing integrable bound. Inside, the second
+derivative has a uniform margin from zero by \eqref{outer:4}, and all derivatives are
+bounded on a slightly larger compact. The usual quadratic change at the stationary point,
+with a smooth cutoff of fixed small width, then gives the uniform expansion even where
+\(\psi\) vanishes. Passing to the limit and changing variables \(r=\chi_*(u)\) yields
+\[
+      H(u)=\sqrt{2\pi b_*(u)}e^{-i\pi/4} A_1(\chi_*(u)) \quad (u>0)\text{ a.e.}
+\]
+Together with symmetry and \eqref{outer:7} this proves the boundary estimate
+\begin{equation}\label{outer:9}
+|H(u)|\le m(u):=\sqrt{\pi b_*(|u|)/2}\quad\text{a.e.}
+\end{equation}
+
+\subsection{Evaluation at the exterior saddle}
+
+The exact value at the growing level is recovered from one interior value of the limiting
+analytic function. We detail the uniformity since \(M\) and the number of small rates have
+no prescribed upper bounds. For a fixed smooth cutoff \(\zeta(w)\) equal to one near
+\((-\infty,0]\), zero for \(w\ge1\), the following convergence holds in Schwartz space:
+\begin{equation}\label{outer:10}
+\sqrt h\, e^I K(t-w/h)\zeta(w)
+    \longrightarrow (2\pi v_*)^{-1/2} e^w\zeta(w).
+\end{equation}
+In the inversion integral use \(y=h z\). At \(z=i\) the exponent \(iR(\phi(z)+\gamma z)\)
+is \(-I\), its derivative vanishes, and its second derivative is \(-Rv\), because
+\(\chi(i)=-\gamma\) and \(b(i)=iv\). The remaining factor is \(e^{-iwz}\). All third
+derivatives of the exponent divided by \(R\) are uniformly bounded near the saddle.
+
+Here is a contour and global bound. Take \(z=u+i\) for \(|u|\le C_2\), bending up to
+height \(1+\alpha(|u|-C_2)\) outside, for a fixed small \(\alpha>0\) and sufficiently
+large fixed \(C_2\). For a real list, the loss in \(\log|B|\) relative to \(z=i\) on the
+horizontal portion is
+\[
+   \frac12\sum_j\log\left(\frac{1+(x_j u/(1-x_j))^2}{1+(x_j u/(1+x_j))^2}\right)
+    \ge c R u^2/(1+u^2),\qquad x_j=h d_j .
+\]
+Indeed \(\log(a/b)\ge(a-b)/a\) for \(a\ge b>0\), and \(\sum x_j^3=R/2\). For the sector,
+first fix \(C_2,\alpha\) as below, then make \(\rho_\theta\) small enough. On the fixed
+horizontal segment \(\phi(z)\) is \(z^3/3\) up to a function with \(C^2\) norm
+\(O_{C_2,\theta}(\rho_\theta^2)\) by the power series. The real part of \(i\phi(u+i)\) has
+derivative zero at zero and second derivative \(-2+O_{C_2,\theta}(\rho_\theta^2)\). This
+gives the required strict loss on that segment as well.
+
+Choose \(\alpha\) and \(C_2\) so \(3\theta+2\arctan(\alpha+1/C_2)<\pi/2\). For \(|u|\ge
+C_2\) and \(z=u+ia\) from height zero to the bent contour, each term of
+\[
+     \Re \chi(z)=2\sum_j
+       \frac{\Re(d_j^3 z^2)+h^2 |d_j|^4|z|^4\Re d_j}
+    {|1+(hd_j)^2 z^2|^2}
+\]
+is positive. In fact \(\Re\chi(z)\gg_\theta u^2/(1+(\epsilon h)^2u^2)\), by the positive
+angular margin and \(\sum |d_j|^3\ge1/2\). The formula includes the real-rate case. No
+poles or zeros are crossed in these zones. In the central rectangle, for real rates the
+poles lie above height one, and for the other lists the smallness of \(\rho_\theta\)
+suffices. By integrating \(\partial_a\log|B(h(u+ia))|=-R\Re\chi(u+ia)\), and using
+\(\gamma\gg1\), the bent portions have exponential loss at least \(cR(1+|u|-C_2)\) for the
+full integrand relative to the saddle, apart from the factor \(e^{a w}\). In particular
+the horizontal estimate at \(|u|\ge C_2\) needed here follows directly by integrating the
+positive lower bound from height zero to one and using \(\Gamma(h)>0\). The equality of
+the contour integral and \(K\) in this region follows by pairing first with smooth
+compactly supported tests of the spatial variable in \(x>0\). Their transforms decay to
+all orders on the vertical ends with no exponential growth at positive height. Then pass
+to the absolutely convergent integral as in Section~\ref{sub:rates3}.
+
+The factor \(e^{a w}\) and its derivatives in \(w\) are harmless for \(w\le1\) since
+\(a\ge1\). After removing \(e^{-I}\) and including the inversion prefactor \(h\sqrt
+h/(2\pi)=\sqrt R/(2\pi)\), put \(u=x/\sqrt R\) on the central segment. The Gaussian
+integral yields \eqref{outer:10} uniformly with each fixed number of \(w\)-derivatives on
+compact sets. All such expressions are bounded by \(C_j e^w\) for \(w\le0\) by the same
+contour estimates, proving convergence with all polynomial weights.
+
+Since \(G_n^\circ(w)=(h\sqrt h)^{-1}G(w/h)\), the convolution \(P=K*G\) gives
+\begin{equation}\label{outer:11}
+e^I P(t)\longrightarrow
+       \frac{1}{\sqrt{2\pi v_*}}\langle\mathcal F^{-1}H(w),e^w\zeta(w)\rangle
+       =\frac{H(i)}{\sqrt{2\pi v_*}}.
+\end{equation}
+Here \(H(z)\) on the open upper half-plane is the Fourier--Laplace extension of its
+boundary distribution. The convention in \eqref{outer:11} uses \(e^{-izw}\) on the support
+\(w\le0\). The point mass in \(K\) at \(-M\) is outside every evaluation in
+\eqref{outer:10}.
+
+By \eqref{outer:9} and the one-sided Fourier support, \(H(z)/(1-iz)^2\) is bounded
+analytic with its indicated boundary function. For clarity, multiplication by
+\((1-iu)^{-2}\) preserves nonnegative spectrum, by convolution against a reflected
+exponentially decaying function under the inverse transform. The boundary quotient is
+bounded by \eqref{outer:4} and \eqref{outer:9}, so its Poisson extension is bounded
+analytic by Section~\ref{sub:airy1} and agrees with the Fourier--Laplace extension. The
+submean inequality for the logarithm of a bounded analytic function gives
+\begin{equation}\label{outer:12}
+|H(i)|\le \exp\left\{\frac1\pi\int
+    \frac{\log m(u)}{1+u^2}\,du\right\}.
+\end{equation}
+Indeed map the half-plane to the disk with \(i\) at the center, use Jensen's inequality
+for \(\log|\cdot|\) on concentric circles, then apply reverse Fatou using boundedness
+above. The subtracted logarithm \(2\log|1-iu|\) has Poisson mean \(2\log2\) at \(i\), so
+cancels. The bounds \eqref{outer:4} ensure integrability of \(\log m\) with that weight.
+Equations \eqref{outer:11} and \eqref{outer:12} give the upper bound in \eqref{outer:2}
+for the half-line unit ball. By Theorem~\ref{thm:rates} the prefix and half-line unit
+balls already coincide for all sufficiently large indices at this level, since
+\(\epsilon\to0\) and \(t\to\infty\).
+
+\subsection{Sharpness with exactly the prescribed rates}\label{sub:amplitude}
+
+Take a fixed smooth boundary function \(H^\circ\) with
+\(H^\circ(-u)=\overline{H^\circ(u)}\), nonnegative Fourier support, \(|H^\circ|\le m\),
+vanishing to order at least two at zero and decaying with its derivatives at least as
+\(O((1+|u|)^{-6})\). Such functions have \(H^\circ(i)\) arbitrarily near the right side of
+\eqref{outer:12}, real positive. Explicitly take
+\[
+     H_0(z)=c\,(-iz)^2/(1-iz)^8 .
+\]
+By \eqref{outer:4} a sufficiently small \(c>0\) makes \(m_0=|H_0|\le m\) on the boundary.
+For any even smooth \(f\) supported in a compact set away from zero with \(0\le
+f\le\log(m/m_0)\), take
+\[
+    H^\circ(z)=H_0(z)\exp\left(\frac1{\pi i}
+    \int_{\mathbb R}\frac{f(u)}{u-z}\,du\right).
+\]
+The exponential has boundary modulus \(e^{f}\), is bounded analytic, and has real positive
+value at \(i\) by symmetry. Boundary smoothness follows by differentiating the principal
+value after subtracting the local constant, or by Fourier inversion of the
+positive-frequency part of \(f\). At infinity the Cauchy integral and its derivatives have
+inverse-power decay. Use even cutoffs exhausting \(\mathbb R\setminus\{0\}\) times
+\(\log(m/m_0)\), which is smooth there by \eqref{outer:4}. The mean of \(\log m_0\) is
+\(\log H_0(i)\), using the same elementary logarithmic integrals as in \eqref{outer:12}.
+Dominated convergence proves the assertion on \(H^\circ(i)\).
+
+Set
+\[
+ p_n^\circ(-h^2 r)=\frac{\sqrt R}{2\pi}\int_{\mathbb R}
+    H^\circ(u)e^{iR(\phi(u)-ru)}\,du .
+\]
+In the centered variable \(x=-h^2r\), restriction to \(x\ge-M\) belongs exactly to \(V\)
+after the change to time \(D+Lx\). In fact this is \(K*G^\circ\), with \(G^\circ(w)=h\sqrt
+h\,(\mathcal F^{-1}H^\circ)(hw)\) continuous, rapidly decaying and supported on \(w\le0\).
+In particular it vanishes at zero. The point mass of \(K\) therefore gives zero for
+\(x\ge-M\). The remaining partial fractions of \(K\) give the prescribed
+polynomial-exponential space by translation. Only this restriction is used as the
+competitor. For its exterior evaluation use this convolution with \(G^\circ\) directly in
+\eqref{outer:10}, since the arbitrary extension to \(x<-M\) need not be the zero
+extension. This gives \eqref{outer:11} with \(H^\circ\).
+
+We verify
+\begin{equation}\label{outer:13}
+\sup_{r\in\mathbb R}|p_n^\circ(-h^2 r)|\le1+o(1).
+\end{equation}
+On each dyadic interval \([a,2a]\), \(a>0\), the second derivative bound \eqref{outer:4}
+and the elementary van der Corput estimate bound the corresponding contribution by
+\[
+    C\frac{1+a^2}{\sqrt a}
+    \left(\sup|H^\circ|+\int_a^{2a}|(H^\circ)'|\right),
+\]
+independently of \(R,r\). For instance split where the absolute first derivative is below
+\(\sqrt{\inf b/R}\), using monotonicity on this interval, and integrate by parts on the
+two other intervals. This proves the estimate. At zero the bound is \(O(a^{3/2})\), and at
+infinity it is \(O(a^{-7/2})\) or smaller. The reflected intervals have the same bounds.
+Thus both tails can be made uniformly small, also with smooth dyadic cutoffs. On the
+remaining compact annulus the two stationary points have conjugate contributions. The same
+uniform stationary phase as in \eqref{outer:6}, now with the opposite sign, gives modulus
+at most
+\[
+    \frac{2|H^\circ(y_n(r))|}{\sqrt{2\pi b(y_n(r))}}+o(1)
+    \ \le 1+o(1)
+\]
+where there is a stationary point in the enlarged positive annulus. A cutoff of modulus at
+most one retains the estimate, and outside the enlarged image nonstationary integration by
+parts is uniform. This proves \eqref{outer:13} by removing the annular cutoffs last.
+
+Normalize the competitor by \(\max(1,\|p_n^\circ\|_\infty)\) on the permitted interval.
+Equations \eqref{outer:11}--\eqref{outer:13} give the reverse estimate on the chosen subsequence, on
+letting \(H^\circ(i)\) increase to the bound in \eqref{outer:12}. The log integral for
+\(b\) converges to that for \(b_*\) by \eqref{outer:4}, whose majorants are integrable
+against the Poisson density. The factor is bounded above and away from zero. Since every
+subsequence admits this argument, \eqref{outer:2} holds on the whole sequence. \qed
+
+\subsection{The moderate range and the equal-rate case}
+
+If \(\epsilon h\to0\) then \(b_*(u)=2u\) on \(u>0\) and \(v_*=2\). The mean of \(\log
+|u|\) for the Poisson density at \(i\) is zero by the change of variable \(u\mapsto1/u\);
+this yields the factor \(1/2\). With equal real rates, \(b(u)=2u/(1+a^2u^2)^2,\
+v=2/(1-a^2)^2\). The Poisson mean of \(\log(1+a^2u^2)\) is \(2\log(1+a)\). This gives the
+asserted factor \((1-a)/(2(1+a))\). These logarithmic integrals also follow by
+differentiating with respect to \(a>0\) and taking the limit at zero.
+
+\section{The relative tail for finite tables}\label{sec:tail}
+
+For the two extrema under \(0\le\mu\le2\pi\) use subscripts \(m_2,M_2\).
+Reflection \(\mu\mapsto2\pi-\mu\) gives
+\(1-m_2(B)=M_2(B)-1\) at every finite index. Without the bound, the
+two numbers can differ: two bits of bias \(1/4\), unit prices and
+budget \(3/2\) give \(\mu(00)=1/2+\mu(11)\in[1/2,3/4]\), so that the
+deviations are \(1/9\) and \(1/3\).
+
+\begin{theorem}[Unrestricted relative tail]\label{thm:relative}
+For \(U>0\), \(t=(B-D)/U\to\infty\) and \(b_0t^2/U\to0\), put
+\(e_t=\tfrac12\exp(-2t^{3/2}/3)\). Then
+\begin{equation}\label{tail:1}
+ 1-m(B)\sim M(B)-1\sim 1-m_2(B)=M_2(B)-1\sim e_t .
+\end{equation}
+No upper bound on the costs of sites with \(p_i\ge1/2\) is needed.
+\end{theorem}
+
+We construct two dominated laws first. Section~\ref{sec:unrestricted}
+proves the upper bound on the deviations for arbitrary laws. By the
+conditioning and signed lifting argument of Section~\ref{sec:moderate},
+we may work throughout with \(p_i<1/2\). Set
+\begin{equation}\label{eq:balance}
+\begin{gathered}
+ v_i=p_i(1-p_i),\quad \alpha_i=1-2p_i,\quad r_i=p_i/(1-p_i),\\
+ h=\sqrt t/U,\quad x_i=hc_i,\quad \delta=\max_i x_i,\qquad
+ R=\sum_i v_i\alpha_i x_i^3=t^{3/2}=h(B-D).
+\end{gathered}
+\end{equation}
+Thus \(R\to\infty\) and \(\delta R\to0\).
+
+\subsection{An amplitude and two signed competitors}
+For every \(\eta>0\) there is a smooth complex function \(H\) on the real axis, analytic
+in the upper half-plane, with
+\begin{equation}\label{tail:2}
+\begin{gathered}
+ H(-u)=\overline{H(u)},\quad
+ |H(u)|\le\sqrt{\pi |u|},\quad
+ H(i)\ge (1-\eta)\sqrt\pi,\qquad H(u)=O(u^2)\quad(u\to0),\\
+ H(u+ia)=O((1+|u|)^{-6})\quad(0\le a\le1).
+ \end{gathered}
+\end{equation}
+Its boundary derivatives have the same decay at infinity, and its Fourier transform is
+supported on \([0,\infty)\). Use Section~\ref{sub:amplitude} with \(m(u)=\sqrt{\pi|u|}\).
+For example start at \(c(-iz)^2/(1-iz)^8\) below this modulus, and multiply by the
+exponential of the analytic completion of a smooth even exhaustion from below of the log
+modulus deficit. Its value at \(i\) tends to \(\sqrt\pi\) by the Poisson mean of
+\(\log|u|\). This construction is independent of all finite lists.
+
+Take \(H\) of \eqref{tail:2}, and set
+\[
+ V_i(w)=\frac{r_i+w}{1+r_i w},\qquad
+ F_i(z)=e^{-i\alpha_i z}V_i(e^{iz}),\qquad
+ z_A=\sum_{i\in A}\alpha_i x_i,\qquad R_A=\sum_{i\notin A}v_i\alpha_i x_i^3.
+\]
+Define real numbers and signed masses by
+\begin{equation}\label{tail:6}
+T_A=\frac{\sqrt R}{2\pi}\int_{\mathbb R}H(u)
+    e^{i(R-z_A)u}\prod_{i\notin A}F_i(x_i u)\,du,\qquad
+    \Delta(A)=\pi(A)(-1)^{|A|}T_A .
+\end{equation}
+Reality follows by conjugation. For an intersection \(J\), summing over \(A\supseteq J\)
+gives, apart from constants and \(H\), the factor
+\[
+    e^{iu(R-\sum_i\alpha_i x_i)}
+    \prod_{i\notin J}(V_i(e^{i x_i u})-r_i).
+\]
+The remaining factors have absolutely convergent series starting at frequency \(x_i\),
+since \(r_i<1\). The minimal frequency is \(R+hD-hc(J)=h(B-c(J))\ge0\) for every measured
+intersection. Since \(H\) is integrable with nonnegative Fourier support, \(\widehat
+H(0)=0\) by continuity. This proves all the required cancellations, including exact ties
+and the empty intersection.
+
+We claim \(\sup_A|T_A|\le1+o(1)\). On the real line each \(F_i\) has modulus one. On
+\(|x|\le c_0\) for a small absolute \(c_0\), writing \(F_i=e^{i\beta_i}\), one has
+\[
+ \beta_i'(x)=\frac{\alpha_i(1-\alpha_i^2)\sin^2(x/2)}
+    {1-(1-\alpha_i^2)\sin^2(x/2)},\qquad
+ \beta_i(x)=v_i\alpha_i x^3/3+O(v_i\alpha_i |x|^5).
+\]
+The Taylor bounds hold with any fixed number of derivatives on smaller compact sets, and
+\(\beta_i''(x)\asymp v_i\alpha_i x\) on \(0<x\le c_0\). The integral outside \(|u|\le
+c_0/\delta\) is \(O(\sqrt R\,\delta^5)=o(1)\).
+
+If \(R_A<R/2\) then \(z_A\ge 2R/\delta^2\), since \(R-R_A\le\delta^2 z_A/4\). In the
+remaining integral the derivative of the phase differs from \(R-z_A\) by at most \(C R
+c_0^2/\delta^2\). Choose \(c_0\) small. On each half the derivative is monotone and its
+absolute value is at least \(c R/\delta^2\), so the first derivative estimate times
+\(\sqrt R\) gives \(o(1)\).
+
+If \(R_A\ge R/2\), the absolute second derivative on a positive or negative dyadic annulus
+of inner radius \(a\) within the retained range is at least \(cR a\). The tails near zero
+and near infinity contribute uniformly little by the second derivative estimate, with
+bounds \(O(a^{3/2})\) and \(O(a^{-11/2})\) respectively, using \eqref{tail:2} and the
+derivative decay. A final partial annulus obeys the same bound. On any fixed compact
+annulus one can pass to a subsequence with \(z_A/R\) bounded or tending to infinity. In
+the latter case the derivative is bounded away from zero after division by \(R\), giving
+\(o(1)\) by integration by parts. In the former case \(R_A/R=1+o(1)\), and the phase
+divided by \(R\), apart from its linear part, converges smoothly to \(u^3/3\). The two
+stationary points have opposite signs, equal curvature in modulus and conjugate
+contributions. Uniform stationary phase with a smooth cutoff of modulus at most one on the
+annulus, as in Section~\ref{sub:amplitude}, gives
+\[
+    |T_A|\le \frac{2|H(y)|}{\sqrt{2\pi(2y)}}+o(1)\le1+o(1)
+\]
+for a positive stationary point \(y\) in a slightly enlarged annulus, with only \(o(1)\)
+from the compact portion if there is none. The omitted tails can be made arbitrarily small
+independently of the subsequence. This proves the claim. In the displayed bound one takes
+the compact portion first and then removes the cutoffs.
+
+Finally let \(A=\varnothing\). Shift the line in \eqref{tail:6} to \(u+i\), using
+analyticity in the upper half-plane, the decay of \eqref{tail:2}, and the maximum of
+\(|V_i|\) on circles at the positive real point. On the shifted line,
+\[
+        \log\prod_i F_i(i x_i)=R/3+O(R\delta^2).
+\]
+The factors are positive there at the center. On \(|u|\le c_0/\delta\), the ratio of the
+product modulus to its central value is at most \(e^{-c R u^2}\). Indeed for \(r=r_i,\
+z=e^{-x_i}\) one has the exact identity
+\[
+   1-\frac{|V_i(ze^{ix_i u})|^2}{V_i(z)^2}
+   =\frac{4rz(1-r^2)(1-z^2)\sin^2(x_i u/2)}
+    {(r+z)^2((1+rz)^2-4rz\sin^2(x_i u/2))}.
+\]
+The right side is at least \(c v_i\alpha_i x_i^3 u^2\) in that range. Elsewhere the ratio
+is at most one, so the omitted normalized tail is \(O(\sqrt R\,\delta^5)\). For
+\(u=y/\sqrt R\) with fixed \(y\), the complex logarithm of the full phase factor is
+\[
+    iR(u+i)+iR(u+i)^3/3+O(R\delta^2)
+    =-2R/3-y^2+o(1).
+\]
+Dominated convergence now gives
+\begin{equation}\label{tail:7}
+T_\varnothing=e^{-2R/3}
+    \left(\frac{H(i)}{2\sqrt\pi}+o(1)\right).
+\end{equation}
+The two laws \(\pi\pm\Delta/\max(1,\sup_A|T_A|)\) are nonnegative, dominated by \(2\pi\),
+with every measured marginal unchanged. By \eqref{tail:2} and \eqref{tail:7} let
+\(\eta\downarrow0\) to obtain the lower bound for both deviations in \eqref{tail:1}.
+
+\section{Recovering the unrestricted deviation}\label{sec:unrestricted}
+
+For an arbitrary law the diagonal Fourier sum need not be bounded.
+Truncating its coefficients restores boundedness but destroys the
+spectral support. We therefore split the frequency into two variables
+and use half the available budget in each. This permits two separate
+operations: removing higher harmonics on the real axis and evaluating
+the empty cell by a residue. The second operation requires a different
+truncation at each order of an expansion in squares.
+
+\subsection{Conditioning and uniform truncation}
+
+Continue with \eqref{eq:balance}. In this section \(L\) is the standard
+deviation in the rescaled table. Write
+\[
+ \begin{gathered}
+ Y=\sum_i x_iX_i,\quad \lambda=\mathbb E_\pi Y,\quad
+ L^2=\sum_i v_i x_i^2,\quad b=hB=2\lambda+R,\\
+ x(A)=\sum_{i\in A}x_i,\quad z_A=\sum_{i\in A}\alpha_i x_i,\quad
+ N_A=|A|,\qquad D_A=\mu(A)/\pi(A)-1.
+ \end{gathered}
+\]
+Thus \(L^2\ge R/\delta\) and \(R/L\le\sqrt{\delta R}\to0\).
+The subscript \(-J\) denotes deletion of the sites of \(J\).
+
+\paragraph{Conditional squares.}
+If \(x(J)\le b\), condition on all sites of \(J\) failing and write
+\(b_J=(b-x(J))/2\). The conditional density on the complement at
+\(A'\) is \(1+D_{J\cup A'}\). On this complement let
+\(\pi_0=\pi_{-J}(\varnothing)\), and use \(P_f\) from
+\eqref{word:T} with prices \(x_i\). If \(f(y)=g(b_J-y)\) with
+\(\supp g\subset[\omega,\infty)\), then for \(T\subseteq J^c\) with
+\(x(T)\le2\omega\) we have, under either the conditional or the
+complementary product law,
+\begin{equation}\label{eq:cond}
+ \frac{\mathbb E X_T |P_f|^2}{\pi_0}
+ =\left(\prod_{i\in T}v_i\right)
+ \mathbb E_{\pi_{-(J\cup T)}}
+   |\Delta_T f(Y_{-(J\cup T)})|^2 .
+\end{equation}
+Indeed the union of any two supports, together with \(J,T\), costs at
+most \(x(J)+2(b_J-\omega)+x(T)\le b\). If \(b_J<\omega\) the
+polynomial vanishes. The product-law identity is \eqref{word:T};
+polarization gives the bilinear version.
+
+\paragraph{Individual words.}
+When \(L_{-A}^2\ge L^2/2\) and \(\delta z_A/L^2=o(1)\),
+\begin{equation}\label{eq:cell}
+ \frac{\mu(A)}{\pi(A)}
+ \le \Pr_\pi\{Y_{-A}\le\lambda_{-A}+(R-z_A)/2\}^{-1}
+ \le C\exp(C z_A^2/L^2).
+\end{equation}
+The cutoff is \(b_A\ge0\) since
+\(\lambda_{-A}\ge L_{-A}^2/\delta\). Take the square on the complement
+with input \(1_{(-\infty,b_A]}\), divided before squaring by its product
+mean, and multiply by \(X_A\). This gives the first inequality.
+For the second, tilt the complementary law by \(e^{-\theta Y_{-A}}\)
+to lower its mean by \(z_A/2+4L\). This is possible with
+\(0\le\theta\le C(z_A+L)/L^2\): throughout this interval
+\(\theta\delta=o(1)\), so all variance ratios tend uniformly to one
+and the derivative of the mean is minus the variance. Under the tilt
+the interval of radius \(3L\) at the new mean has mass at least \(1-2/9\)
+and lies below the cutoff. Changing back and using Jensen's inequality
+gives probability at least
+\((1-2/9)e^{-\theta(z_A/2+7L)}\). If \(z_A=o(L)\), the probability is
+at least \(1/2-o(1)\) by Berry--Esseen with error \(O(\delta/L)\).
+
+\paragraph{A maximum over subproblems.}
+For a fixed table force all sites in any set \(A\) to fail, deduct
+\(x(A)\) from the budget and allow every matching law on the remaining
+table. Keep the subproblems with
+\[
+ R-z_A>0,\qquad R_A=\sum_{i\notin A}v_i\alpha_i x_i^3>0,\qquad
+ R'=(R-z_A)^{3/2}/\sqrt{R_A}\ge1 .
+\]
+Let \(\mathcal M\) be the maximum of 1 and all
+\(e^{2R'/3}|D'_\varnothing|\) on these subproblems. The original one
+occurs for \(A=\varnothing\). The maximum is finite by compactness.
+Rescale the remaining prices and budget by
+\(\gamma=\sqrt{(R-z_A)/R_A}\le1\), since \(R-R_A\le\delta^2 z_A/4\).
+The new excess and cubic sum both equal \(R'=\gamma(R-z_A)\le R\).
+If a further set \(T\) is forced, the two quantities before rebalancing
+are
+\[
+ \gamma(R-z_{A\cup T}),\qquad \gamma^3 R_{A\cup T}.
+\]
+Their powers \(3/2\) and \(1/2\) cancel the scale in the quotient.
+Thus every nested problem may use the original \(\mathcal M\).
+
+Under the variance condition in \eqref{eq:cell}, for \(z_A=o(L^2)\),
+\begin{equation}\label{eq:absorb}
+ e^{2R/3}|D_A|\le C\mathcal M e^{C z_A}.
+\end{equation}
+For \(z_A\le R/2\) condition on \(A\). The empty-word ratio on the
+complement is the original word ratio, and
+\(R'\ge R(1-z_A/R)^{3/2}\ge R-3z_A/2\), with \(R'\ge1\) eventually.
+For \(z_A>R/2\) use \eqref{eq:cell} directly.
+
+\paragraph{Two truncations.}
+Choose \(\eta\to\infty\) with \(\eta R=o(L)\) and \(\eta\delta^2=o(1)\),
+for instance \(\min(\sqrt{L/R},1/\delta)\), and set
+\[
+ w_i=\alpha_i x_i+R/L^2\le2\delta,\qquad
+ W_A=\sum_{i\in A}w_i,\qquad \sum_i v_i x_i^2 w_i=2R .
+\]
+Group the sites into \(\mathcal I_j=\{i:2^{-j}\delta<w_i\le2^{1-j}\delta\}\),
+\(j\ge0\), with \(L_j^2=\sum_{i\in\mathcal I_j}v_i x_i^2\).
+Call a forced set \(J\) admissible for the expansion if
+\[
+ |J\cap\mathcal I_j|\le K_j=\lceil\eta(L_j^2+1+j)\rceil
+ \quad\text{for all }j.
+\]
+Such \(J\) have \(N_J=O(\eta L^2)\) and \(W_J=O(\eta R)\).
+Indeed \(w_i\ge R/L^2\) bounds the group indices by \(O(1+\log L)\),
+and \(\sum_j2^{-j}\delta L_j^2\le2R\). Hence
+\(L_{-J}^2\sim L^2\), and \(x(J)\le b\) since
+\(b-x(J)=2\lambda_{-J}+R-z_J\) and \(z_J=o(L)\).
+Take \(C_0\) large enough that \(N_J\le N_*/4,\ W_J\le Q/4\), where
+\(N_*=C_0\eta L^2,\ Q=C_0\eta R\).
+
+Separately truncate the output word at order \(k\):
+\[
+ D_A^k=D_A\,1_{\{N_A\le N_*,\ W_A\le Q+8\delta k\}} .
+\]
+Superscripts here denote truncation, not powers. For fixed \(C_1\)
+and \(0\le k\le\lceil C_1 L^2\rceil\) the variance loss is
+\(O(\eta\delta^2 L^2)\), and \(z_A\le Q+8\delta k=o(L^2)\) on the
+retained words. Since \((Q+8\delta k)^2/L^2=o(1)+O_{C_1}(\delta^2 k)\),
+\eqref{eq:cell} gives
+\begin{equation}\label{eq:truncate}
+ \|D^0\|_\infty\le1+o(1),\qquad
+ \|D^k\|_\infty\le C\exp(C_{C_1}\delta^2 k).
+\end{equation}
+
+\subsection{A kernel with two frequency variables}
+
+Put \(u=s+d,\ v=s-d\), and define
+\[
+ \begin{gathered}
+ a_i(u)=1-p_i+p_i e^{ix_i u},\quad l_i(u)=\sqrt{v_i}(1-e^{ix_i u}),\\
+ \beta_i=2v_i(\cosh x_i-1),\qquad \mathcal C_i=1+\beta_i .
+ \end{gathered}
+\]
+For arbitrary word weights \(F_A\) form
+\begin{equation}\label{eq:kernel}
+ K_F(u,v)=e^{-ibs}\sum_A F_A
+ \prod_{i\notin A}\frac{a_i(u)a_i(v)}{\mathcal C_i}
+ \prod_{i\in A}\frac{l_i(u)l_i(v)-\beta_i e^{ix_i s}}{\mathcal C_i}.
+\end{equation}
+In the expansion let \(J\) collect the sites at which the negative term
+was selected. If \(\rho\) selects sites independently with probabilities
+\(\beta_i/\mathcal C_i\), then
+\begin{equation}\label{eq:expand}
+ K_F=\sum_J(-1)^{N_J}\rho(J)e^{-ib_J(u+v)}
+ \sum_{A'\subseteq J^c} F_{J\cup A'}\xi_u^{(-J)}(A')\xi_v^{(-J)}(A').
+\end{equation}
+Here \(\xi_u^{(-J)}\) is the product vector on the complement with
+entries \(a_i(u),l_i(u)\); its norm at real frequencies is one.
+At \(A'\) its value is
+\(\sqrt{\pi_{-J}(A')/\pi_0}\,P_{e^{iu\,\cdot}}(A')\).
+Write \(K_F^g\) for \eqref{eq:expand} restricted to admissible \(J\).
+
+We need two bounds, one for all frequencies and the other on compact
+sets. First, for a fixed Schwartz seminorm \(\mathcal N\),
+\begin{equation}\label{eq:schwartz}
+ L\left|\iint K_F^g(u,v)\Psi(u,v)\,du\,dv\right|
+ \le C\|F\|_\infty\mathcal N(\Psi).
+\end{equation}
+On any remaining table of variance comparable to \(L^2\), the cost
+probability of a unit interval is \(O(1/L)\) by Berry--Esseen.
+Summing the one-dimensional Sobolev bound over these intervals gives
+\(\mathbb E|f(Y)|^2\ll \|f\|_{H^1}^2/L\), also for translations and
+reflections. For a product \(\Psi=\phi_1\otimes\phi_2\), the isometry
+in \eqref{word:T} and Cauchy--Schwarz give the right side with
+\(\|\widehat\phi_1\|_{H^1}\|\widehat\phi_2\|_{H^1}\) in place of
+\(\mathcal N\); the shift by \(b_J\) costs nothing. In general invert
+\((1+u^2)^2(1+v^2)^2\Psi\) by Fourier inversion. The modulated factors
+\((1+u^2)^{-2}\) have transforms with uniformly bounded \(H^1\) norm,
+and the \(L^1\) norm of the inversion coefficients is controlled by
+a fixed seminorm. This proves \eqref{eq:schwartz}.
+
+Second, on each fixed real compact set,
+\begin{equation}\label{eq:diag}
+ |K_F^g|\le C\|F\|_\infty e^{-cL^2d^2},\qquad
+ |K_F^g-K_F|\le o(1)\|F\|_\infty e^{-cL^2d^2}.
+\end{equation}
+To prove this before truncation put
+\(C_s=\cos(x_i s), C_d=\cos(x_i d), H_i=\cosh x_i-1\).
+Bounding \(|a_i(u)a_i(v)|\) by the mean of the two squares shows
+that the deficit from one of the local sum of absolute coefficients
+in \eqref{eq:kernel} is at least
+\[
+ \frac{2v_i}{\mathcal C_i}
+ \min\{(1+C_s)(1-C_d),\ (1-C_s)(1+C_d)+2H_i\}.
+\]
+Indeed the minimum equals \(1+H_i-C_s C_d-|C_s-C_d-H_i|\).
+Both branches dominate \(c x_i^2d^2\) on the compact set.
+
+Truncate within each group before pairing with \(F\). Regard the
+coefficients indexed by the output word as a vector with its \(\ell^1\)
+norm. In a group the omitted vector has norm bounded using, for any
+fixed \(C>0\),
+\begin{equation}\label{eq:group}
+ e^{C L_j^2}\!\!
+ \sum_{\substack{J_j\subseteq\mathcal I_j\\|J_j|>K_j}}
+ \prod_{i\in J_j} C v_i x_i^2
+ \le e^{-K_j+(C+eC)L_j^2}\le e^{-c\eta(L_j^2+1+j)} .
+\end{equation}
+Insert \(e^{|J_j|-K_j}\) and sum all subsets. Each forced site costs
+at most \(C v_i x_i^2\) and the remaining factors are bounded by
+Cauchy--Schwarz. After division by the full group bound
+\(e^{-cL_j^2d^2}\), the error is still at most \(e^{-c'\eta(1+j)}\).
+In the tensor product the relative error, measured against the product
+of the bounds, is at most \(\prod_j(1+e^{-c'\eta(1+j)})-1=o(1)\).
+Pairing now with \(F\) proves \eqref{eq:diag} without a factorization
+assumption on the word weights.
+
+\subsection{The diagonal and its higher harmonics}
+
+Write \(Z(s)=K_{D^0}(s,s)\). On the diagonal the absolute coefficients
+form the product distribution \(\nu_s\) with failure probabilities
+\[
+ \nu_{i,s}=\frac{2v_i(\cosh x_i-\cos(x_i s))}{\mathcal C_i}
+ =v_i x_i^2(1+s^2+O(\delta^2))
+\]
+on compact intervals. The probability identity holds on the entire
+real line, so \(\|Z\|_\infty\le1+o(1)\). For bounded \(s,y\),
+\begin{equation}\label{eq:realgauss}
+ K_{D^0}^g(s+y/L,s-y/L)=e^{-2y^2}Z(s)+o(1).
+\end{equation}
+Indeed the ratios of the success and failure factors to their diagonal
+values are respectively
+\[
+ 1-\frac{2v_i e^{ix_i s}(1-C_d)}{a_i(s)^2},\qquad
+ 1-\frac{1-C_d}{\cosh x_i-C_s}.
+\]
+Under \(\nu_s\), \(N_A/L^2=1+s^2+o_{\Pr}(1)\) since the variance is
+at most the mean, and \(\sum_{i\in A}v_i x_i^2/L^2\le
+\delta^2 N_A/(4L^2)=o_{\Pr}(1)\). With \(d=y/L\), the two products
+over successes and failures each tend in probability to \(e^{-y^2}\);
+their moduli are bounded by \(e^{Cy^2}\) and 1. Use
+\eqref{eq:truncate} and \eqref{eq:diag} to obtain \eqref{eq:realgauss}.
+
+Let \(\tau_i=2\arg a_i(s)\) continuously from zero. Factoring out the
+success phases in \eqref{eq:kernel} gives
+\[
+ Z(s)= e^{i(\sum_i\tau_i-bs)}
+ \mathbb E_{\nu_s}\!\left[(-1)^{N_A} D_A^0
+    \exp\left(i\sum_{i\in A}(x_i s-\tau_i)\right)\right].
+\]
+On compact sets
+\(\tau_i=2p_i x_i s-v_i\alpha_i x_i^3 s^3/3+O(v_i\alpha_i x_i^5)\),
+by the phase derivative in Section~\ref{sub:word3}. The random phase
+has mean \(Rs(1+s^2)+O(R\delta^2)\) and variance at most
+\(C\sum v_i\alpha_i^2 x_i^4\le C\delta R=o(1)\). Hence
+\begin{equation}\label{eq:osc}
+ Z(s)=e^{iR\Omega(s)}g(s)+o(1),\quad
+ \Omega(s)=2s^3/3,\quad g(s)=\mathbb E_{\nu_s}(-1)^{N_A}D_A^0,
+\end{equation}
+uniformly on compact sets, with \(g\) real and \(|g|\le1+o(1)\).
+
+We show that every weak-star limit \(A_1\) of \(Z\) satisfies
+\begin{equation}\label{eq:first}
+ |A_1(s)|\le1/2\quad\text{almost everywhere}.
+\end{equation}
+For an integer \(m\ge2\), choose smooth compactly supported
+\(\psi_j\) away from zero and set
+\(\phi_j(u)=\psi_j(u)e^{i(m-1)R\Omega(u)/2}\).
+The functions \(f_j=\widehat\phi_j\) have uniformly bounded \(H^2\)
+norms by Plancherel. For \(X\le2\) they and their first two derivatives
+are \(O_N((R+|X|)^{-N})\) by integration by parts, since
+\((m-1)Ru^2-X\gg R+|X|\) on the supports. Cut them off smoothly to
+zero on \(X\le1\), retaining them on \(X\ge2\). The product estimate
+in \eqref{eq:schwartz} costs \(o(1)\) for this change after multiplication
+by \(L\).
+
+At each admissible \(J\) the two resulting tests evaluated at
+\(b_J-Y_{-J}\) give transformed polynomials whose product has matching
+mean. Replacing \(D\) by \(D^0\) loses only words with \(W_{A'}>Q/2\)
+or \(N_{A'}>N_*/2\). Under either law a single forced site is still
+permitted in \eqref{eq:cond} since \(x_i\le2\). For either cutoff
+function \(f\) we obtain
+\[
+ \frac{L}{\pi_0}\mathbb E
+ \left[(W_{A'}/Q+N_{A'}/N_*)|P_{f(b_J-\,\cdot\,)}|^2\right]
+ \ll 2R/Q+L^2/N_*=o(1).
+\]
+Indeed the first difference divided by \(x_i\) is an average of
+translates of \(f'\), to which the unit-interval estimate applies.
+Cauchy--Schwarz and \(\sum_{J\ {\rm admissible}}\rho(J)\le1\) now give
+\(L\iint K_{D^0}^g\phi_1\phi_2=o(1)\).
+On the other hand, by \eqref{eq:diag}--\eqref{eq:realgauss},
+\(du\,dv=2\,ds\,dd\) and \(R/L\to0\), the same integral with its
+factor \(L\) is
+\[
+ 2\sqrt{\pi/2}\int Z(s)e^{i(m-1)R\Omega(s)}\psi_1(s)\psi_2(s)\,ds+o(1).
+\]
+Take \(\psi_2=1\) on the support of \(\psi_1\). By \eqref{eq:osc}
+and reality, all modulations \(e^{imR\Omega}g\), \(|m|\ge2\), tend
+weakly to zero away from zero. Apply the translated Fej\'er kernel
+argument of Section~\ref{sub:harmonics} to \(g\) and its central
+and first modes. The kernel alone has weak limit one because
+\(\Omega'>0\) there. This gives \eqref{eq:first}; the omitted point is
+null. We have used no spectral assertion about the truncated diagonal.
+
+\subsection{Damped squares and the residue identity}
+
+Fix a sufficiently small \(a>0\). All table limits in what follows
+precede \(a\downarrow0\); write \(o_a(1)\) for a quantity tending
+to zero with \(a\) fixed. Take a smooth probability density \(\psi\)
+supported on \([a,2a]\) and put
+\[
+ \begin{gathered}
+ \chi(u)=\int e^{iuy}\psi(y)\,dy,\qquad
+ f_k=\psi*\left[1_{\{X\ge0\}}(1+a)^k e^{-aX}X^k/k!\right],\\
+ V_{J,k}=P_{f_k(b_J-\,\cdot\,)},\quad
+ T_k(F)=\sum_{J\ {\rm admissible}}(-1)^{N_J}\rho(J)
+ \frac{\mathbb E_{\pi_{-J}}F_{J\cup A'}V_{J,k}(A')^2}
+      {\pi_{-J}(\varnothing)},\quad
+ S_k(F)=\sum_{\ell\ge k}T_\ell(F).
+ \end{gathered}
+\]
+These series converge absolutely for each finite table by the factorial
+denominator. In particular \(T_k(D)=0\) by \eqref{eq:cond}.
+The estimate needed for the bounded diagonal is
+\begin{equation}\label{eq:desired}
+ L S_0(D^0)=o_a(1).
+\end{equation}
+The norms of the individual squares preclude simply discarding the
+same words at all orders.
+
+For \(u=s+d,\ v=s-d\) define
+\[
+ \begin{gathered}
+ D_c=(a-iu)(a-iv)=(a-is)^2+d^2,\qquad
+ G=(1+a)^2/D_c,\quad P=1/(D_c-(1+a)^2),\\
+ d_a=\sqrt{1+2a},\qquad q=q(d)=\sqrt{(1+a)^2-d^2}-a\quad (|d|\le d_a),\\
+ B_F(s,d)=\chi(s+d)\chi(s-d)K_F^g(s+d,s-d).
+ \end{gathered}
+\]
+The exact identity is
+\begin{equation}\label{eq:residue}
+ \frac{(2\pi)^2}{2}S_k(F)
+ =\iint_{\R^2}P G^k B_F(s,d)\,ds\,dd
+    +\pi\int_{-d_a}^{d_a}\frac{B_F(iq,d)}{q+a}\,dd .
+\end{equation}
+For inversion with \(e^{-iuX}\), the multiplier of \(f_k\) is
+\(\chi(u)(1+a)^k/(a-iu)^{k+1}\).
+Take both variables at height 2. There \(|G|\le((1+a)/(2+a))^2<1\);
+summing from \(k\) gives \(P G^k\). The two vectors in
+\eqref{eq:expand} produce \(B_F\) and the Jacobian is 2.
+At each fixed table the kernel is bounded on the closed strip, and
+\(\chi\) decreases rapidly there.
+
+Move the \(s\)-line down to the real axis. The poles of \(G\) lie
+below it. For \(|d|<d_a\) the only pole crossed is \(s=iq\), where
+\[
+ G=1,\qquad \operatorname{Res}_{s=iq}P=\frac{i}{2(q+a)}.
+\]
+For \(|d|>d_a\) both roots lie below the axis. The upper integral
+from left to right equals the lower integral minus \(2\pi i\) times
+the residue, giving \(+\pi/(q+a)\) in \eqref{eq:residue}. At the
+two real zeros \((0,\pm d_a)\), the absolute Jacobian of the real and
+imaginary parts of the denominator is \(4a d_a>0\). Thus the inverse
+is locally integrable in the plane. One moves the line for each
+\(d\ne\pm d_a\) and then integrates; no principal value is involved.
+Setting \(a=0\) beforehand would lose this transversality.
+
+\subsection{The empty word and the complex Gaussian}
+
+Let \(E(iq,d)\) be the coefficient of \(F_\varnothing\) in
+\eqref{eq:kernel} at \(s=iq\). It is unchanged by restriction to
+admissible \(J\), and
+\[
+ E(iq,d)=e^{bq}\prod_i\frac{|a_i(iq+d)|^2}{\mathcal C_i}>0.
+\]
+At the center use
+\(\mathcal C_i=(1-p_i+p_i e^{x_i})(1-p_i+p_i e^{-x_i})\).
+The expansion of \(\mathcal L\) in \eqref{mod:4} gives
+\(\log E(i,0)=2R/3+O(R\delta^2)\).
+Subtracting the central logarithm yields
+\[
+ \log\frac{E(iq,d)}{E(i,0)}
+ = R(q-1)+L^2(q^2-1-d^2)+O(\delta L^2d^2).
+\]
+Indeed expand \(2\Re\log(1-p_i+p_i e^{x_i(-q+id)})\) through order
+two. Its higher-order remainder and its first two derivatives with
+respect to the independent variables \(q,d\) are \(O(v_i x_i^3)\);
+the second derivative of \(\log(1-p_i+p_i e^z)\) is
+\(v_i e^z/(1-p_i+p_i e^z)^2\). Compare first at fixed \(q\) using
+evenness in \(d\), then use \(1-q=d^2/(1+q+2a)\).
+This avoids differentiating \(q(d)\) at the endpoints. It follows that
+\begin{align}
+ E(iq,d)&\le C e^{2R/3-cL^2d^2},\label{eq:complexgauss}\\
+ e^{-2R/3}E(iq(y/L),y/L)&\longrightarrow e^{-(1+1/(1+a))y^2}.
+ \label{eq:central}
+\end{align}
+Here \(q=1-d^2/(2(1+a))+O(d^4)\) near zero and \(R/L^2=o(1)\).
+
+At a failure the numerator is
+\[
+ 2v_i e^{-qx_i}\big(\cosh(qx_i)-\cos(dx_i)-\cosh x_i+1\big).
+\]
+Since \(q^2+d^2-1=2a(1-q)\), comparison as above, now to order four,
+bounds its modulus relative to the success numerator by
+\(C(a+\delta^2)v_i x_i^2 d^2\). The success numerator is uniformly
+bounded away from zero. Using \([F_A]\) to extract linear coefficients,
+we obtain
+\begin{equation}\label{eq:resmass}
+ \sum_A e^{N_A}|[F_A]K_F^g(iq+d,iq-d)|
+ \le (1+\varepsilon_n) E(iq,d)\exp(C(a+\delta^2)L^2d^2),
+ \quad \varepsilon_n=o(1).
+\end{equation}
+In fact, after division by the empty-word coefficient within each
+group, the full vector has weighted norm at most
+\(\exp(C(a+\delta^2)L_j^2 d^2)\). For the discarded terms fix
+\(J_j\) first. A forced site costs \(C v_i x_i^2\), each free site
+at most \(1+C v_i x_i^2\). Apply \eqref{eq:group} and take tensor
+products as in \eqref{eq:diag}. The empty-word coefficient itself
+comes only from \(J=\varnothing\); subtract exactly \(E(iq,d)\)
+from the bound when restricting to nonempty words.
+
+The constants in these estimates are absolute for \(0<a\le a_0\),
+with \(a_0\) small enough that \(C(a+\delta^2)\le c/2\) eventually
+in \eqref{eq:complexgauss}--\eqref{eq:resmass}. We will also use
+\begin{equation}\label{eq:arcsine}
+ \int_{-d_a}^{d_a}\frac{dd}{q+a}
+ \le\int_{-(1+a)}^{1+a}\frac{dd}{\sqrt{(1+a)^2-d^2}}=\pi .
+\end{equation}
+
+\subsection{The cost of each square}
+
+Choose a large absolute \(C_1\) and let \(K_*=\lceil C_1L^2\rceil\).
+We first prove
+\begin{equation}\label{eq:squares}
+ L\sum_{k<K_*}|T_k(D^k)|=o_a(1),\qquad
+ L|S_{K_*}(D^{K_*})|=o_a(1).
+\end{equation}
+For the second assertion use \(X^\ell/\ell!\le e^{4X}/4^\ell\)
+on \(X\ge0\), whence
+\(|f_\ell(X)|\le((1+a)/4)^\ell e^{4X}\).
+Since \(b_J-\lambda_{-J}\le R/2\) and
+\(\log\mathbb E e^{-8x_i(X_i-p_i)}\le C v_i x_i^2\),
+the unforced isometry and \eqref{eq:truncate} give
+\[
+ L|S_{K_*}(D^{K_*})|
+ \le C L e^{4R+C L^2+O_{C_1}(\delta^2K_*)}
+    ((1+a)/4)^{2K_*}=o(1)
+\]
+on fixing \(C_1\) sufficiently large before taking the table limit.
+
+For \(k<K_*\), subtract \(T_k(D)=0\). It suffices to bound the square
+on the discarded words under both laws since \(|D_A|\le1+\mu(A)/\pi(A)\).
+At admissible \(J\) these words have
+\[
+ W_{A'}>Q/2+8\delta k\qquad\text{or}\qquad N_{A'}>N_*/2.
+\]
+With \(m=k+1\) the elementary symmetric function
+\(e_m(w_i X_i)\) on the first event is at least \((Q/2)^m/m!\):
+in ordered sampling without replacement each stage has lost at most
+\(2\delta k\) of the original weight. On the second event
+\(e_m(X_i)\ge(N_*/4)^m/m!\), since \(k/N_*\to0\) uniformly.
+
+To leave sufficient budget for the \(m\) forced sites, decompose
+\(f_k=g_k+r_k\) as follows. If \(m\delta\le a\), take \(g_k=f_k\),
+\(r_k=0\). Otherwise \(k\to\infty\) uniformly in this range. Choose
+a small absolute \(c_*>0\) with \(2e(1+a_0)c_*<1/2\). Convolve
+\(1_{[c_*k,\infty)}\) with \(m+2\) uniform probabilities on
+\([0,c_*k/(m+2)]\) to obtain \(\zeta\). Take
+\(g_k=\zeta f_k,\ r_k=(1-\zeta)f_k\), supported respectively in
+\(X\ge c_*k\) and \(a\le X\le2c_*k\). In both cases
+\begin{equation}\label{eq:derivative}
+ \|g_k^{(m)}\|_{H^1}\le C_a^{k+1},\qquad
+ \|r_k\|_{H^1}\le C_a e^{-ck}.
+\end{equation}
+For \(j\le k+1\) the \(j\)-th distributional derivative of
+\(1_{\{X\ge0\}}e^{-aX}X^k/k!\) has total variation at most
+\(2^j a^{j-k-1}\) by Leibniz' rule, including the atom at the highest
+order. Convolution with \(\psi,\psi'\) supplies the \(H^1\) bound.
+Each derivative of \(\zeta\) uses a different uniform kernel, giving
+the bound \([2(m+2)/(c_*k)]^j\le C_*^j\) through order \(m+1\).
+The product rule therefore costs only an exponential. On the low part
+use \(k!\ge(k/e)^k\); the input to the convolution is at most
+\([2e(1+a)c_*]^k\), and the derivative can be placed on \(\psi\).
+The factor \(O(\sqrt k)\) from the support is absorbed in the exponential.
+
+For every \(m\)-set \(T\) in the complement, use \eqref{eq:cond}.
+In the first case \(x(T)\le a\), in the second
+\(x(T)\le m\delta\le2c_*k\) eventually. Removing \(J,T\) loses at most
+\(C(\eta+C_1)\delta^2 L^2=o(L^2)\) in variance. Mixed differences are
+averages of translates of the derivative times \(\prod_{i\in T}x_i\).
+The unit-interval bound and \eqref{eq:derivative} now give, under
+both laws,
+\[
+ \frac L{\pi_0}\mathbb E X_T |P_{g_k(b_J-\,\cdot\,)}|^2
+ \le C_a^{k+1}\prod_{i\in T}v_i x_i^2 .
+\]
+Summing with the two elementary symmetric weights cancels their
+factorials, by \(e_m(y)\le(\sum y_i)^m/m!\) for nonnegative entries.
+The unforced square suffices for \(r_k\). Using
+\(|P_{g+r}|^2\le2|P_g|^2+2|P_r|^2\), we find
+\[
+ L|T_k(D^k)|\le C_a^{k+1}
+ \big[(4R/Q)^m+(4L^2/N_*)^m\big]+C_a e^{-2ck}1_{\{m\delta>a\}}.
+\]
+The first terms sum geometrically with ratio \(O_a(1/\eta)\); the
+second start at indices tending to infinity. This proves \eqref{eq:squares}.
+
+\subsection{Moving the truncation}
+
+Set \(H_k=D^k-D^{k-1}\). In \(S_k=T_k+S_{k+1}\) replace the argument
+\(D^k\) of \(S_{k+1}\) by \(D^{k+1}-H_{k+1}\). Telescoping gives
+\begin{equation}\label{eq:telescope}
+ S_0(D^0)=\sum_{k<K_*}T_k(D^k)+S_{K_*}(D^{K_*})
+    -\sum_{k=1}^{K_*}S_k(H_k).
+\end{equation}
+The last sum includes the change at \(K_*\).
+We prove \(L\sum_{k=1}^{K_*}|S_k(H_k)|=o_a(1)\) using
+\eqref{eq:residue}. On the support of \(H_k\),
+\(W_A>Q+8\delta(k-1)\), and
+\(\|H_k\|_\infty\le C e^{C_{C_1}\delta^2 k}\).
+
+\paragraph{Residues.}
+As \(W_A\le2\delta N_A\), removing the weight in \eqref{eq:resmass}
+gains \(e^{-Q/(2\delta)-4(k-1)}\). Here \(G=1\).
+Use the Gaussian estimate at the center and \eqref{eq:arcsine} for
+\(|d|\ge1/2\). After multiplication by \(L\) the contribution is at most
+\[
+ C\exp\{2R/3-Q/(2\delta)-4(k-1)+O_{C_1}(\delta^2 k)\}.
+\]
+Its sum tends to zero.
+
+\paragraph{Compact real sets.}
+On a fixed compact set insert \(e^{\Lambda W_A/\delta}\) in
+\eqref{eq:expand}, for fixed \(\Lambda>0\), and take absolute values
+allowing all \(J\). The unweighted sum at one site is
+\[
+ \frac{|a_i(u)a_i(v)|+|l_i(u)l_i(v)|+\beta_i}{\mathcal C_i}\le1
+\]
+by Cauchy--Schwarz. Its increase is at most
+\(C_{\rm comp}v_i x_i^2(e^{\Lambda w_i/\delta}-1)\).
+Use \(w_i/\delta\le2\) and \(\sum v_i x_i^2w_i=2R\) to obtain
+\begin{equation}\label{eq:tight}
+ |K_{H_k}^g|
+ \le\|H_k\|_\infty
+ e^{-\Lambda Q/\delta-8\Lambda(k-1)+C_{\Lambda,{\rm comp}}R/\delta}.
+\end{equation}
+Take the geometric mean of \eqref{eq:tight} and \eqref{eq:diag}.
+This halves the exponent in \eqref{eq:tight} and preserves a factor
+\(e^{-c_{\rm comp}L^2d^2}\). In particular,
+\[
+ L\iint_{\rm comp}|P|e^{-c_{\rm comp}L^2d^2}\,ds\,dd
+ =O_{a,{\rm comp}}(1),
+\]
+because \(P\) is bounded for \(|d|\le1/2\) and its two singularities
+off this strip are integrable. Take
+\(4\Lambda>\log((1+a)^2/a^2)+1\) to absorb \(|G|^k\) and the norm of
+\(H_k\). For fixed \(a,\Lambda\) and compact set,
+\(Q/R=C_0\eta\to\infty\) absorbs \(C_{\Lambda,{\rm comp}}\), so the
+sum of the absolute contributions tends to zero.
+
+\paragraph{The rest of the real plane.}
+Use a smooth cutoff to the exterior of a square large enough that
+\(|G|\le1/2\), possible since both denominator factors have modulus
+at least \(a\). There \(P=G/((1+a)^2(1-G))\); each fixed derivative of
+\(G\) is \(O_a(|G|)\). Thus the seminorm in \eqref{eq:schwartz} of
+the cutoff times \(P G^k\chi(u)\chi(v)\) is
+\(O_a((1+k)^C2^{-k})\). Together with \eqref{eq:truncate} this is a
+summable majorant after multiplying the integral by \(L\). For each
+fixed \(k\), use the same geometric mean of \eqref{eq:tight} and
+\eqref{eq:diag} on every enlarged compact set, then
+\eqref{eq:schwartz} to remove the farther Schwartz tail. Dominated
+convergence, setting terms beyond \(K_*\) to zero, completes the bound
+for the last sum of \eqref{eq:telescope}. With \eqref{eq:squares} this
+proves \eqref{eq:desired}.
+
+The transverse Gaussian is essential here. For example, take
+\(x_i=n^{-2}\), with \(n^7\) sites of bias \(1/4\) and
+\(m_n=2^{2^n}\) sites of bias \((1-m_n^{-2})/2\).
+Put \(b=2\lambda+R\). Then \(R\sim3n/32\),
+\(L^2\sim m_n/(4n^4)\) and \(\delta R\to0\). Every choice with
+\(\eta\delta^2\to0\) gives \(Q/\delta=o(n^7)\), whereas
+\(\log L\asymp2^n\). Thus \(L e^{-cQ/\delta}\to\infty\) for every
+fixed \(c>0\).
+
+\subsection{Evaluation and absorption}
+
+Multiply \eqref{eq:residue} at \(k=0,F=D^0\) by \(L\). The left side
+tends to zero by \eqref{eq:desired}. In the real integral use
+\eqref{eq:diag} at the two integrable singularities, set \(d=y/L\) at
+the center and apply \eqref{eq:realgauss}. Remove the smooth cutoff by
+\eqref{eq:schwartz}, using \(\|Z\|_\infty\le1+o(1)\) on the diagonal.
+The result for the real term is
+\begin{equation}\label{eq:realterm}
+ -\sqrt{\pi/2}\int_{\R}
+ \frac{\chi(s)^2 Z(s)}{1+2a+s^2+2ias}\,ds+o_a(1).
+\end{equation}
+The empty-word residue, by \eqref{eq:central} and \eqref{eq:arcsine}, is
+\begin{equation}\label{eq:emptyterm}
+ (C(a)+o_a(1)) e^{2R/3}D_\varnothing,\qquad
+ C(a)=\frac{\pi\chi(i)^2}{1+a}\sqrt{\frac{\pi}{1+1/(1+a)}} .
+\end{equation}
+Indeed \(\chi(iq+d)\chi(iq-d)=|\chi(iq+d)|^2\le1\), and \(q(0)=1\).
+Since \(e^{-2a}\le\chi(i)\le e^{-a}\), we have
+\(C(a)\to\pi\sqrt{\pi/2}\).
+
+For the nonempty words use \eqref{eq:absorb} on the support of \(D^0\),
+where \(e^{Cz_A}\le e^{N_A}\) eventually. Subtracting the empty word
+in \eqref{eq:resmass} bounds the absolute residue contribution by
+\begin{equation}\label{eq:nonempty}
+ \begin{aligned}
+ &C\mathcal M L\int_{-d_a}^{d_a} e^{-cL^2d^2}
+ \frac{(1+\varepsilon_n)e^{C(a+\delta^2)L^2d^2}-1}{q+a}\,dd\\
+ &\hspace{42mm}\le (C'a+o_a(1))\mathcal M .
+ \end{aligned}
+\end{equation}
+For \(|d|\le1/2\) use \(e^r-1\le re^r\) and the absolute lower
+bound on \(q+a\); elsewhere use \eqref{eq:arcsine}. In particular
+\(C'\) is independent of small \(a\), since no derivatives of
+\(\psi\) enter this bound.
+
+We first prove that \(\mathcal M\) stays bounded. Otherwise take a
+subsequence on which it tends to infinity and choose a maximizing
+subproblem and law at each index. Rebalance as above:
+\[
+ \delta'\le\delta,\quad 1\le R'\le R,\quad
+ \delta'R'\le\delta R\to0,\qquad (L')^2\ge R'/\delta'\to\infty .
+\]
+Bounded \(R'\) is impossible by \eqref{eq:cell} at the empty word.
+Pass to \(R'\to\infty\) and repeat the estimates with a new slow
+parameter \(\eta\) for this sequence. The union formula for successive
+forced sets permits the original \(\mathcal M\) in \eqref{eq:absorb}.
+Fix \(a>0\) so small that \(C'a<C(a)/2\). Divide the identity by
+\(\mathcal M\). The left side and \eqref{eq:realterm} tend to zero.
+The absolute value of \eqref{eq:emptyterm} tends to \(C(a)\) by
+maximality, while \eqref{eq:nonempty} has upper limit below its half.
+This contradiction proves \(\mathcal M=O(1)\).
+
+Return to the original tables and take a subsequence
+\(Z\rightharpoonup^* A_1\). For any cluster point of the signed
+normalized deviation take the table limit first and then \(a\downarrow0\).
+The bound \eqref{eq:nonempty} vanishes and the kernel in
+\eqref{eq:realterm} is dominated in modulus by \(1/(1+s^2)\).
+All cluster points therefore agree:
+\[
+ e^{2R/3}D_\varnothing\longrightarrow
+ \int_{\R}\frac{A_1(s)}{\pi(1+s^2)}\,ds .
+\]
+By \eqref{eq:first} every such limit has modulus at most \(1/2\).
+Choosing either extremizing law and using \eqref{tail:7} for the
+reverse estimates proves Theorem~\ref{thm:relative}. \qed
+
+\section{Both optimal sieve errors above the transition}\label{sec:final}
+
+We return to the individual remainders \eqref{eq:individual}. The limit
+\(z\to\infty\) at fixed \(\kappa,K,s_\kappa\) always comes first. In
+particular a fixed band of positive length in the price variable has
+a positive limiting intensity. This makes it possible to transfer the
+exponential precision directly through factorial moments.
+
+\begin{theorem}[Moderate deviations and relative asymptotics]\label{thm:errors}
+Let \(q=s_\kappa-2\kappa\) and \(q/\kappa^{1/3}\to\infty\).
+For each of \(E_\kappa=1-f_\kappa(s_\kappa)\) and
+\(E_\kappa=F_\kappa(s_\kappa)-1\), if \(q/\kappa\to0\) then
+\begin{equation}\label{eq:log}
+ -\log E_\kappa=(2/\sqrt3+o(1))\,q^{3/2}/\sqrt\kappa .
+\end{equation}
+If \(q/\sqrt\kappa\to0\), the sharper conclusion is
+\begin{equation}\label{eq:relative}
+ \boxed{\displaystyle
+ 1-f_\kappa(s_\kappa)\sim F_\kappa(s_\kappa)-1
+ \sim \frac12\exp\left(-\frac{2q^{3/2}}{\sqrt{3\kappa}}\right).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(t=q/L_\kappa,\ R=t^{3/2}=\sqrt3 q^{3/2}/\sqrt\kappa\).
+In both ranges \(R\to\infty,\ R=o(\kappa)\). Consider a table with
+\(b_0\le1\), budget \(u=s_\kappa+O(1)\), \(D'=2\kappa+O(1)\) and
+\((U')^3=\kappa/3+O(1)\). Its level \(t'=(u-D')/U'\) tends to
+infinity, and \(\sqrt{t'}/U'\to0\). By the mean value theorem,
+\begin{equation}\label{eq:precision}
+ |(t')^{3/2}-R|\ll\sqrt{q/\kappa}+(q/\kappa)^{3/2}=o(1),
+ \qquad
+ \frac{b_0(t')^2}{U'}\le\frac{(q+O(1))^2}{\kappa/3+O(1)} .
+\end{equation}
+The last expression tends to zero in the second range. Theorems
+\ref{thm:log} and \ref{thm:relative} therefore give the required
+precision for the two table errors, with or without domination.
+
+\emph{Polynomials on fixed bands.}
+Put \(\Delta=\kappa^{-3}\), \(H=\kappa\log(1/\Delta)\).
+Divide \((\Delta,1]\) into a finite number of positive-length bands
+\((r_{j-1},r_j]\) of mesh at most \((1+H)^{-1}\), and set
+\(\theta_j=\kappa\log(r_j/r_{j-1})>0\).
+For \(c_p=\log p/\log z\) and \(p<z\), partial summation gives
+\[
+ \sum_{r_{j-1}<c_p\le r_j}g(p)\longrightarrow\theta_j,\qquad
+ \sum_{r_{j-1}<c_p\le r_j}g(p)^2\longrightarrow0 .
+\]
+Here \(g(p)\to0\) by the jump estimate in Section~\ref{sub:sieve3}.
+Rounding costs up to \(r_j\) gives
+\[
+ \lambda'=\sum_j r_j\theta_j=\kappa(1-\Delta)+O(1),\quad
+ (W')^3=\sum_j r_j^3\theta_j=\kappa(1-\Delta^3)/3+O(1).
+\]
+The two errors are at most \(H/(1+H)\) and \(3H/(1+H)\), by integration
+against \(\kappa\,dr/r\).
+
+Use \(n\) independent bits in each group with bias \(\theta_j/n\)
+and price \(r_j\), at budget \(u=s_\kappa-1\).
+Then \(D_n=2\lambda'\) for large \(n\), \(U_n^3\to(W')^3\), and the
+empty-word mass tends to \(e^{-H}\). As in Section~\ref{sub:sieve2},
+finite linear programming duality for \emph{unrestricted} laws gives
+optimal lower and upper polynomials. Symmetrize within groups and take
+a common subsequence of coefficients in the basis
+\[
+ \prod_j\binom{N_j}{m_j},\qquad \sum_jr_jm_j\le u .
+\]
+To see compactness directly, each node of the fixed interpolation grid
+\(\{0,\ldots,\lceil u/\Delta\rceil\}^J\), with \(J\) the number of bands,
+has positive limiting probability. The lower polynomial has expected
+absolute value at most twice the empty-word mass, and the upper one
+at most one. Thus the grid values and hence the coefficients are bounded
+at fixed dimension and level. Every fixed nonnegative integer vector
+eventually belongs to the binomial grid, so the limiting polynomials obey
+\(\Phi^-(N)\le1_{\{N=0\}}\le\Phi^+(N)\) on the whole orthant of integer
+vectors.
+
+For independent \(T_j\sim{\rm Pois}(\theta_j)\), factorial moments now give
+\[
+ \frac{\mathbb E\Phi^\pm(T)}{e^{-H}}=1\pm E^\pm,\qquad
+ -\log E^\pm=(2/3+o(1))R\quad(q/\kappa\to0).
+\]
+In the narrower range \(q/\sqrt\kappa\to0\) we have
+\(E^\pm=(1+o(1))e_t\). Indeed for each outer index choose \(n\)
+on the converging subsequence so that the normalized means are within
+\(e^{-2R}/\kappa\) of their limits and \(|U_n^3-(W')^3|\le1\).
+Then \eqref{eq:precision} applies to the resulting sequence of tables,
+and the approximation error is negligible in both ranges.
+
+Now take \(N_j\) to be the actual count of failed primes in band \(j\).
+Each Boolean coefficient of \(Q_b^\pm=\Phi^\pm(N)\) is the corresponding
+group coefficient, since \(\binom{N_j}{m}\) sums the monomials on the
+\(m\)-subsets once each. Thus the cost is at most \(u\), and the
+coefficient bound is independent of \(z\). In the product reference
+\(\mathbb E\binom{N_j}{m}\to\theta_j^m/m!\), since repeated indices
+in a fixed power of \(\sum g(p)\) contribute \(o_z(1)\) by the sum of
+squares. The reference mass \(a_b\) tends to \(e^{-H}\), so the inner
+limits of \(\mathbb E Q_b^\pm/a_b\) are exactly the preceding ratios.
+This argument uses no auxiliary intensity. With the conditional Poisson
+construction in Section~\ref{sub:sieve2}, the factor \(e^\rho\) on
+\emph{both} tests gives the same normalization; a loss \(1-e^{-\rho}\)
+on the lower side could exceed the entire deviation.
+
+\emph{Remainders and sharpness.}
+Use the small-prime factors of \eqref{sieve:9}. Their total cost is
+\(O(1/\kappa)\), and after division by \(V(z)\) the additive loss in
+the inner limit is at most \(2\exp(-c\kappa^2\log\kappa+H)\).
+The multiplicative loss is smaller still. These losses are negligible
+even relative to \(e^{-2R}\). The combined cost is at most
+\(s_\kappa-1/2\); the individual remainders, including that for 1, cost
+at most
+\[
+ C_{\kappa,s_\kappa}z^{-1/2}\prod_{p<z}(1+g(p))/V(z)=o_z(1)
+\]
+in the normalized mean. We take this limit before comparing with \(e_t\).
+This gives the upper estimates on both errors.
+
+For the reverse estimates use the full list of primes below \(z\),
+omitting sites with \(g(p)=0\). Section~\ref{sub:sieve4} gives
+\(D_z=2\kappa+o_z(1)\), \(U_z^3=\kappa/3+o_z(1)\), \(b_0\le1\).
+At budget \(s_\kappa\) take the two dominated competitors of the table
+theorems. Once again \eqref{eq:precision} applies, since in taking inner
+cluster values one may insist that both parameter errors are at most
+one. Put mass \(y\mu(A)\) at \(\prod_{p\in A}p\). At \(d\le y\) the
+remainders vanish; at \(d>y\) their absolute values are at most
+\(yg(d)\le K(d)\). The normalized sifted weights are exactly the target
+ratios. This proves both estimates.
+\end{proof}
+
+\subsection{Relative comparison and the square-root boundary}
+
+For an independent family of exponential spaces write \(D_e,L_e,\epsilon_e\)
+for the quantities in Section~\ref{sec:rates}. At the same scaled excess
+\(t\to\infty\), if \(\epsilon_e^2t^{5/2}\to0\), then \eqref{outer:3} gives
+\[
+ E(D_e+L_et)\sim e_t .
+\]
+Under their respective hypotheses, dividing either table error
+in Theorem~\ref{thm:relative} or either sieve error in \eqref{eq:relative}
+by this evaluation norm gives a ratio tending to one. A shift
+\(o(t^{-1/2})\) in one level is harmless; a shift \(c/\sqrt t\)
+multiplies its leading term by \(e^{-c}\).
+
+At \(q/\sqrt\kappa\to c>0\) the variance estimate used to prove
+\eqref{eq:osc} no longer gives concentration. On the full prime
+table, at fixed real frequency \(s_0\ne0\), it has variance
+\[
+ \operatorname{Var}_{\nu_{s_0}}\sum_{i\in A}(x_i s_0-\tau_i)
+ =s_0^2(1+s_0^2)(1+O_{s_0}(\delta^2))
+    \sum_i v_i\alpha_i^2 x_i^4.
+\]
+This follows from the single-site probabilities and
+\(x_i s_0-\tau_i=\alpha_i x_i s_0(1+O_{s_0}(\delta^2))\).
+Partial summation on the sites below half gives
+\(\sum v_i\alpha_i^2 c_i^4\to\kappa/4\) and \(h^2\to3q/\kappa\)
+in the inner limit. For fixed large \(\kappa\) the variance itself
+has an inner limit: after division by \(g(p)c_p\) the single-site
+expression extends continuously to zero probability and zero cost.
+Remove a finite initial set, use \(g(p)\to0\) and apply the weak limit
+\(\sum g(p)c_p\delta_{c_p}\Rightarrow\kappa\,dr\) on \([0,1]\).
+Since \(\limsup_z\delta^2\le3q/\kappa\), the iterated limit is
+\[
+ \frac94 c^2s_0^2(1+s_0^2)>0 .
+\]
+The logarithmic law \eqref{eq:log} still applies. The relative leading
+term at this boundary remains open.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{Independent}
+I. Benjamini, O. Gurel-Gurevich and R. Peled,
+\emph{On \(k\)-wise independent distributions and Boolean functions},
+\href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261} (2012).
+
+\bibitem{Thesis}
+Z. E. Brady, \emph{Sieves and Iteration Rules},
+Ph.D. thesis, Stanford University, 2017.
+\href{https://notzeb.com/phd-thesis.pdf\#page=10}{Conjecture~1, p.~3};
+\href{https://notzeb.com/phd-thesis.pdf\#page=87}{Ch.~6, pp.~80--81}.
+
+\bibitem{Model}
+Z. Brady, \emph{A model sifting problem of Selberg},
+\href{https://notzeb.com/selberg-toy.pdf}{manuscript}.
+
+\bibitem{Poisson}
+Z. Brady, \emph{Poisson imitators and sieve theory},
+\href{https://notzeb.com/poisson-imitators.pdf}{manuscript}.
+
+\bibitem{Iterations}
+Z. Brady, \emph{New upper and lower bound sifting iterations},
+\href{https://notzeb.com/sieve.pdf}{manuscript}.
+
+\bibitem{SDP}
+Z. Brady, \emph{A semidefinite framework for the sieve},
+\href{https://arxiv.org/abs/2112.02722}{arXiv:2112.02722} (2021).
+
+\bibitem{Diamond}
+H. Diamond, H. Halberstam and H.-E. Richert,
+\href{https://doi.org/10.1016/0022-314X(88)90046-7}{\emph{Combinatorial sieves of dimension exceeding one}},
+J. Number Theory \textbf{28} (1988), 306--346.
+
+\bibitem{Ford}
+K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{\emph{Sieve Methods Lecture Notes}},
+Spring 2023, pp.~18, 37--38.
+
+\bibitem{Franze}
+C. S. Franze, \href{https://arxiv.org/abs/1012.3809}{\emph{Sifting limits for the
+\(\Lambda^2\Lambda^-\) sieve}}, J. Number Theory \textbf{131} (2011), 1962--1982.
+
+\bibitem{Jacobi}
+X. He and X. Li,
+\href{https://doi.org/10.1216/rmjm/1181073009}{\emph{Uniform convergence of polynomials associated with varying Jacobi weights}},
+Rocky Mountain J. Math. \textbf{21} (1991), 281--300.
+
+\bibitem{Gaussian}
+D. S. Lubinsky and E. B. Saff,
+\emph{Strong Asymptotics for Extremal Polynomials Associated with Weights on \(\mathbb R\)},
+Lecture Notes in Mathematics \textbf{1305}, Springer, Berlin, 1988,
+\href{https://doi.org/10.1007/BFb0082416}{Ch.~3}.
+
+\bibitem{Airy}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.7}{\emph{Airy and related functions}, \S9.7, Asymptotic expansions}.
+
+\bibitem{Cutoff}
+V. Yu. Protasov and R. Kamalov,
+\emph{How do the lengths of switching intervals influence the stability of a dynamical system?}
+\href{https://arxiv.org/abs/2312.10506v2}{arXiv:2312.10506v2} (2024).
+
+\bibitem{Electrostatic}
+E. B. Saff, J. L. Ullman and R. S. Varga,
+\href{https://www.math.vanderbilt.edu/saffeb/texts/45.pdf}{\emph{Incomplete polynomials: an electrostatics approach}},
+in \emph{Approximation Theory III} (E. W. Cheney, ed.), Academic Press,
+New York, 1980, 769--782.
+
+\bibitem{Contact}
+E. B. Saff and R. S. Varga,
+\href{https://www.math.vanderbilt.edu/saffeb/texts/49.pdf}{\emph{On incomplete polynomials. II}},
+Pacific J. Math. \textbf{92} (1981), 161--172.
+
+\bibitem{Selberg}
+A. Selberg, \emph{Lectures on sieves}, in \emph{Collected Papers},
+Vol.~II, Springer, Berlin, 1991, 65--247.
+\end{thebibliography}
+\endgroup
+\end{document}
