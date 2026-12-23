@@ -43,22 +43,20 @@ Tables, and Exponential-Sum Cutoffs\par}
 {\small Nanjing Tech University, Nanjing 211816, China\\
 \href{mailto:zabc@njtech.edu.cn}{\texttt{zabc@njtech.edu.cn}}\quad
 \href{https://orcid.org/0009-0001-2523-700X}{ORCID: 0009-0001-2523-700X}\\[4pt]
-December 22, 2026}
+December 22, 2026 \qquad Revised December 24, 2026}
 \end{center}
 
 \begin{abstract}
-We determine both optimal sifting functions in the transition region
-\(s=2\kappa+t(\kappa/3)^{1/3}\). Under Brady's individual remainder
-bounds they tend to \(1-A(t)\) and \(1+A(t)\), where \(A\) is a one-sided
-Fourier extremum. Its last plateau point \(t_*<0\) gives the second term
-in the sifting limit and proves Brady's Conjecture~1. Under Ford's
-unit-coefficient remainder convention we obtain the same expansion for
-the \emph{asymptotic positivity threshold}, with \(z\ge z(\kappa,B,t)\).
-The two curves concern Brady's convention; the Ford assertion requires
-large \(z\).
-The same extremum describes a specified cell of a finite table with
-prescribed marginals and the cutoff of a space of exponential sums.
-Beyond the transition we determine both sieve errors to relative precision
+Under Brady's individual remainder bounds we first let \(z\to\infty\) at fixed
+\(\kappa,K,s\). At \(s=2\kappa+t(\kappa/3)^{1/3}\) the optimal sifting functions
+tend to \(1-A(t)\) and \(1+A(t)\) as \(\kappa\to\infty\).
+The last plateau point \(t_*<0\) of the one-sided Fourier extremum \(A\) gives the
+second term in the sifting limit and proves Brady's Conjecture~1. With Ford's
+unit remainder coefficient this expansion holds for the \emph{asymptotic positivity
+threshold} at \(z\ge z(\kappa,B,t)\). Huixi Li independently obtained the same
+expansion and limiting profiles. The function \(A\) also governs a cell of a finite table
+with prescribed marginals and the cutoff of exponential sums.
+We determine both sieve errors under Brady's bounds to relative precision
 when \(q=s-2\kappa\), \(q/\kappa^{1/3}\to\infty\) and \(q^2/\kappa\to0\).
 \end{abstract}
 
@@ -90,31 +88,71 @@ one can actually delete this cell. For \(t>t_*\) its mass is forced.
 \]
 The link between these thresholds is the cost \(\log p/\log z\) of
 testing divisibility by a prime \(p\).
+
+\begingroup
+\small
+\smallskip\noindent\textbf{Independent work.}
+Huixi Li independently obtained the same asymptotic expansion of the sifting limit
+and the same limiting transition profiles in \emph{Optimal sieve bounds and the
+parity problem in the critical range}, Theorems~1.2 and~2.1 \cite{Li}.
+In our notation Li's extremal function is \(A(t)\), by the substitution
+\(b(z)=h(z^2)\), and \(c_*=-t_*/3^{1/3}\).
+Theorem~\ref{thm:brady} below uses Brady's individual remainder bounds.
+Li defines the optimal sifting functions with a parameter-dependent constant
+multiplying the sum of absolute remainders. Li's sifting limit and our
+Theorem~\ref{thm:ford} both use coefficient one for the positivity question.
+Agreement of the limiting profiles alone does not identify these
+finite-parameter extremal~problems.\par
+\endgroup
 \clearpage
 
+\begingroup
+\small
+\setlength{\parskip}{0pt}
 \tableofcontents
-\paragraph{From polynomials to weights.}
-Duality on finite tables supplies minorants and majorants whose
-coefficients stay bounded as the number of primes grows. For sharpness
-we put each cell's mass on an integer. A pointwise density bound on the
-constructed law enforces even the divisors above the level.
+\endgroup
+\section*{Sieve conventions and order of limits}
+\begingroup
+\small
+\noindent\textbf{Brady \cite[Ch.~6, (6.1)]{Thesis}.}
+For each \(\kappa\) fix a multiplicative \(K\) with \(g(p)=K(p)/p\in[0,1)\)
+and \(\sum_{p\le x}g(p)\log p\sim\kappa\log x\).
+Require \(|A_d-z^s g(d)|\le d g(d)\) for every squarefree product of
+primes \(p<z\), including \(d=1\). For both curves in
+Theorem~\ref{thm:brady} and their tails in Theorem~\ref{thm:errors},
+first let \(z\to\infty\) at fixed \(\kappa,K,s\), then let \(\kappa\to\infty\).
 
-\paragraph{From rates to Fourier support.}
-For positive rates \(\lambda_j\) put \(D_e=2\sum_j\lambda_j^{-1}\)
-and \(L_e^3=2\sum_j\lambda_j^{-3}\). If \(\max_j\lambda_j^{-1}=o(L_e)\),
-the endpoint norm on \([0,D_e+tL_e]\) tends to \(A(t)\).
-A rational multiplier encodes the rates and their multiplicities.
-This proof uses the continuous theorem alone.
+\smallskip\noindent\textbf{Ford \cite[Definition~2]{Ford}.}
+Use \(P(z)=\prod_{p\le z}p\), the dimension bound \eqref{sieve:3} with fixed
+\(B\), and \(R(u)=\sum_{d\mid P(z),\,d\le z^u}|A_d-Xg(d)|\).
+Theorem~\ref{thm:ford} gives \(S\ge c_{\kappa,t}XV(z)-R(u)\), \(c_{\kappa,t}>0\), for
+\(u=2\kappa+t(\kappa/3)^{1/3}\), fixed \(t>t_*\), large \(\kappa\) and
+\(z\ge z(\kappa,B,t)\). Only the positivity threshold is asserted here.
 
-\paragraph{Beyond the transition.}
-Either optimal sieve error is asymptotic to
+\smallskip\noindent\textbf{Li \cite[(1)--(3)]{Li}.}
+For \(u>1\) with the same cutoff and dimension bound, Li allows
+\(C(\kappa,B,u,a)R(u)\) for a proposed main coefficient \(a\) in either curve.
+Positivity uses \(R(u)\) with coefficient one.
+Li's Theorem~1.2 gives uniform limits on compact \(t\)-intervals,
+and Theorem~2.1 gives the symmetric limits for finite tables.
+
+\smallskip\noindent\textbf{Beyond the transition.}
+For \(q=s-2\kappa\), either Brady sieve error is asymptotic to
 \[
  \frac12\exp\left(-\frac{2q^{3/2}}{\sqrt{3\kappa}}\right)
- \quad\text{if}\quad q/\kappa^{1/3}\to\infty,\quad q/\sqrt\kappa\to0 .
+ \quad\mathrm{if}\quad q/\kappa^{1/3}\to\infty,\quad q/\sqrt\kappa\to0 .
 \]
-The factor \(1/2\) comes from real oscillations with no surviving higher
-harmonics. To recover a point from weak convergence we use a step at
-the critical scale and a damped residue at the exponentially small scale.
+Here \(t=q/(\kappa/3)^{1/3}\) grows with \(\kappa\).
+Li's profile asymptotic \cite[\S3.3]{Li} takes \(\kappa\to\infty\) at
+fixed \(t\) before \(t\to\infty\). The factor \(1/2\) comes from real
+oscillations with no surviving higher harmonics.
+
+\smallskip\noindent\textbf{Exponential sums.}
+For positive rates \(\lambda_j\) put \(D_e=2\sum_j\lambda_j^{-1}\)
+and \(L_e^3=2\sum_j\lambda_j^{-3}\). If \(\max_j\lambda_j^{-1}=o(L_e)\),
+the endpoint norm on \([0,D_e+tL_e]\) tends to \(A(t)\)
+by Theorem~\ref{thm:rates}.\par
+\endgroup
 \clearpage
 
 \part{The Airy profile and finite tables}
@@ -1038,8 +1076,17 @@ asked whether some absolute \(\varepsilon>0\) gives
 large real \(\kappa\). The equal-size model \cite{Model} suggests the
 scale. Related approaches use Poisson moment matching \cite{Poisson},
 iteration \cite{Iterations} and semidefinite constraints \cite{SDP}.
-Here the optimization ranges over all admissible data. The sifting
-limits of particular weight constructions, such as the sieves of
+Li \cite[Theorem~1.2 and \S6.4]{Li} independently obtained the critical
+profiles and threshold expansion under the conventions compared above.
+With Li's parameter \(s\) set equal to our \(t\), \eqref{airy:4} and
+reflection give the bound \cite[(3)]{Li} for \(b(z)=h(z^2)\).
+Conversely, the even Taylor series of any \(b\) in Li's class defines a
+real entire \(h\) by this substitution. That bound gives \eqref{airy:4},
+so Section~\ref{sub:airy1} recovers the Fourier constraint.
+Thus the plateau endpoint \(s_*\) equals \(t_*\).
+
+For Brady's two curves we optimize over all admissible weights at a fixed
+profile. The sifting limits of particular weight constructions, such as the sieves of
 Diamond, Halberstam and Richert \cite{Diamond} and the
 \(\Lambda^2\Lambda^-\) sieve \cite{Franze}, concern restricted families.
 
@@ -1057,14 +1104,13 @@ Use nonnegative real weights on integers, \(y=z^s\), and require
 \end{equation}
 There is no restriction to integers at most \(y\). Here \(A_d\) is the weight divisible by
 \(d\), \(S\) is the weight divisible by none of these primes, and
-\(V(z)=\prod_{p<z}(1-g(p))\). The functions \(f_\kappa(s),F_\kappa(s)\) are the optimal
-asymptotic bounds for \(S/(yV(z))\) as \(z\to\infty\) at fixed \(\kappa,K,s\). More
-explicitly, take the lower limit of the infima and the upper
-limit of the suprema over admissible weights as \(z\to\infty\).
-The lower and upper estimates below apply for every fixed \(K\), including
-when a different fixed \(K\) is chosen at each outer index. Thus they apply
-also to the best bounds common to all such \(K\). The starting point in
-\(z\) may depend on \(K\).
+\(V(z)=\prod_{p<z}(1-g(p))\). For fixed \(\kappa,K,s\), define
+\(f_\kappa(s)\) and \(F_\kappa(s)\) by the \(\liminf_{z\to\infty}\) of
+the infima and the \(\limsup_{z\to\infty}\) of the suprema, respectively,
+of \(S/(yV(z))\) over admissible weights. We suppress \(K\) in the notation.
+Only after these limits do we let \(\kappa\to\infty\), allowing a different
+fixed \(K\) at each dimension. The starting point in \(z\) may depend on \(K\).
+The estimates also apply to the best bounds common to all such \(K\).
 
 \begin{theorem}[Brady's conjecture and the two sifting functions]\label{thm:brady}
 Write \(L_\kappa=(\kappa/3)^{1/3}\). For any real \(t\), as \(\kappa\to\infty\) through
@@ -1090,10 +1136,12 @@ Use \(P(z)=\prod_{p\le z}p\), \(r_d=A_d-Xg(d)\) and multiplicative
 \sum_{u\le p\le w}\ell_p\le \kappa\log\frac{\log w}{\log u}+\frac B{\log u},
   \qquad \ell_p=-\log(1-g(p)),\qquad 2\le u\le w\le z.
 \end{equation}
-Define \(\beta_\kappa^{\rm as}\) as the infimum of the exponents for
-which a positive constant independent of the sieve gives the following
-type of lower bound for each fixed finite \(B\) and all sufficiently
-large \(z\). We allow the starting point to depend on \(B\).
+Let \(\beta_\kappa^{\rm as}\) be the infimum of \(u>0\) for which some
+\(c_{\kappa,u}>0\) gives \(S\ge c_{\kappa,u}XV(z)-R(u)\) for every
+fixed finite \(B\), all \(z\ge z_0(\kappa,B,u)\) and all sieves satisfying
+\eqref{sieve:3}. Here \(R(u)=\sum_{d\mid P(z),\,d\le z^u}|r_d|\).
+The coefficient of \(R(u)\) is one. Li \cite[(2)]{Li} allows the positive
+main coefficient to depend also on \(B\).
 
 \begin{theorem}[Asymptotic positivity with unit error coefficients]\label{thm:ford}
 For every \(t>t_*\), all sufficiently large \(\kappa\), every fixed
@@ -1114,6 +1162,13 @@ This assertion is for large \(z\), without uniformity down to small
 \end{theorem}
 
 \subsection{A two-sided transfer with coefficient control}\label{sub:sieve2}
+
+Duality on finite tables supplies minorants and majorants with coefficients
+bounded independently of \(z\) at fixed parameters. Dividing the minorant
+by this bound (taken at least one) makes every coefficient at most one
+in modulus and preserves positivity while rescaling the main term. For sharpness we put
+each cell's mass on an integer. A pointwise density bound on the
+constructed law enforces even the divisors above the level.
 
 \noindent\emph{Proof of Theorems~\ref{thm:brady} and~\ref{thm:ford}.} Fix \(\kappa\) large, \(\delta=\kappa^{-3}\) and
 \(H_0=3\kappa\log\kappa+1\). On the large-prime band \(c_p=\log p/\log z>\delta\) set
@@ -3415,6 +3470,12 @@ C. S. Franze, \href{https://arxiv.org/abs/1012.3809}{\emph{Sifting limits for th
 X. He and X. Li,
 \href{https://doi.org/10.1216/rmjm/1181073009}{\emph{Uniform convergence of polynomials associated with varying Jacobi weights}},
 Rocky Mountain J. Math. \textbf{21} (1991), 281--300.
+
+\bibitem{Li}
+Huixi Li, \emph{Optimal sieve bounds and the parity problem in the critical range},
+\href{https://hexagonmath.org/2612.06030v1}{Hexagon 2612.06030v1}
+(December 22, 2026), (1)--(3), Theorems~1.2 and~2.1,
+\href{https://hexagonmath.org/pdf/2612.06030v1}{\S\S3.3 and~6.4}.
 
 \bibitem{Gaussian}
 D. S. Lubinsky and E. B. Saff,
